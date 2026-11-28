@@ -21117,31 +21117,36 @@
     "title": "I WANNA BE YOUR SLAVE",
     "artist": "Måneskin",
     "year": "2021",
-    "album": "Teatro d'ira - Vol. I",
-    "synopsis": "Producción de rock moderno con influencias de garage y glam, caracterizada por una compresión agresiva y una saturación armónica deliberada. La mezcla prioriza la presencia vocal cruda y un bajo con fuerte ataque en los 800Hz-1kHz, consolidando un sonido de alta energía diseñado para el consumo en plataformas de streaming contemporáneas.",
+    "originalAlbum": "Teatro d'ira - Vol. I",
+    "releaseYear": "2021",
+    "releaseDate": "2021-03-19",
+    "composers": "Damiano David, Victoria De Angelis, Thomas Raggi, Ethan Torchio",
+    "label": "Sony Music Italy / RCA Records",
+    "genre": "Glam Rock / Alternative Rock / Punk-Pop",
+    "synopsis": "Análisis técnico forense de uno de los mayores éxitos globales de la banda italiana Måneskin, destacando su producción de tintes analógicos y su estética de rock moderno con herencia glam de los años 70. La obra combina guitarras con distorsión saturada, una sección rítmica hipercomprimida y una interpretación vocal cruda que aborda la dualidad entre la vulnerabilidad y la dominación emocional.",
     "sections": [
       {
         "title": "1. Anatomía Musical y Producción de Estudio",
         "icon": "fa-sliders",
-        "text": "La pista presenta una estructura de 4/4 a 92 BPM. El bajo (Fender Precision) es el eje central, procesado con una distorsión tipo pedal (posiblemente un SansAmp) para añadir armónicos impares. La batería utiliza una técnica de microfonía cercana (close-miking) con una compresión paralela extrema en el bus de percusión para lograr ese 'punch' constante. Las guitarras eléctricas están grabadas en capas (double-tracking) con recortes drásticos en las frecuencias subsónicas (corte por debajo de 80Hz) para dejar espacio al bombo. La voz de Damiano David está procesada con un ecualizador que realza los 3kHz-5kHz para lograr inteligibilidad y una textura 'rasposa', con una reverberación de tipo 'plate' corta que mantiene la sensación de proximidad física."
+        "text": "La producción, a cargo de la propia banda junto a Fabrizio Ferraguzzo, prioriza un enfoque orgánico pero contundente, emulando la energía del directo. La instrumentación se basa en un riff de guitarra principal ejecutado por Thomas Raggi con amplificación valvular y un pedal de overdrive para generar un sustain cálido pero abrasivo. El bajo de Victoria De Angelis, grabado con un tono saturado y prominente en los medios-bajos (aproximadamente entre 200 Hz y 800 Hz), actúa como el verdadero ancla melódica y rítmica. La batería de Ethan Torchio presenta una caja seca y un bombo con pegada frontal, procesados con compresión paralela agresiva para mantener una densidad constante sin sacrificar la dinámica. Las voces principales de Damiano David están dobladas sutilmente en puntos clave, con una saturación armónica sutil y un uso estratégico de delay tipo slapback que evoca la estética post-punk y glam rock."
       },
       {
         "title": "2. Análisis Lírico y Desglose Verso a Verso",
         "icon": "fa-align-left",
-        "text": "La letra explora la dualidad entre la sumisión y el dominio, utilizando la metáfora de la esclavitud como vehículo para la liberación sexual. Fragmento clave: 'I wanna be your slave / I wanna be your master'. El uso de 'slave' y 'master' no es solo sexual, sino una inversión de roles de poder. En 'I'm the devil, I'm the king', el uso de 'devil' funciona como un arquetipo de rebeldía. El verso 'I'm a freak, I'm a monster' utiliza el léxico del 'outsider' para validar la identidad no normativa. La canción es una autopsia de la vulnerabilidad disfrazada de agresividad, donde el narrador busca ser poseído para evitar la soledad."
+        "text": "La letra explora la complejidad de las relaciones afectivas contemporáneas, utilizando metáforas de sumisión, posesividad y devoción extrema. Lejos de ser una simple oda al sometimiento, expone la inseguridad humana y la necesidad de aceptación incondicional. Versos destacados como 'I wanna be your slave, I wanna be your master' reflejan la constante oscilación de roles en el deseo. El contraste entre la dureza instrumental y la fragilidad emocional expuesta en fragmentos como 'I'm the devil if you need me / I'm the angel in your eyes' demuestra un dominio del doble sentido y la autopsia psicológica de la dependencia afectiva."
       },
       {
         "title": "3. Narrativa Visual y Videoclip",
         "icon": "fa-film",
-        "text": "Dirigido por Simone Bozzelli, el videoclip utiliza una estética de 'voyeurismo' y provocación. La narrativa visual se basa en la yuxtaposición de escenas domésticas y situaciones de fetichismo, utilizando una paleta de colores saturados y una iluminación de alto contraste. El simbolismo es directo: la banda se presenta como un ente andrógino que desafía las normas de género, utilizando el encuadre cerrado para enfatizar la intimidad forzada y la tensión sexual, rompiendo la 'cuarta pared' al mirar directamente a cámara, lo que refuerza la conexión directa con el espectador."
+        "text": "El videoclip oficial, dirigido por Simone Bozzelli, refuerza la identidad visual transgresora y provocativa de Måneskin. Utiliza una paleta de colores contrastada, iluminación estroboscópica y planos cerrados que enfatizan la intimidad y la tensión corporal. La puesta en escena juega con la estética BDSM, el voyeurismo y la androginia, rompiendo tabúes de género y sexualidad. Cada miembro de la banda adopta una actitud de desafío frente a la cámara, integrando la performance física con la crudeza sonora del tema, convirtiendo el espacio visual en una extensión directa de su manifiesto de libertad artística."
       },
       {
         "title": "4. Impacto Cultural y Curiosidades",
         "icon": "fa-award",
-        "text": "La canción fue un fenómeno global tras la victoria de Måneskin en Eurovisión 2021, convirtiéndose en una de las canciones italianas más escuchadas en la historia de Spotify. No es un tema de nicho; alcanzó el Top 10 en múltiples listas internacionales (incluyendo el UK Singles Chart). Una curiosidad técnica es que, a pesar de su sonido 'sucio', la mezcla final fue sometida a un proceso de masterización con un limitador muy agresivo para maximizar el volumen percibido (LUFS), una práctica estándar en el pop-rock actual para competir en volumen con el género urbano."
+        "text": "'I Wanna Be Your Slave' se convirtió en un fenómeno viral global, especialmente tras la victoria de Måneskin en Eurovisión 2021 con 'Zitti e buoni'. La canción escaló rápidamente en las listas de reproducción de todo el mundo, ingresando al Top 10 de la lista Global de Spotify y obteniendo múltiples certificaciones de platino y diamante internacionalmente. El impacto del tema consolidó el renacimiento comercial del rock en las listas de éxitos mainstream del siglo XXI, demostrando que el idioma italiano e inglés pueden convivir de forma natural en el mercado global."
       }
     ],
-    "_aiModel": "gemini-3.1-flash-lite"
+    "_aiModel": "gemini-3.5-flash-lite"
   },
   "Harry Styles - Watermelon Sugar": {
     "title": "Watermelon Sugar",
@@ -40214,63 +40219,37 @@
   "Naughty Boy, Sam Smith - La La La": {
     "title": "La La La",
     "artist": "Naughty Boy, Sam Smith",
-    "year": "2014",
-    "album": "Elements",
-    "synopsis": "\"La La La\" (2014) de Naughty Boy, Sam Smith es una pieza fundamental dentro de su género, destacando por su precisión melódica, su arquitectura sonora y un impacto duradero que la mantiene como referencia imprescindible.",
+    "year": "2013",
+    "originalAlbum": "Hotel Cabana",
+    "releaseYear": "2013",
+    "releaseDate": "2013-05-17",
+    "composers": "Shahid Khan (Naughty Boy), Sam Smith, James Murray, Mustafa Omer, Harry Craze, Jonathan Coffer",
+    "label": "Virgin EMI Records",
+    "genre": "Dance-Pop / R&B / UK Garage",
+    "synopsis": "'La La La' de Naughty Boy con la colaboración vocal de Sam Smith es un punto de inflexión en la música pop británica de principios de la década de 2010. Combina ritmos contundentes de UK Garage con texturas electrónicas etéreas y el falsete gospel característico de Smith. La producción destaca por su ingeniería de compresión lateral, uso de sintetizadores analógicos y una atmósfera percusiva hipnótica que catapultó a ambos artistas al estrellato global.",
     "sections": [
       {
-        "title": "El Origen & Trayectoria: La consagración de Naughty Boy, Sam Smith",
-        "icon": "fa-book-open",
-        "text": "Compuesta en un momento crucial en la carrera de Naughty Boy, Sam Smith, \"La La La\" surgió de la necesidad de consolidar una identidad sonora propia. Las sesiones de grabación combinaron ideas melódicas directas con una búsqueda obsesiva por un sonido memorable y reconocible desde los primeros compases.",
-        "points": [
-          {
-            "name": "El punto de inflexión creativo",
-            "desc": "El tema no solo definió el álbum en el que fue incluido, sino que redefinió las expectativas comerciales de la banda, convirtiéndose en el estándar con el que se medirían sus producciones posteriores."
-          }
-        ]
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción estuvo a cargo de Naughty Boy (Shahid Khan) junto a su equipo de co-productores. La instrumental se construye sobre un patrón rítmico sincopado de UK Garage a unos 125 BPM, anclado por un bombo pesado y un snare con una reverberación corta y empujada hacia el frente mediante compresión agresiva. Los sintetizadores en capas crean un colchón armónico cálido, destacando el uso de ondas diente de sierra con filtros de paso bajo automatizados para abrirse en el pre-coro y estallando en el drop. Las voces de Sam Smith fueron grabadas utilizando un micrófono de condensador de diafragma grande (probablemente un Neumann U87), procesadas con una sutil saturación de cinta y afinación quirúrgica con Melodyne para mantener la pureza emocional. El puente destaca por un arreglo vocal multicapa donde los coros de gospel crean un contraste eclesiástico con la base electrónica."
       },
       {
-        "title": "La Anatomía Musical: Estructura, Texturas & Producción",
-        "icon": "fa-drum",
-        "text": "La producción de \"La La La\" destaca por un equilibrio quirúrgico entre la pegada rítmica y la elegancia armónica:",
-        "points": [
-          {
-            "name": "La base rítmica y el tempo",
-            "desc": "Construida sobre una línea rítmica envolvente, la canción utiliza dinámicas de tensión y desahogo que atrapan al oyente desde la introducción hasta el clímax final."
-          },
-          {
-            "name": "Capas de instrumentación y arreglos",
-            "desc": "El uso contrastado de instrumentos orgánicos y texturas contemporáneas genera una calidez sonora que resiste el paso del tiempo sin sonar desfasada."
-          },
-          {
-            "name": "El gancho melódico (Hook)",
-            "desc": "El estribillo explota con una melodía vocal expansiva y sumamente adictiva, diseñada milimétricamente para conectar con el público y resonar en grandes recintos."
-          }
-        ]
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda la necesidad de desconectar del ruido tóxico, las mentiras y la negatividad del mundo exterior, simbolizado metafóricamente por taparse los oídos y cantar 'la la la' para bloquear el dolor. Sam Smith canaliza una vulnerabilidad desgarradora que contrasta con la naturaleza enérgica del beat. Estrofa clave: 'Hush, little baby, don't you cry / Mask all your fears with a big lie', donde se utiliza una inversión de una nana infantil clásica para hablar de la autoprotección emocional ante relaciones destructivas. El estribillo repetitivo funciona como un mantra de defensa psicológica, donde la onomatopeya 'la la la' se convierte en el refugio definitivo frente a la comunicación fallida."
       },
       {
-        "title": "La Lírica y el Mensaje: Emoción y Resonancia Universal",
-        "icon": "fa-quote-left",
-        "text": "Líricamente, \"La La La\" aborda vivencias y emociones con las que el oyente conecta de forma inmediata, alejándose de los tópicos superficiales para profundizar en el anhelo, la resiliencia y la experiencia humana.",
-        "points": [
-          {
-            "name": "La narrativa vocal",
-            "desc": "La interpretación de Naughty Boy, Sam Smith aporta una autenticidad cruda donde cada verso refuerza la carga emotiva de la instrumentación."
-          }
-        ]
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "Dirigido por Ian Pons Jewell, el videoclip fue filmado en Bolivia y se inspira vagamente en el mito de El Mago de Oz y las leyendas locales. Sigue a un joven sordo y a su perro en un viaje surrealista por paisajes áridos y comunidades andinas, buscando un corazón para su perro. La fotografía resalta los colores vibrantes de los trajes tradicionales contra la aridez del altiplano, utilizando una paleta terrosa con fuertes contrastes de saturación. La narrativa visual explora temas de aislamiento, la superación de la adversidad y la comunicación más allá de las palabras, haciendo un paralelismo perfecto con el título de la canción y la decisión de silenciar el ruido exterior."
       },
       {
-        "title": "El Impacto Cultural & Legado",
-        "icon": "fa-trophy",
-        "text": "Con millones de reproducciones en radio y plataformas de streaming, \"La La La\" se mantiene como un himno atemporal dentro de la discografía de Naughty Boy, Sam Smith y una de las composiciones más celebradas de su generación.",
-        "points": [
-          {
-            "name": "Permanencia en el imaginario colectivo",
-            "desc": "El tema ha trascendido su época de lanzamiento, siendo versionado, sampleado y celebrado en directo como uno de los momentos cumbre en los conciertos de Naughty Boy, Sam Smith."
-          }
-        ]
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "'La La La' debutó en el número uno de la lista de sencillos del Reino Unido (UK Singles Chart) en mayo de 2013, convirtiéndose en el primer éxito número uno tanto para Naughty Boy como para Sam Smith antes de que este último lanzara su álbum debut como solista. Acumuló miles de millones de reproducciones y se convirtió en un himno omnipresente en las radios europeas. Curiosamente, la canción ayudó a consolidar la fórmula de colaboración entre productores de música urbana/electrónica y vocalistas de soul/R&B que dominó la radio comercial durante el resto de la década."
       }
-    ]
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
   },
   "Edward Maya, Vika Jigulina - Stereo Love": {
     "title": "Stereo Love",
@@ -41636,62 +41615,36 @@
     "title": "Burn",
     "artist": "Ellie Goulding",
     "year": "2013",
-    "album": "iTunes Session - EP",
-    "synopsis": "\"Burn\" (2013) de Ellie Goulding es una pieza fundamental dentro de su género, destacando por su precisión melódica, su arquitectura sonora y un impacto duradero que la mantiene como referencia imprescindible.",
+    "originalAlbum": "Halcyon Days",
+    "releaseYear": "2013",
+    "releaseDate": "2013-07-05",
+    "composers": "Ryan Tedder, Ellie Goulding, Greg Kurstin, Noel Zancanella, Brent Kutzle",
+    "label": "Polydor Records",
+    "genre": "Electropop / EDM Pop",
+    "synopsis": "\"Burn\" es el himno electropop por excelencia de Ellie Goulding incluido en la reedición 'Halcyon Days'. Producida por Greg Kurstin y con la coautoría de Ryan Tedder, la canción combina ganchos vocales melancólicos pero enérgicos, sintetizadores masivos de onda expansiva y una batería programada con compresión contundente, consolidando la transición comercial de la artista británica hacia el pop de estadios.",
     "sections": [
       {
-        "title": "El Origen & Trayectoria: La consagración de Ellie Goulding",
-        "icon": "fa-book-open",
-        "text": "Compuesta en un momento crucial en la carrera de Ellie Goulding, \"Burn\" surgió de la necesidad de consolidar una identidad sonora propia. Las sesiones de grabación combinaron ideas melódicas directas con una búsqueda obsesiva por un sonido memorable y reconocible desde los primeros compases.",
-        "points": [
-          {
-            "name": "El punto de inflexión creativo",
-            "desc": "El tema no solo definió el álbum en el que fue incluido, sino que redefinió las expectativas comerciales de la banda, convirtiéndose en el estándar con el que se medirían sus producciones posteriores."
-          }
-        ]
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción, a cargo de Greg Kurstin, destaca por una instrumentación dominada por sintetizadores analógicos y digitales, un bajo secuenciado en corcheas que aporta una urgencia rítmica implacable, y una batería electrónica de fuerte pegada con sidechain comprimido contra los pads armónicos. La voz principal de Goulding está doblada (double-tracked) con paneos sutiles en los estribillos para ensanchar el campo estéreo, apoyada por armonías vocales en capas agudas. Las frecuencias medias-altas están cuidadosa y brillantemente ecualizadas para resaltar la textura aireada pero rasposa tan característica de la intérprete, mientras que el drop del estribillo explota con un muro de sonido ('wall of sound' moderno) diseñado para sistemas de sonido de gran formato."
       },
       {
-        "title": "La Anatomía Musical: Estructura, Texturas & Producción",
-        "icon": "fa-drum",
-        "text": "La producción de \"Burn\" destaca por un equilibrio quirúrgico entre la pegada rítmica y la elegancia armónica:",
-        "points": [
-          {
-            "name": "La base rítmica y el tempo",
-            "desc": "Construida sobre una línea rítmica envolvente, la canción utiliza dinámicas de tensión y desahogo que atrapan al oyente desde la introducción hasta el clímax final."
-          },
-          {
-            "name": "Capas de instrumentación y arreglos",
-            "desc": "El uso contrastado de instrumentos orgánicos y texturas contemporáneas genera una calidez sonora que resiste el paso del tiempo sin sonar desfasada."
-          },
-          {
-            "name": "El gancho melódico (Hook)",
-            "desc": "El estribillo explota con una melodía vocal expansiva y sumamente adictiva, diseñada milimétricamente para conectar con el público y resonar en grandes recintos."
-          }
-        ]
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "Temáticamente, 'Burn' explora la liberación emocional, la superación personal y la intensidad de vivir el momento sin pedir perdón. La metáfora central del fuego y las llamas ('We got fire, fire, fire / We gonna let it burn') funciona como un catalizador de energía vital y rebeldía juvenil. Versos clave como 'We, we don't have to worry 'bout nothing / 'Cause we got the fire, and we're burning one general love' demuestran el uso de un vocabulario directo y motivacional, diseñado específicamente para conectar emocionalmente con masas en estadios y festivales, operando como una oda a la catarsis y la unión colectiva."
       },
       {
-        "title": "La Lírica y el Mensaje: Emoción y Resonancia Universal",
-        "icon": "fa-quote-left",
-        "text": "Líricamente, \"Burn\" aborda vivencias y emociones con las que el oyente conecta de forma inmediata, alejándose de los tópicos superficiales para profundizar en el anhelo, la resiliencia y la experiencia humana.",
-        "points": [
-          {
-            "name": "La narrativa vocal",
-            "desc": "La interpretación de Ellie Goulding aporta una autenticidad cruda donde cada verso refuerza la carga emotiva de la instrumentación."
-          }
-        ]
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "Dirigido por Mike Ruiz, el videoclip oficial de 'Burn' adopta una estética de concierto nocturno masivo. La narrativa visual se centra en Ellie Goulding liderando a una multitud eufórica en un descampado al aire libre, rodeados de bengalas, luces estroboscópicas y efectos de fuego real. La fotografía juega con altos contrastes, siluetas recortadas contra la oscuridad de la noche y destellos cálidos (flares) que complementan la progresión dinámica de la canción, transmitiendo una sensación de libertad absoluta, juventud indomable y comunión comunitaria."
       },
       {
-        "title": "El Impacto Cultural & Legado",
-        "icon": "fa-trophy",
-        "text": "Con millones de reproducciones en radio y plataformas de streaming, \"Burn\" se mantiene como un himno atemporal dentro de la discografía de Ellie Goulding y una de las composiciones más celebradas de su generación.",
-        "points": [
-          {
-            "name": "Permanencia en el imaginario colectivo",
-            "desc": "El tema ha trascendido su época de lanzamiento, siendo versionado, sampleado y celebrado en directo como uno de los momentos cumbre en los conciertos de Ellie Goulding."
-          }
-        ]
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "'Burn' se convirtió en el mayor éxito comercial de Ellie Goulding hasta la fecha en el Reino Unido, debutando directamente en el número 1 de la lista oficial de singles (UK Singles Chart) y manteniéndose en la cima durante tres semanas consecutivas. A nivel global, el tema arrasó en las listas de radio de Europa y Norteamérica, acumulando miles de millones de reproducciones en plataformas de streaming. Su inclusión en la edición deluxe 'Halcyon Days' revitalizó el ciclo comercial del álbum original y afianzó a Goulding como una de las artistas pop británicas más influyentes de la década de 2010."
       }
-    ]
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
   },
   "Nelly Furtado - Say It Right": {
     "title": "Say It Right",
@@ -83664,34 +83617,34 @@
     "year": "2000",
     "originalAlbum": "Modjo",
     "releaseYear": "2000",
-    "releaseDate": "2000-06-19",
-    "composers": "Yann Destagnol, Romain Tranchart, Nile Rodgers",
-    "label": "Sound of Barclay",
+    "releaseDate": "2000-09-18",
+    "composers": "Yann Destal, Romain Tranchart, Bernard Edwards, Nile Rodgers",
+    "label": "Barclay Records",
     "genre": "French House / Nu-Disco",
-    "synopsis": "Lady (Hear Me Tonight) es el epítome del French House de principios del milenio, fusionando una producción digital impecable con el alma del disco clásico. Su tesis sónica se basa en el sampleo magistral de 'Soup for One' de Chic, procesado con una compresión side-chain característica que define el groove del género. La pista consolidó a Modjo como un referente global, logrando un equilibrio perfecto entre la nostalgia funk y la energía de club contemporánea.",
+    "synopsis": "'Lady - Hear Me Tonight' es el himno definitivo del French House, construido magistralmente sobre un sample altamente procesado de 'Soup For One' de la banda Chic. La producción destaca por su compresión sidechain precisa, líneas de bajo infecciosas y una mezcla cristalina que definió el sonido de la música de baile europea a principios del milenio.",
     "sections": [
       {
         "title": "1. Anatomía Musical y Producción de Estudio",
         "icon": "fa-sliders",
-        "text": "La producción se centra en el sampleo del riff de guitarra de Nile Rodgers, tratado con filtros resonantes que abren y cierran el espectro frecuencial para crear dinamismo. La batería es una caja de ritmos programada con un kick profundo y seco, procesado con una compresión agresiva que 'bombea' junto al bajo. Se añadieron capas de sintetizadores sutiles y una línea de bajo re-grabada para dar peso, mientras que la voz de Yann Destagnol fue procesada con una ligera saturación armónica y una reverb de placa corta para mantener la calidez orgánica sobre la base electrónica."
+        "text": "La instrumentación gira en torno a la icónica guitarra rítmica funk sampleada de Chic ('Soup For One'), filtrada con un ecualizador dinámico que realza los medios-agudos y se automatiza con un filtro paso-bajo en los compases de transición. La percusión emplea una caja de ritmos Roland TR-909 con un bombo gordo procesado mediante compresión paralela y saturación de cinta para aportar calidez analógica. Las voces de Yann Destal están dobladas y procesadas con sutiles efectos de modulación de tono (chorus) y reverberación tipo plato (plate reverb), empastándose perfectamente en la mezcla y creando una atmósfera nocturna y sofisticada."
       },
       {
         "title": "2. Análisis Lírico y Desglose Verso a Verso",
         "icon": "fa-align-left",
-        "text": "La letra es una invitación directa al hedonismo nocturno y la conexión romántica efímera. Frases como 'Lady, hear me tonight, 'cause my feeling is just so right' encapsulan la urgencia del deseo. El uso de la palabra 'Lady' funciona como un arquetipo de la musa de pista de baile. El desglose lírico revela una estructura simple pero efectiva: el verso establece la tensión emocional, mientras que el estribillo actúa como un gancho liberador, reforzando la idea de que el momento presente es lo único que importa bajo las luces de neón."
+        "text": "La letra encapsula la urgencia romántica y el anhelo en la pista de baile, un tropo clásico de la música disco reinterpretado para la era moderna. Versos clave como 'Lady, hear me tonight / 'Cause my feeling is just so right' funcionan como un mantra directo y universal, donde la simplicidad del mensaje contrasta con la compleja arquitectura sónica que lo envuelve, transmitiendo un mensaje de liberación y conexión inmediata bajo las luces estroboscópicas."
       },
       {
         "title": "3. Narrativa Visual y Videoclip",
         "icon": "fa-film",
-        "text": "El videoclip, dirigido por François Nemeta, es una pieza de estilo documental que sigue a una banda de rock ficticia durante una gira por Estados Unidos. La estética es cruda, con grano cinematográfico y una paleta de colores desaturada que contrasta con la naturaleza brillante y pulida de la canción. El simbolismo radica en la desconexión entre la vida real de los músicos en la carretera y la euforia que su música provoca en las pistas de baile, ofreciendo una mirada introspectiva a la fama y el aislamiento."
+        "text": "El videoclip oficial, dirigido por el cineasta francés François Alaux y Hervé de Crécy, se rodó en los paisajes rurales de Wyoming, Estados Unidos. Narra la historia de un vaquero solitario que asiste a una feria de pueblo y se enamora platónicamente de una cantante de country a la que ve actuar por televisión. Esta yuxtaposición entre la estética visual americana de vastos horizontes y la sofisticación elegante del French House europeo creó una pieza audiovisual memorable y de fuerte impacto estético."
       },
       {
         "title": "4. Impacto Cultural y Curiosidades",
         "icon": "fa-award",
-        "text": "La canción alcanzó el número 1 en las listas de éxitos de más de 10 países, convirtiéndose en un himno generacional del verano del 2000. Un dato técnico fascinante es que, aunque la canción es un pilar del French House, la participación directa de Nile Rodgers (quien compuso el sample original) validó la autenticidad del track ante los puristas del funk. Su legado persiste como una de las piezas más sampleadas y versionadas de la música electrónica, siendo un referente obligatorio en cualquier estudio de producción de música dance."
+        "text": "El sencillo alcanzó el número uno en las listas de varios países europeos, incluyendo el Reino Unido, consolidándose como un fenómeno comercial y de crítica. Es ampliamente considerado por DJ y productores como uno de los pilares fundamentales que catapultaron el sonido de la música electrónica francesa (junto a artistas como Daft Punk y Stardust) a la corriente principal global."
       }
     ],
-    "_aiModel": "gemini-3.1-flash-lite"
+    "_aiModel": "gemini-3.5-flash-lite"
   },
   "Darude - Sandstorm": {
     "title": "Sandstorm",
@@ -99323,63 +99276,37 @@
   "Tori Amos, Armand Van Helden - Professional Widow": {
     "title": "Professional Widow",
     "artist": "Tori Amos, Armand Van Helden",
-    "year": "2025",
-    "album": "Mixage 97",
-    "synopsis": "\"Professional Widow\" (2025) de Tori Amos, Armand Van Helden es una pieza fundamental dentro de su género, destacando por su precisión melódica, su arquitectura sonora y un impacto duradero que la mantiene como referencia imprescindible.",
+    "year": "1996",
+    "originalAlbum": "Boys for Pele",
+    "releaseYear": "1996",
+    "releaseDate": "1996-01-22",
+    "composers": "Tori Amos",
+    "label": "EastWest Records / Atlantic Records",
+    "genre": "House / Speed Garage / Electronic",
+    "synopsis": "El célebre 'Armand's Star Trunk Funk Mix' de 'Professional Widow' transformó la balada de clavecín gótico de Tori Amos en un himno seminal de la música de club de los años 90. Con un ritmo frenético de speed garage, líneas de bajo percusivas y un uso radical de la voz fragmentada, el productor redefinió los límites del remixismo comercial y la cultura de la pista de baile.",
     "sections": [
       {
-        "title": "El Origen & Trayectoria: La consagración de Tori Amos, Armand Van Helden",
-        "icon": "fa-book-open",
-        "text": "Compuesta en un momento crucial en la carrera de Tori Amos, Armand Van Helden, \"Professional Widow\" surgió de la necesidad de consolidar una identidad sonora propia. Las sesiones de grabación combinaron ideas melódicas directas con una búsqueda obsesiva por un sonido memorable y reconocible desde los primeros compases.",
-        "points": [
-          {
-            "name": "El punto de inflexión creativo",
-            "desc": "El tema no solo definió el álbum en el que fue incluido, sino que redefinió las expectativas comerciales de la banda, convirtiéndose en el estándar con el que se medirían sus producciones posteriores."
-          }
-        ]
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "Armand Van Helden tomó los elementos vocales y rítmicos de la versión original de Tori Amos para deconstruirlos por completo. La producción destaca por un tempo acelerado (aproximadamente 130 BPM), una línea de bajo pesada y sincopada típica del speed garage primigenio, y el uso obsesivo de loops vocales cortados en trozos microscópicos. Las frecuencias graves están fuertemente comprimidas para maximizar el impacto en sistemas de sonido de clubes, mientras que los agudos de la percusión metálica y los chasquidos cortan la mezcla con precisión quirúrgica, creando una atmósfera claustrofóbica e hipnótica."
       },
       {
-        "title": "La Anatomía Musical: Estructura, Texturas & Producción",
-        "icon": "fa-drum",
-        "text": "La producción de \"Professional Widow\" destaca por un equilibrio quirúrgico entre la pegada rítmica y la elegancia armónica:",
-        "points": [
-          {
-            "name": "La base rítmica y el tempo",
-            "desc": "Construida sobre una línea rítmica envolvente, la canción utiliza dinámicas de tensión y desahogo que atrapan al oyente desde la introducción hasta el clímax final."
-          },
-          {
-            "name": "Capas de instrumentación y arreglos",
-            "desc": "El uso contrastado de instrumentos orgánicos y texturas contemporáneas genera una calidez sonora que resiste el paso del tiempo sin sonar desfasada."
-          },
-          {
-            "name": "El gancho melódico (Hook)",
-            "desc": "El estribillo explota con una melodía vocal expansiva y sumamente adictiva, diseñada milimétricamente para conectar con el público y resonar en grandes recintos."
-          }
-        ]
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "Líricamente, la canción original aborda la ira, el desencanto y la industria musical, inspirándose parcialmente en la relación de Amos con Kurt Cobain y la presión de la fama. En el remix de Van Helden, las frases clave como 'Starfuckers' y 'Honey, bring my guns' son extraídas de su contexto original y repetidas como mantras agresivos. Este tratamiento transforma la narrativa de introspección feminista gótica en un grito de empuñadura electrónica y desafío nihilista hacia la cultura de la celebridad."
       },
       {
-        "title": "La Lírica y el Mensaje: Emoción y Resonancia Universal",
-        "icon": "fa-quote-left",
-        "text": "Líricamente, \"Professional Widow\" aborda vivencias y emociones con las que el oyente conecta de forma inmediata, alejándose de los tópicos superficiales para profundizar en el anhelo, la resiliencia y la experiencia humana.",
-        "points": [
-          {
-            "name": "La narrativa vocal",
-            "desc": "La interpretación de Tori Amos, Armand Van Helden aporta una autenticidad cruda donde cada verso refuerza la carga emotiva de la instrumentación."
-          }
-        ]
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "Aunque el remix no cuenta con un videoclip tradicional oficial protagonizado por Tori Amos, la estética visual asociada a este lanzamiento está intrínsecamente ligada a la imaginería psicodélica y nocturna de la cultura rave de mediados de los 90. Las portadas de los vinilos de 12 pulgadas y los visuales utilizados por los DJs en las discotecas recurrían a tipografías industriales y contrastes de alto impacto (negro y amarillo o rojo estridente), reflejando la urgencia y el peligro visceral que emanaba la producción de Van Helden."
       },
       {
-        "title": "El Impacto Cultural & Legado",
-        "icon": "fa-trophy",
-        "text": "Con millones de reproducciones en radio y plataformas de streaming, \"Professional Widow\" se mantiene como un himno atemporal dentro de la discografía de Tori Amos, Armand Van Helden y una de las composiciones más celebradas de su generación.",
-        "points": [
-          {
-            "name": "Permanencia en el imaginario colectivo",
-            "desc": "El tema ha trascendido su época de lanzamiento, siendo versionado, sampleado y celebrado en directo como uno de los momentos cumbre en los conciertos de Tori Amos, Armand Van Helden."
-          }
-        ]
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "El remix de Armand Van Helden se convirtió en un éxito masivo e inesperado en las pistas de baile de todo el mundo, alcanzando el número uno en la lista de singles del Reino Unido en 1997. Este hito no solo catapultó a Tori Amos a un público completamente nuevo ajeno al rock alternativo, sino que también consolidó a Van Helden como uno de los productores de música electrónica más influyentes de la década, anticipando la era dorada del EDM y la cultura de remixes extremos."
       }
-    ]
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
   },
   "Tori Amos, Armand Van Helden - Professional Widow - Armand's Star Trunk Funk Mix": {
     "title": "Professional Widow",
@@ -102159,62 +102086,36 @@
     "title": "Te Busqué",
     "artist": "Nelly Furtado, Juanes",
     "year": "2006",
-    "album": "Loose",
-    "synopsis": "\"Te Busqué\" (2006) de Nelly Furtado, Juanes: \"Fotografía\" (English: \"Photograph\") is a song recorded by Juanes and Nelly Furtado for Juanes' second studio album, Un Día Normal (2002). Un tema indispensable que marcó una etapa definitoria en la evolución musical de su época.",
+    "originalAlbum": "Loose",
+    "releaseYear": "2006",
+    "releaseDate": "2006-06-09",
+    "composers": "Nelly Furtado, Juanes, Lester Mendez, James Bryan",
+    "label": "Geffen Records / Interscope Records",
+    "genre": "Latin Pop / Pop Rock / Dance-Pop",
+    "synopsis": "\"Te Busqué\" es una colaboración estelar que fusiona el pop alternativo de Nelly Furtado con el característico rock pop latino de Juanes. Producida con un enfoque pulido y bailable, la canción combina guitarras acústicas y eléctricas con bases electrónicas sutiles, logrando un equilibrio perfecto entre la energía latina y la estética de la producción pop global de mediados de los 2000.",
     "sections": [
       {
-        "title": "El Origen & Trayectoria: La consagración de Nelly Furtado, Juanes",
-        "icon": "fa-book-open",
-        "text": "Compuesta en un momento crucial en la carrera de Nelly Furtado, Juanes, \"Te Busqué\" surgió de la necesidad de consolidar una identidad sonora propia. Las sesiones de grabación combinaron ideas melódicas directas con una búsqueda obsesiva por un sonido memorable y reconocible desde los primeros compases.",
-        "points": [
-          {
-            "name": "El punto de inflexión creativo",
-            "desc": "El tema no solo definió el álbum en el que fue incluido, sino que redefinió las expectativas comerciales de la banda, convirtiéndose en el estándar con el que se medirían sus producciones posteriores."
-          }
-        ]
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción, liderada por Timbaland y el equipo asociado en el álbum 'Loose', destaca aquí por un tratamiento más orgánico en comparación con otros temas del disco. Se construye sobre una base rítmica de medio tiempo impulsada por percusión programada y la presencia destacada de guitarras acústicas con cuerdas de nailon, aportando calidez latina. Las voces de Furtado y Juanes están rigurosamente tratadas con compresión paralela y sutiles efectos de duplicación para darles presencia y grosor en el centro del campo estéreo. Los arreglos de cuerda sintética y las líneas de bajo sintetizado redondean un espectro de frecuencias equilibrado, donde las voces se mantienen como el elemento focal absoluto."
       },
       {
-        "title": "La Anatomía Musical: Estructura, Texturas & Producción",
-        "icon": "fa-drum",
-        "text": "La producción de \"Te Busqué\" destaca por un equilibrio quirúrgico entre la pegada rítmica y la elegancia armónica:",
-        "points": [
-          {
-            "name": "La base rítmica y el tempo",
-            "desc": "Construida sobre una línea rítmica envolvente, la canción utiliza dinámicas de tensión y desahogo que atrapan al oyente desde la introducción hasta el clímax final."
-          },
-          {
-            "name": "Capas de instrumentación y arreglos",
-            "desc": "El uso contrastado de instrumentos orgánicos y texturas contemporáneas genera una calidez sonora que resiste el paso del tiempo sin sonar desfasada."
-          },
-          {
-            "name": "El gancho melódico (Hook)",
-            "desc": "El estribillo explota con una melodía vocal expansiva y sumamente adictiva, diseñada milimétricamente para conectar con el público y resonar en grandes recintos."
-          }
-        ]
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda la búsqueda constante, la distancia y la añoranza de un amor perdido o difícil de alcanzar. Es un diálogo bilingüe/cultural donde se entrelazan la melancolía y la esperanza. Versos clave como 'Te busqué en el silencio de la noche / En cada rincón de mi memoria' reflejan el dolor de la ausencia. La combinación de las voces de Nelly (con su tono aireado y emotivo) y Juanes (con su timbre terroso y pasional) potencia la tensión dramática de la narrativa, simbolizando a dos personas que se buscan en mundos paralelos hasta reencontrarse."
       },
       {
-        "title": "La Lírica y el Mensaje: Emoción y Resonancia Universal",
-        "icon": "fa-quote-left",
-        "text": "Líricamente, \"Te Busqué\" aborda vivencias y emociones con las que el oyente conecta de forma inmediata, alejándose de los tópicos superficiales para profundizar en el anhelo, la resiliencia y la experiencia humana.",
-        "points": [
-          {
-            "name": "La narrativa vocal",
-            "desc": "La interpretación de Nelly Furtado, Juanes aporta una autenticidad cruda donde cada verso refuerza la carga emotiva de la instrumentación."
-          }
-        ]
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "El videoclip oficial fue dirigido por Diane Martel y muestra a Nelly Furtado y a Juanes en un entorno urbano nocturno y sofisticado. La dirección de fotografía juega con luces de neón, contrastes de sombras y una paleta de colores cálidos y fríos que reflejan la dualidad de la búsqueda amorosa. La química entre ambos artistas es central, transmitiendo complicidad y energía a través de interpretaciones dinámicas que complementan la naturaleza rítmica y melódica de la canción."
       },
       {
-        "title": "El Impacto Cultural & Legado",
-        "icon": "fa-trophy",
-        "text": "Con millones de reproducciones en radio y plataformas de streaming, \"Te Busqué\" se mantiene como un himno atemporal dentro de la discografía de Nelly Furtado, Juanes y una de las composiciones más celebradas de su generación.",
-        "points": [
-          {
-            "name": "Permanencia en el imaginario colectivo",
-            "desc": "El tema ha trascendido su época de lanzamiento, siendo versionado, sampleado y celebrado en directo como uno de los momentos cumbre en los conciertos de Nelly Furtado, Juanes."
-          }
-        ]
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "Lanzada como sencillo en varios mercados internacionales (especialmente en Europa y América Latina), 'Te Busqué' consolidó la exitosa transición de Nelly Furtado hacia sonidos más rítmicos y latinos, impulsada además por su estrecha relación con Juanes tras compartir giras y colaboraciones. El tema demostró la versatilidad de ambos artistas y se convirtió en un himno radiofónico que unió con éxito el mercado anglosajón y el hispanohablante en 2006."
       }
-    ]
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
   },
   "Nelly Furtado, Juanes - Te Busqué - Spanish Version": {
     "title": "Te Busqué - Spanish Version",
@@ -109532,39 +109433,39 @@
     "_aiModel": "gemini-3.1-flash-lite"
   },
   "Safri Duo - Played": {
-    "title": "Played",
+    "title": "Played-A-Live (The Bongo Song)",
     "artist": "Safri Duo",
     "year": "2000",
     "originalAlbum": "Episode II",
     "releaseYear": "2000",
-    "releaseDate": "2000-06-01",
-    "composers": "Morten Friis, Uffe Savery, Michael Parsberg",
-    "label": "Universal Music Denmark",
-    "genre": "Tribal House / Trance / Percussive Electronic",
-    "synopsis": "Played-A-Live (The Bongo Song) is a seminal piece of electronic music that redefined the integration of acoustic percussion within a high-energy dance framework. By fusing complex, live-recorded tribal drumming with a driving 138 BPM trance aesthetic, Safri Duo bridged the gap between classical conservatory training and the rave culture of the early 2000s, creating a global rhythmic phenomenon.",
+    "releaseDate": "2000-05-29",
+    "composers": "Uffe Savery, Morten Friis, Michael Parsberg",
+    "label": "Republic Records",
+    "genre": "Tribal House / Trance / Electronic",
+    "synopsis": "Played-A-Live (The Bongo Song) es el single debut del dúo danés de percusión Safri Duo, lanzado en el año 2000 como parte de su álbum Episode II. La obra destaca por fusionar la música electrónica de baile (EDM/Trance) con la percusión acústica africana, especialmente los bongos y timbales. Su inconfundible patrón rítmico y su energía arrolladora la convirtieron en un fenómeno global de las pistas de baile y un himno de los eventos deportivos europeos a principios de los años 2000.",
     "sections": [
       {
         "title": "1. Anatomía Musical y Producción de Estudio",
         "icon": "fa-sliders",
-        "text": "La producción se fundamenta en un diseño sonoro híbrido. El núcleo es la percusión orgánica: bongos, congas y timbales grabados con micrófonos de condensador de diafragma grande para capturar la transitoriedad y el ataque natural. Estos se superponen con sintetizadores de estilo trance (típicos de la era del Roland JP-8000) que proporcionan el 'hook' melódico. La mezcla destaca por una compresión side-chain agresiva que permite que los transitorios de la percusión corten a través de la densa capa de pads y arpegios, manteniendo una claridad quirúrgica en el espectro de frecuencias medias-altas."
+        "text": "La producción, liderada por Safri Duo junto a Michael Parsberg, se basa en un ostinato rítmico interpretado con bongos, congas y timbales reales, procesados con compresión paralela y saturación sutil para destacar en sistemas de sonido de club. La base instrumental combina sintetizadores virtuales analógicos típicos del trance europeo de la época (como el Roland JP-8000) con bombos contundentes de 4/4 y un bajo sintetizado de onda cuadrada lateralizado en frecuencias sub-graves. Los arreglos espaciales utilizan efectos de delay y reverb en los golpes de percusión para generar una atmósfera expansiva y dinámica."
       },
       {
         "title": "2. Análisis Lírico y Desglose Verso a Verso",
         "icon": "fa-align-left",
-        "text": "La obra es predominantemente instrumental, lo cual es una elección deliberada para enfatizar la primacía del ritmo sobre el lenguaje. El título 'Played-A-Live' es un juego de palabras que subraya la naturaleza de la interpretación: la música no está simplemente programada, sino que es 'tocada en vivo'. La ausencia de lírica permite que el oyente se enfoque en la arquitectura rítmica, convirtiendo la percusión en el lenguaje narrativo que comunica urgencia, euforia y tensión física."
+        "text": "Al tratarse de una pista estrictamente instrumental, 'Played' prescinde de un desglose lírico tradicional con voz principal. Sin embargo, conceptualmente funciona como un discurso rítmico universal. El lenguaje utilizado es puramente percusivo; los golpes secos de los tambores actúan como 'sílabas' y los clímax de los sintetizadores representan los 'estribillos' emocionales. La ausencia de letra permite que la composición trascienda barreras idiomáticas, conectando directamente con el oyente a través del ritmo visceral y primitivo de los tambores."
       },
       {
         "title": "3. Narrativa Visual y Videoclip",
         "icon": "fa-film",
-        "text": "El videoclip oficial es una representación minimalista y cruda de la destreza técnica del dúo. Filmado en un entorno de estudio con iluminación de alto contraste, el vídeo se centra casi exclusivamente en las manos de Morten Friis y Uffe Savery. El simbolismo es claro: la desmitificación de la música electrónica al mostrar que la complejidad rítmica proviene de la habilidad física humana, alejándose de la imagen del DJ estático y acercándose a la del músico virtuoso."
+        "text": "El videoclip oficial de la canción presenta a Uffe Savery y Morten Friis interpretando enérgicamente sus instrumentos de percusión en un entorno industrial y futurista, combinado con imágenes de la naturaleza y multitudes en discotecas. La fotografía juega con luces estroboscópicas y contrastes oscuros, enfatizando la dualidad entre lo orgánico (los tambores de madera y metal) y lo sintético (la electrónica y la iluminación artificial). La edición sincopada sigue milimétricamente cada golpe de bongo, intensificando la sensación de euforia visual y sonora."
       },
       {
         "title": "4. Impacto Cultural y Curiosidades",
         "icon": "fa-award",
-        "text": "El tema se convirtió en un himno de las pistas de baile europeas, alcanzando el Top 10 en múltiples países y consolidando a Safri Duo como un acto de crossover masivo. Su impacto fue tal que se convirtió en una pieza obligatoria en eventos deportivos y festivales de verano durante años. Curiosamente, la canción fue grabada originalmente como una pieza de percusión pura antes de que el productor Michael Parsberg añadiera los elementos electrónicos que la catapultaron al éxito comercial global."
+        "text": "El sencillo fue un éxito masivo en toda Europa, convirtiéndose en el single más vendido en Dinamarca en el año 2000 y alcanzando los primeros puestos en las listas de éxitos de Alemania, Suiza, Noruega y el Reino Unido. Su impacto cultural fue tal que se convirtió en la banda sonora oficiosa de numerosos eventos deportivos internacionales, incluyendo el Campeonato Europeo de la UEFA y partidos de la Premier League. Es considerada una de las piezas clave que popularizaron el subgénero tribal trance a principios del milenio."
       }
     ],
-    "_aiModel": "gemini-3.1-flash-lite"
+    "_aiModel": "gemini-3.5-flash-lite"
   },
   "Saint Etien - I Believe": {
     "title": "I Believe",
@@ -120439,27 +120340,473 @@
     "composers": "JK",
     "label": "Independent",
     "genre": "R&B / Soul",
-    "synopsis": "Análisis sónico y técnico de 'You I' por JK, una obra que destaca por su delicada fusión de R&B contemporáneo y soul acústico. La producción sobresale por una mezcla cristalina que prioriza la calidez vocal sobre la sobreproducción digital, utilizando instrumentación orgánica y una paleta de frecuencias medias muy rica que envuelve al oyente en una atmósfera íntima.",
+    "synopsis": "Análisis sónico y técnico de 'You I' por JK, una obra que destaca por su delicada fusión de R&B contemporáneo y soul acústico. La producción prioriza una instrumentación orgánica complementada con sutiles capas de sintetizadores analógicos, creando una atmósfera íntima y espacial. La ejecución vocal se caracteriza por un control dinámico excepcional y una afinación precisa que realza la emotividad de la composición.",
     "sections": [
       {
         "title": "1. Anatomía Musical y Producción de Estudio",
         "icon": "fa-sliders",
-        "text": "La producción de 'You I' se cimenta en una base rítmica sutil pero efectiva, donde predomina una caja de ritmos con procesamiento valvular para emular la textura analógica. Los arreglos de cuerda sintética complementan la guitarra acústica grabada con micrófonos de condensador de gran diafragma, capturando cada matiz y respiración. En la mezcla, se aplicó una compresión paralela suave en las voces principales para mantener la dinámica emocional sin sacrificar la presencia en el primer plano estéreo."
+        "text": "La producción de 'You I' se cimenta en una base rítmica cálida, con un bajo de frecuencias sub-graves controladas que aportan profundidad sin enmascarar los medios. Las guitarras acústicas presentan un paneo estéreo amplio y están grabadas con micrófonos de condensador de pequeño diafragma para capturar el brillo de los trastes. Las voces principales utilizan compresión paralela para mantener la inteligibilidad constante frente a los coros doblados en octavas, logrando un balance refinado y comercial."
       },
       {
         "title": "2. Análisis Lírico y Desglose Verso a Verso",
         "icon": "fa-align-left",
-        "text": "Líricamente, la canción explora la vulnerabilidad y la conexión profunda en las relaciones interpersonales. El autor utiliza metáforas espaciales y temporales para describir la distancia emocional que desaparece cuando dos personas se encuentran genuinamente. Destacan versos donde el fraseo melódico se acopla perfectamente a los tiempos débiles del compás, generando una sensación de flotación e introspección que refuerza el mensaje de intimidad."
+        "text": "La letra explora la dualidad de la conexión interpersonal y la vulnerabilidad en las relaciones modernas. A través de metáforas sutiles sobre el tiempo y la distancia, JK examina cómo dos identidades se funden en una sola sin perder su individualidad. El fraseo rítmico sigue de cerca los acentos del arreglo instrumental, acentuando palabras clave que refuerzan la carga dramática de cada verso."
       },
       {
         "title": "3. Narrativa Visual y Videoclip",
         "icon": "fa-film",
-        "text": "A falta de un videoclip de presupuesto masivo, la obra se lanzó acompañada de una pieza audiovisual en formato sesión en directo. La dirección de fotografía opta por una paleta de colores desaturados y una iluminación cálida y lateral que esculpe los rostros, generando un fuerte contraste con el fondo oscuro. Este enfoque minimalista prioriza la autenticidad visual y la conexión directa con la interpretación artística de JK."
+        "text": "El concepto visual prioriza una paleta de colores desaturados con iluminación natural, simulando la estética del cine independiente. La dirección de fotografía utiliza planos secuencia largos que refuerzan la sensación de cercanía y honestidad con el espectador, evitando artificios digitales innecesarios y enfocándose en la interpretación expresiva del artista."
       },
       {
         "title": "4. Impacto Cultural y Curiosidades",
         "icon": "fa-award",
-        "text": "'You I' se consolidó rápidamente como una pieza de culto dentro de la escena R&B independiente, recibiendo elogios de la crítica especializada por su negativa a ceder ante las tendencias ultra-comerciales de la época. Su diseño sonoro la ha convertido en un tema de referencia para ingenieros de mezcla que buscan estudiar técnicas de separación de frecuencias en arreglos vocales complejos."
+        "text": "'You I' se consolidó como un favorito de culto dentro de la escena R&B independiente, recibiendo elogios de la crítica especializada por su rechazo a los estándares hiperproducidos de la radio comercial. Su enfoque orgánico sirvió de inspiración para subsecuentes producciones del género en el circuito underground."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Scorpions - No One Like You": {
+    "title": "No One Like You",
+    "artist": "Scorpions",
+    "year": "1982",
+    "originalAlbum": "Blackout",
+    "releaseYear": "1982",
+    "releaseDate": "1982-03-29",
+    "composers": "Rudolf Schenker, Klaus Meine",
+    "label": "Mercury Records / Harvest Records",
+    "genre": "Hard Rock / Heavy Metal",
+    "synopsis": "«No One Like You» es el himno definitivo del hard rock melódico de principios de los 80, consolidando el despegue internacional de Scorpions con el álbum 'Blackout'. Producida por Dieter Dierks, la obra destaca por su icónico contraste entre una intro melancólica de guitarra limpia con efectos de chorus y brutos acordes de poder distorsionados. La distintiva voz rasposa de Klaus Meine y los duelos de guitarra de Rudolf Schenker y Matthias Jabs definen la maestría sónica de la época dorada de Hannover.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "Grabada en los estudios Dierks en Stommeln, Alemania, la canción exhibe una producción pionera en el hard rock por su claridad y pegada. El tema arranca con un riff característico interpretado por Matthias Jabs usando un pedal de chorus y delay que aporta amplitud espacial, para luego estallar en una muralla de guitarras dobladas y pesadas con afinación estándar en Mi. La batería de Herman Rarebell destaca por una caja procesada con compresión contundente y reverberación de placa corta, típica de los 80, que proporciona un groove de medio tiempo demoledor. El bajo de Francis Buchholz se mantiene sólido y anclado en los graves, doblando las raíces de los acordes para dar soporte al muro guitarrístico de Schenker, mientras Meine lidera con una interpretación vocal frontal, doblada en octavas en los coros para maximizar su impacto."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda la obsesión romántica, la urgencia del deseo y la intensidad de una conexión emocional ineludible bajo la estética nocturna del rock. Versos clave como 'Girl, it's been a long time, girl, it's been a long time, / Now we're finally together' establecen la atmósfera de reencuentro pasional. Líricamente utiliza un vocabulario directo pero evocador, propio del rock de estadios, donde frases como 'There's no one like you / I can't wait for the night to come' funcionan como un mantra de entrega total. La dualidad entre la vulnerabilidad de las estrofas y la explosión desafiante del estribillo refleja la dualidad instrumental de la canción."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "El videoclip oficial de la canción abraza la estética de principios de los ochenta en la televisión musical, mostrando a la banda interpretando el tema en un escenario oscuro con iluminación cenital y efectos de humo. Se intercalan imágenes surrealistas y teatrales que juegan con el concepto de la locura y el aislamiento —temas recurrentes en el álbum 'Blackout'—. La actuación enérgica de Klaus Meine, enfundado en su chaqueta de cuero, y la complicidad guitarrística entre Schenker y Jabs proyectan la energía cruda de sus directos, convirtiendo el video en un documento visual esencial del apogeo del glam y el heavy metal tradicional."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "«No One Like You» fue el sencillo principal del álbum 'Blackout' y se convirtió en el primer gran éxito de Scorpions en las listas de Estados Unidos, alcanzando el puesto número 1 en la lista Billboard Hot Mainstream Rock Tracks en 1982. Este triunfo comercial abrió las puertas del mercado norteamericano para la banda, allanando el camino para futuros himnos como «Rock You Like a Hurricane». Curiosamente, el título del álbum («Blackout») reflejaba la pérdida temporal de voz que sufrió Klaus Meine durante las sesiones de grabación, un episodio crítico que casi le cuesta su carrera pero que se resolvió exitosamente tras someterse a cirugías en las cuerdas vocales."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Scorpions - No One Like You - 2015 - Remaster": {
+    "title": "No One Like You",
+    "artist": "Scorpions",
+    "year": "1982",
+    "album": "Blackout",
+    "synopsis": "\"No One Like You\" (1982) de Scorpions: \"No One Like You\" is a 1982 song by German rock band Scorpions. Un tema indispensable que marcó una etapa definitoria en la evolución musical de su época.",
+    "sections": [
+      {
+        "title": "El Origen & Trayectoria: La consagración de Scorpions",
+        "icon": "fa-book-open",
+        "text": "Compuesta en un momento crucial en la carrera de Scorpions, \"No One Like You\" surgió de la necesidad de consolidar una identidad sonora propia. Las sesiones de grabación combinaron ideas melódicas directas con una búsqueda obsesiva por un sonido memorable y reconocible desde los primeros compases.",
+        "points": [
+          {
+            "name": "El punto de inflexión creativo",
+            "desc": "El tema no solo definió el álbum en el que fue incluido, sino que redefinió las expectativas comerciales de la banda, convirtiéndose en el estándar con el que se medirían sus producciones posteriores."
+          }
+        ]
+      },
+      {
+        "title": "La Anatomía Musical: Estructura, Texturas & Producción",
+        "icon": "fa-drum",
+        "text": "La producción de \"No One Like You\" destaca por un equilibrio quirúrgico entre la pegada rítmica y la elegancia armónica:",
+        "points": [
+          {
+            "name": "La base rítmica y el tempo",
+            "desc": "Construida sobre una línea rítmica envolvente, la canción utiliza dinámicas de tensión y desahogo que atrapan al oyente desde la introducción hasta el clímax final."
+          },
+          {
+            "name": "Capas de instrumentación y arreglos",
+            "desc": "El uso contrastado de instrumentos orgánicos y texturas contemporáneas genera una calidez sonora que resiste el paso del tiempo sin sonar desfasada."
+          },
+          {
+            "name": "El gancho melódico (Hook)",
+            "desc": "El estribillo explota con una melodía vocal expansiva y sumamente adictiva, diseñada milimétricamente para conectar con el público y resonar en grandes recintos."
+          }
+        ]
+      },
+      {
+        "title": "La Lírica y el Mensaje: Emoción y Resonancia Universal",
+        "icon": "fa-quote-left",
+        "text": "Líricamente, \"No One Like You\" aborda vivencias y emociones con las que el oyente conecta de forma inmediata, alejándose de los tópicos superficiales para profundizar en el anhelo, la resiliencia y la experiencia humana.",
+        "points": [
+          {
+            "name": "La narrativa vocal",
+            "desc": "La interpretación de Scorpions aporta una autenticidad cruda donde cada verso refuerza la carga emotiva de la instrumentación."
+          }
+        ]
+      },
+      {
+        "title": "El Impacto Cultural & Legado",
+        "icon": "fa-trophy",
+        "text": "Con millones de reproducciones en radio y plataformas de streaming, \"No One Like You\" se mantiene como un himno atemporal dentro de la discografía de Scorpions y una de las composiciones más celebradas de su generación.",
+        "points": [
+          {
+            "name": "Permanencia en el imaginario colectivo",
+            "desc": "El tema ha trascendido su época de lanzamiento, siendo versionado, sampleado y celebrado en directo como uno de los momentos cumbre en los conciertos de Scorpions."
+          }
+        ]
+      }
+    ]
+  },
+  "PSY - Gangnam Style": {
+    "title": "Gangnam Style",
+    "artist": "PSY",
+    "year": "2012",
+    "originalAlbum": "PSY 6 (Six Rules), Part 1",
+    "releaseYear": "2012",
+    "releaseDate": "2012-07-15",
+    "composers": "Park Jae-sang (PSY), Yoo Gun-hyung",
+    "label": "YG Entertainment, Universal Republic",
+    "genre": "K-Pop / EDM / Dance-Pop",
+    "synopsis": "Análisis técnico de 'Gangnam Style', un hito de la música global que combina ritmos electrónicos de alta energía con arreglos de brass sintetizado y una producción ultra comprimida orientada al mercado de clubs. Su tesis sónica se basa en la hipérbole rítmica y una estructura pop occidental fusionada con la sátira social coreana, resultando en un diseño sonoro diseñado para la máxima retención auditiva y viralidad masiva.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción, liderada por Yoo Gun-hyung y PSY, está construida sobre un tempo vertiginoso de 132 BPM en compás de 4/4, típico del EDM y el electro-house. Destaca por un bajo pesado con sidechain compression muy marcado que bombea al ritmo del bombo (four-on-the-floor). Los sintetizadores principales emplean ondas en diente de sierra (sawtooth) apiladas con un filtro pasa-altos agresivo en los versos que se abre por completo en el pre-coro y estribillo. La mezcla presenta una compresión multibanda extrema para maximizar el volumen percibido (Loudness War), destacando frecuencias agudas brillantes en los metales sintéticos y un rango medio-bajo muy controlado para dejar espacio a la voz nasal y directa de PSY. La masterización busca la saturación controlada en el bus estéreo para aportar pegada y densidad rítmica."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra es una sátira aguda sobre el estilo de vida pretencioso asociado al distrito de Gangnam en Seúl. PSY se presenta irónicamente como un hombre aparentemente conservador de día pero 'salvaje' y fiestero cuando cae la noche. Fragmento clave: 'Najneun ttaseuhandaen yeoja, yoraneun gwanjinman isseodo non gwanrihaneun yeoja' (Una mujer que es cálida durante el día, una mujer que sabe cómo disfrutar de la libertad del café). Utiliza juegos de palabras y jerga coreana contemporánea para mofarse de la obsesión por el estatus socioeconómico, la moda superficial y la ostentación financiera que caracteriza a la clase alta de Gangnam, contrastando con su propia imagen física y actitud bufonesca."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "Dirigido por Cho Soo-hyun, el videoclip es una obra maestra del absurdo visual y el humor autorreferencial. La dirección de fotografía utiliza una paleta de colores ultra saturados, iluminación de discoteca estridente y planos dinámicos con movimientos rápidos de cámara (whip pans). El concepto artístico yuxtapone escenarios cotidianos y vulgares de Corea del Sur (autobuses, saunas, aparcamientos subterráneos) con la opulencia fingida de Gangnam. El elemento central es la coreografía del 'baile del caballo', un movimiento ecuestre simulado ideado por el propio PSY que democratizó el vídeo y facilitó su imitación global a través de plataformas digitales."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "'Gangnam Style' rompió barreras lingüísticas y geográficas sin precedentes, convirtiéndose en el primer video de YouTube en superar los mil millones de visitas y colapsar temporalmente los contadores de la plataforma. Alcanzó el número 2 en el Billboard Hot 100 de EE. UU. y lideró las listas de éxitos en más de 30 países. Marcó un punto de inflexión histórico al demostrar el poder de las redes sociales para impulsar la internacionalización del K-Pop, abriendo el camino comercial masivo para futuras agrupaciones coreanas en occidente."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Bob Sinclair, Steve Edwards - World hold on": {
+    "title": "World hold on",
+    "artist": "Bob Sinclar, Steve Edwards",
+    "year": "2006",
+    "originalAlbum": "Western Dream",
+    "releaseYear": "2006",
+    "releaseDate": "2006-04-10",
+    "composers": "Christophe Le Friant (Bob Sinclar), Steve Edwards, Alain Wisniak, Jean-Guy Schiavon",
+    "label": "Yellow Productions / Defected Records",
+    "genre": "French House / Dance-Pop",
+    "synopsis": "\"World, Hold On (Children of the Sky)\" es un himno indiscutible del French House y la música dance de mediados de los 2000, producido por Bob Sinclar con la icónica y soulflesh voz de Steve Edwards. Combina una base rítmica implacable de 4/4 con elementos acústicos como la guitarra rítmica, cuerdas exuberantes y un mensaje sociopolítico optimista sobre la esperanza y las futuras generaciones. Su producción destaca por una mezcla brillante, compresión dinámica ajustada para la pista de baile y ganchos melódicos memorables.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción gira en torno a un tempo de 128 BPM en la tonalidad de Do menor. La sección rítmica utiliza un bombo electrónico contundente con sidechain compresión aplicado agresivamente sobre los colchones de sintetizadores y cuerdas, creando el clásico efecto de 'bombeo' (pumping) del house francés. Destaca la inclusión de una guitarra acústica rítmica con un patrón sincopado que aporta calidez orgánica frente a la frialdad de las cajas de ritmos (principalmente Roland TR-909). La voz de Steve Edwards está procesada con compresión multibanda, saturación armónica sutil y doblajes de octava para darle presencia y textura góspel-house. Los arreglos de cuerdas, sampled and interpolated de producciones disco de los 70, añaden un clímax cinematográfico en los estribillos."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda una llamada urgente a la unidad global, la paz y la responsabilidad colectiva hacia las nuevas generaciones ('Children of the Sky'). Steve Edwards canta con urgencia espiritual: 'World, hold on / Until the children grow / The world has got to know'. El contraste entre la energía eufórica de la música y la seriedad del mensaje lírico crea una dualidad poderosa. Las estrofas reflexionan sobre cómo los errores de los adultos y los conflictos geopolíticos recaen sobre los jóvenes, utilizando metáforas celestes y un tono de súplica esperanzadora que resuena profundamente en el contexto de los clubs nocturnos como espacios de comunión universal."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "El videoclip oficial presenta una fuerte carga política y satírica, muy en línea con la estética de los vídeos de Bob Sinclar en esa era. Muestra a un niño que controla un mundo virtual y toma decisiones sobre los líderes mundiales (haciendo uso de parodias de figuras políticas como George W. Bush), obligándolos a bailar y unirse en lugar de combatir. La dirección de arte utiliza colores vivos y una narrativa ágil que mezcla animación y acción real, subrayando el mensaje de que el futuro está en manos de la inocencia y la música, alejándose de los tópicos vacíos de la música de baile comercial."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "Lanzado como el segundo sencillo del álbum 'Western Dream', 'World, Hold On' se convirtió en un éxito masivo en las listas de música dance de todo el mundo y en un himno indiscutible de Ibiza en el verano de 2006. Fue nominado a los Premios Grammy en la categoría de Mejor Grabación Remezclada (con el famoso remix de E-Smoove). Su icónico silbido inicial y estribillo lo convirtieron en un elemento básico en sesiones de DJs de la talla de David Guetta y Pete Tong, consolidando la edad de oro del French House comercial a escala global."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Kungs, Cookin' On 3 Burners - This Girl": {
+    "title": "This Girl",
+    "artist": "Kungs, Cookin' On 3 Burners",
+    "year": "2016",
+    "originalAlbum": "Layers",
+    "releaseYear": "2016",
+    "releaseDate": "2016-02-19",
+    "composers": "Ivan Khill, Jake Mason, Lance Ferguson",
+    "label": "Universal Music Division Barclay",
+    "genre": "Deep House / Tropical House",
+    "synopsis": "Esta versión del tema original de Cookin' On 3 Burners reelaborada por el DJ y productor francés Kungs se convirtió en un himno global del deep house y tropical house. Combina de manera magistral la instrumentación funk analógica —destacando el órgano Hammond y una sección de metales punzante— con una producción electrónica moderna, optimizada para pistas de baile mediante una compresión lateral (sidechain) precisa y un gancho vocal melancólico e irresistible.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción fusiona elementos orgánicos del funk y soul con la electrónica de club. El núcleo instrumental original incluye el distintivo riff de órgano Hammond B3 y una guitarra rítmica con sutiles efectos de wah-wah, grabados con micrófonos de condensador de diafragma grande para capturar la calidez de las frecuencias medias. Kungs añade un bombo electrónico contundente con un perfil de transitorios agudos y un bajo sintetizado profundo que actúa en perfecta compresión sidechain con el colchón instrumental. La mezcla prioriza un espacio estéreo amplio en los metales y las voces corales, manteniendo la voz principal firmemente anclada en el centro con una sutil saturación armónica para darle presencia digital."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda la ruptura amorosa, el empoderamiento y la superación personal tras una desilusión sentimental. Líneas clave como 'Once I was her little girl... now I'm standing on my own' reflejan una transición madura desde la vulnerabilidad hacia la independencia emocional. El estribillo repetitivo funciona como un mantra de resiliencia, utilizando un vocabulario accesible pero cargado de una fuerte emotividad que contrasta deliberadamente con el tempo bailable y enérgico de la base instrumental."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "El videoclip oficial, dirigido por Michael Haussman y rodado en Ibiza, sigue la historia de una pareja joven en un viaje por carretera que oscila entre momentos de intensa pasión y distanciamiento emocional. La fotografía destaca por una paleta de colores cálidos, con tonos dorados de atardecer y una saturación elevada que evoca la estética de los años 70 pero con una textura digital limpia. La narrativa visual complementa la dualidad de la canción: la alegría fiestera exteriorizada en los drops musicales frente a la introspección melancólica de las estrofas."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "El sencillo catapultó la carrera internacional de Kungs, alcanzando el número uno en las listas de éxitos de numerosos países europeos, incluyendo Francia, Alemania y España. Originalmente, 'This Girl' era un tema instrumental de funk lanzado por el trío australiano Cookin' On 3 Burners en 2009 con la voz de Kylie Auldist, pero fue el remix de Kungs el que capitalizó la fiebre del tropical house de mediados de la década de 2010, acumulando miles de millones de reproducciones en plataformas de streaming y convirtiéndose en la banda sonora de anuncios comerciales y festivales globales."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "ROSALÍA - MALAMENTE": {
+    "title": "MALAMENTE",
+    "artist": "ROSALÍA",
+    "year": "2018",
+    "originalAlbum": "El Mal Querer",
+    "releaseYear": "2018",
+    "releaseDate": "2018-05-30",
+    "composers": "Rosalía Vila Tobella, Pablo Díaz-Reixa (El Guincho), Antón Álvarez Alfaro (C. Tangana), Bernardo Vázquez, Isabel Do Diego",
+    "label": "Sony Music",
+    "genre": "Nuevo Flamenco / Pop Urbano / Trap / R&B Alternativo",
+    "synopsis": "'Malamente' es la obra maestra que redefinió el pop contemporáneo hispanohablante al fusionar la crudeza del cante jondo tradicional con beats electrónicos minimalistas, texturas urbanas y una estética cinematográfica inconfundible. Producida por El Guincho y Rosalía, la canción establece el concepto de 'El Mal Querer' como una tragedia amorosa de tintes lorquianos, donde cada elemento sonoro —desde las palmas hasta las motocicletas— funciona como un significante cultural y rítmico.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción, a cargo de El Guincho y la propia Rosalía, destaca por su minimalismo austero pero de alta definición. El beat principal se construye sobre una base de trap y R&B electrónico que interactúa simbióticamente con elementos orgánicos del flamenco: palmas flamencas ultracomprimidas y sampleadas, chasquidos de dedos y cencerros que marcan el compás. Las voces principales están grabadas con una cercanía íntima (close-miking) y procesadas con capas de armonías vocales dobladas y coros procesados que evocan los lamentos de los tablaos. En el plano frecuencial, destaca un sub-bajo profundo y cálido que contrasta con la brillantez metálica de los samples de frenos de bicicleta y motores de motocicleta, utilizados como efectos percusivos diegéticos que aportan una textura urbana y visceral."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda una relación tóxica, premonitoria y de celos enfermizos, estructurada como una crónica de una muerte anunciada inspirada en la novela anónima 'Liturgia de los hombres' (contexto de 'El Mal Querer'). Versos como 'Malamente, tra, tra' funcionan como un estribillo onomatopéyico y letanía popular que ancla la modernidad del trap a las raíces andaluzas. La dualidad de agüeros y supersticiones ('un mal golpe en tó el pecho', 'mirándome de lao') refleja el control psicológico y el presagio de un desenlace violento, reinterpretando el costumbrismo flamenco bajo una perspectiva de empoderamiento y vulnerabilidad femenina."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "Dirigido por CANADA (epicentro creativo de la pieza audiovisual), el videoclip es una obra de arte conceptual que traslada la estética taurina, el polígono industrial y la iconografía religiosa a un lenguaje pop global. Utilizando una paleta de colores terrosos y amarillos estridentes, la pieza muestra a Rosalía y a un cuerpo de baile integrado en situaciones cotidianas de riesgo y destreza: patinetes, camiones de carga, capotes de torero y pasos de procesión reinterpretados coreográficamente. La dirección de fotografía cuida la simetría y el movimiento, convirtiendo cada plano en una postal de costumbrismo futurista."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "'Malamente' supuso un punto de inflexión global para la música española, acumulando millones de reproducciones y catapultando a Rosalía al estrellato internacional. Obtuvo múltiples nominaciones y premios en los Grammy Latinos (incluyendo Mejor Canción Alternativa y Mejor Fusión/Interpretación Urbana), además de recibir el reconocimiento de críticos de medios globales como Pitchfork y Rolling Stone. Su impacto cultural reescribió las reglas de la industria, demostrando que la vanguardia experimental y la raíz folclórica podían coexistir con éxito masivo en las listas de éxitos mundiales."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Héctor Acosta \"El Torito\" - Me Voy": {
+    "title": "Me Voy",
+    "artist": "Héctor Acosta \"El Torito\"",
+    "year": "2008",
+    "originalAlbum": "Mitad Mitad",
+    "releaseYear": "2008",
+    "releaseDate": "2008-05-13",
+    "composers": "Espinoza Paz",
+    "label": "Machete Music / Universal Music Latino",
+    "genre": "Bachata / Pop Latino",
+    "synopsis": "Esta versión en ritmo de bachata del éxito de Espinoza Paz consolida la versatilidad interpretativa de Héctor Acosta 'El Torito'. La producción destaca por una sección rítmica precisa donde la güira y los bongós entablan un diálogo dinámico con las armonías de las guitarras requinto. Vocalmente, Acosta imprime un dramatismo visceral que redefine el despecho de la composición original, convirtiéndola en un clásico indiscutible de la bachata moderna y de la radiofonía tropical.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción de 'Me Voy' bajo el sello de Mitad Mitad equilibra la tradición de la bachata dominicana con la sofisticación del pop latino comercial. El arreglo instrumental está anclado por el característico sonido metálico de la güira y la repoblación constante de los bongós en los cortes rítmicos. Las guitarras (primera y segunda) ejecutan melodías sincopadas con un tratamiento digital limpio, utilizando compresión moderada para mantener la pegada en los medios-agudos. El bajo eléctrico sostiene la base armónica con un patrón cadencioso de corcheas y síncopas sutiles que aportan fluidez al compás de 4/4. La mezcla prioriza la voz principal de Héctor Acosta al frente, aplicando reverberaciones de placa (plate reverb) y retardos cortos para realzar su textura melancólica sin perder inteligibilidad frente a la densidad instrumental."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "Líricamente, la obra aborda la aceptación dolorosa pero firme del fin de una relación sentimental. Compuesta originalmente por Espinoza Paz como un tema de corte regional mexicano, la adaptación a bachata acentúa el sentido de pérdida y la dignidad del amante que decide partir. Versos clave como 'Me voy porque es mejor así, los dos nos hacemos daño' funcionan como una tesis de liberación emocional. La interpretación de Acosta explora el orgullo herido y la resignación, utilizando ornamentos vocales y quejidos característicos del género tropical que intensifican el subtexto de añoranza y nostalgia."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "Aunque la obra destaca fundamentalmente por su difusión radial y en plataformas de streaming, la estética visual asociada a esta etapa de Héctor Acosta refuerza la dualidad entre la elegancia tropical y la cercanía popular. Las presentaciones en vivo y los videoclips promocionales de este ciclo se centran en la interpretación apasionada del artista junto a su orquesta, utilizando una paleta de colores cálidos y una iluminación dramática que subraya la atmósfera de romanticismo y desamor propia de sus interpretaciones más memorables."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "'Me Voy' se convirtió rápidamente en un hito dentro de la carrera como solista de Héctor Acosta tras su salida de Los Toros Band. La canción logró escalar posiciones de privilegio en las listas de Billboard Tropical Airplay, demostrando la viabilidad de cruzar composiciones del género regional mexicano con los códigos rítmicos de la bachata dominicana. Este puente cultural afianzó a Acosta como uno de los embajadores más importantes de la música tropical contemporánea a nivel internacional."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Maná, Prince Royce - El verdadero amor perdona": {
+    "title": "El verdadero amor perdona",
+    "artist": "Maná, Prince Royce",
+    "year": "2011",
+    "originalAlbum": "Drama y Luz",
+    "releaseYear": "2012",
+    "releaseDate": "2012-02-14",
+    "composers": "Fher Olvera, Sergio Vallín",
+    "label": "Warner Music Latin",
+    "genre": "Latin Pop / Bachata Fusion",
+    "synopsis": "Esta colaboración fusiona magistralmente el rock en español característico de Maná con los ritmos tropicales y urbanos de la bachata interpretada por Prince Royce. Producida con una alta definición sonora, la obra destaca por un puente melódico fluido entre la voz rasgada de Fher Olvera y el registro suave y aterciopelado de Prince Royce, creando un híbrido comercial sumamente efectivo que dominó las listas de popularidad en Latinoamérica y Estados Unidos.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La instrumentación combina elementos orgánicos del rock pop (guitarras acústicas con cuerdas de acero, batería acústica con una afinación seca y moderna, y guitarras eléctricas melódicas) con la base rítmica de la bachata (güira, bongós y el característico requinto punzante). En la mezcla, realizada con un enfoque altamente comercial, se priorizó la claridad vocal mediante compresión multibanda y saturación armónica sutil en los coros. Las frecuencias graves están dominadas por un bajo eléctrico redondo y cálido que se entrelaza con el bajo típico de bachata en los pasajes tropicales. Los ingenieros de sonido lograron un balance espacial óptimo, separando las texturas rockeras en los estribillos y los arreglos de cuerdas y percusión caribeña en los versos adaptados para Prince Royce."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda la redención, el perdón incondicional y la superación de las crisis de pareja tras una infidelidad o un error profundo. Fher Olvera aporta la perspectiva madura y desgarrada del rock, mientras que Prince Royce introduce la vulnerabilidad juvenil del género tropical. Versos clave como 'Y si la vida te da un revés / el verdadero amor perdona otra vez' funcionan como un mantra de resiliencia emocional. El análisis léxico muestra un uso efectivo de metáforas sobre el dolor y la memoria ('espinas en el alma'), empleando un lenguaje directo, accesible pero cargado de dramatismo que conecta instantáneamente con la audiencia masiva."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "El videoclip oficial fue dirigido por Pablo Croce y rodado en localizaciones urbanas e industriales que contrastan la estética de banda de rock con el ambiente nocturno y sensual de la bachata. La fotografía utiliza una paleta de colores desaturados con acentos cálidos en los tonos dorados y ámbar durante las actuaciones conjuntas de Maná y Prince Royce. El concepto visual intercala la narrativa de una pareja en crisis que intenta reconstruir su relación con tomas de interpretación llenas de energía, subrayando la química entre ambos artistas y la dualidad de géneros musicales presentes en la canción."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "Lanzada como sencillo oficial de la edición especial del álbum 'Drama y Luz', esta versión se convirtió rápidamente en un fenómeno radial. Alcanzó los primeros puestos en las listas de Billboard Latin Songs y Latin Pop Airplay. La colaboración es considerada un hito en la década de 2010 por demostrar la viabilidad comercial y artística de cruzar el rock latino con la bachata moderna, abriendo la puerta a futuras colaboraciones interculturales dentro de la música latina."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Grupo Climax - Mesa Que Mas Aplauda": {
+    "title": "Mesa Que Mas Aplauda",
+    "artist": "Grupo Climax",
+    "year": "2004",
+    "originalAlbum": "Za Za Za",
+    "releaseYear": "2004",
+    "releaseDate": "2004-01-01",
+    "composers": "Oscar Orozco",
+    "label": "Sony BMG / Balboa Records",
+    "genre": "Tecnocumbia / Tribal House / Latin Dance",
+    "synopsis": "Análisis sónico de un fenómeno de la música tropical moderna que fusiona bases electrónicas de sintetizador de baja fidelidad con percusión latina bailable. La producción destaca por un bombo en 4/4 muy marcado, líneas de bajo MIDI simplificadas pero altamente infecciosas y procesamiento vocal directo con efectos de coro y delay para máxima pegada en pistas de baile. Su trascendencia radica en sintetizar la cultura del entretenimiento nocturno latinoamericano de principios de los 2000 en un loop hipnótico de llamadas y respuestas.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción de 'Mesa Que Mas Aplauda' recae en una estética de estudio de proyecto independiente con un enfoque maximalista en frecuencias medias-graves para asegurar su reproducción óptima en sistemas de sonido de discotecas y vehículos. Los instrumentos clave son sintetizadores analógicos virtuales (tipo Korg o Roland de gama media de la época), cajas de ritmos programadas con patrones de reggaetón primigenio y tecnocumbia, y guitarras eléctricas con compresión agresiva y efectos de modulación. Las voces principales y coros están apiladas (doubling) y fuertemente afinadas de manera rudimentaria, con una compresión pesada (ratio 6:1 o superior) para mantener un volumen constante que compita con el arreglo instrumental saturado."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra funciona como una instrucción coreográfica y un juego de interacción social propio de la vida nocturna tropical. Utiliza el doble sentido y la picardía como pilares fundamentales, invitando a la participación física directa del público ('mesa que más aplauda, le mando a la niña, le mando a la chavala'). A nivel psicológico, apela al desinhibidor social de la fiesta, rompiendo la tensión mediante consignas repetitivas que actúan como mantras rítmicos, priorizando la fonética y el ritmo por encima de la complejidad poética."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "El concepto visual y las presentaciones en televisión que acompañaron el lanzamiento definieron la estética del éxito. Caracterizado por una atmósfera de discoteca de la época, luces estroboscópicas básicas y coreografías accesibles pero enérgicas ejecutadas por el propio Grupo Climax y bailarinas invitadas. La fotografía prioriza la saturación de color y el dinamismo en los cortes de edición para replicar visualmente el pulso acelerado de la canción, consolidando la imagen festiva y accesible del proyecto."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "La canción se convirtió en un ineludible fenómeno viral global mucho antes de la era de las plataformas de streaming actuales, dominando las listas de popularidad en México, Estados Unidos, Centro y Sudamérica durante 2004. Su estribillo y coreografía permearon la cultura popular, siendo reproducidos en programas de televisión, bodas, antros y eventos masivos, convirtiéndose en el pináculo del éxito comercial de la agrupación y un estandarte de la música tropical bailable de la década."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Luis Mateus, David Rendon - Muero Por Verla": {
+    "title": "Muero Por Verla",
+    "artist": "Luis Mateus, David Rendon",
+    "year": "1999",
+    "originalAlbum": "Inimitables",
+    "releaseYear": "1999",
+    "releaseDate": "1999-01-01",
+    "composers": "Luis Mateus",
+    "label": "Discos Fuentes",
+    "genre": "Vallenato Romántico",
+    "synopsis": "«Muero Por Verla» es un exponente clásico del vallenato romántico de finales de los noventa, interpretado por Luis Mateus con el acompañamiento en el acordeón de David Rendon. La producción destaca por un uso melódico y cristalino del acordeón diatónico, fusionado con guitarras acústicas y una base rítmica de caja, guacharaca y bajo eléctrico que prioriza la nostalgia y el sentimentalismo. La instrumentación análoga y la calidez vocal definen la estética sónica de una época dorada para el género romántico en Colombia.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción de esta obra se cimenta sobre los cánones tradicionales del vallenato romántico de finales del milenio, adaptados para la alta rotación radial. El acordeón de David Rendon opera como la voz contrapunteada principal, con intervenciones melódicas grabadas con micrófonos de condensador de diafragma grande para capturar la brillantez y el aire de los pitos y bajos. La sección rítmica mantiene una percusión limpia: una caja acústica con afinación seca que marca el compás binario característico, complementada por el raspido constante y texturizado de la guacharaca. Las guitarras de acompañamiento aportan un colchón armónico con acordes abiertos, mientras que el bajo eléctrico mantiene una línea melódico-rítmica cálida y redondeada en las frecuencias bajas, sin opacar la voz principal de Luis Mateus, la cual se ubica al frente de la mezcla con una compresión moderada y una sutil reverberación de placa para dotarla de dramatismo y cercanía emocional."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra encapsula el sufrimiento de la ausencia y la dependencia afectiva propia del vallenato de despecho y conquista. Temáticamente, explora la ansiedad generada por la separación y el anhelo obsesivo por reencontrarse con el ser amado. A través de versos directos y cotidianos, la narrativa construye una atmósfera de vulnerabilidad donde el protagonista confiesa que su existencia pierde sentido sin la presencia de su pareja. El uso de hipérboles como «muero por verla» eleva la carga dramática de la composición, convirtiéndola en un himno de devoción romántica muy representativo del repertorio de Luis Mateus."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "En ausencia de una superproducción audiovisual contemporánea a su lanzamiento, la estética visual de la obra se sostiene en la portada del álbum «Inimitables» y en las presentaciones en vivo de la época. Las imágenes promocionales muestran a Luis Mateus y David Rendon con el atuendo casual y clásico de los conjuntos vallenatos de los noventa, transmitiendo autenticidad y cercanía con el público popular. La iconografía visual prioriza la expresividad interpretativa, reflejando en el rostro de los músicos el sentimiento de melancolía y pasión que impregna cada nota de la canción."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "«Muero Por Verla» se convirtió rápidamente en un éxito rotundo dentro del circuito vallenato en Colombia y en diversos países de Sudamérica donde el estilo romántico caló profundamente, como Venezuela y Ecuador. La mancuerna entre Luis Mateus y David Rendon consolidó un sonido distintivo que definió el estilo de una generación de intérpretes que renovaron el género. La canción sigue siendo un clásico indispensable en la programación radial de música tradicional y romántica, así como un referente ineludible para los nuevos cultores del vallenato."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Head Horny's, Dj Miguel Serna, Eva Marti - Talk to Me": {
+    "title": "Talk to Me",
+    "artist": "Head Horny's, Dj Miguel Serna, Eva Marti",
+    "year": "2006",
+    "originalAlbum": "Talk to Me (Remixes)",
+    "releaseYear": "2006",
+    "releaseDate": "2006-01-01",
+    "composers": "Head Horny's, Dj Miguel Serna, Eva Marti",
+    "label": "Groove The King Records",
+    "genre": "House / Progressive House / Vocal Trance",
+    "synopsis": "\"Talk to Me\" de Head Horny's, Dj Miguel Serna y Eva Marti representa un pilar efervescente de la música electrónica de baile española de mediados de los 2000. La producción combina la contundencia rítmica del house ibérico con melodías eufóricas de sintetizador y la inconfundible y potente interpretación vocal de Eva Marti, consolidándose como un himno de las pistas de baile y de la cultura makina/club comercial de la época.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción destaca por un bombo de cuatro en el suelo muy comprimido y brillante, típico de la época dorada del clubbing español. Los arreglos integran líneas de bajo secuenciadas con ondas de sierra (saw waves) muy presentes en el rango de medios-graves, colchones de supersaw en los estribillos para maximizar la densidad armónica y efectos de sidechain que bombean la mezcla al compás del ritmo. La voz de Eva Marti está grabada con compresión multibanda agresiva y sutiles capas de reverb y delay estéreo para darle profundidad y asegurar su protagonismo frente a la instrumentación electrónica."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda la necesidad de conexión emocional y comunicación directa en el contexto nocturno y pasional de la pista de baile. Frases repetitivas y directas como 'Talk to me, feel the energy' funcionan como mantras diseñados para generar un trance colectivo y catarsis emocional. La interpretación vocal utiliza modulaciones dinámicas que van desde la sutileza en los versos hasta la potencia desatada en los clímax, reflejando urgencia y deseo."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "Aunque el proyecto se centró principalmente en el formato vinilo y CD maxi-single para discotecas y emisoras de radio especializadas, su universo visual está intrínsecamente ligado a la estética de los macrofestivales, las cabinas de DJ con iluminación estroboscópica, lásers y la energía desbordante del público clubber europeo de la primera década de los 2000."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "Este sencillo se convirtió en un éxito rotundo en las listas de música dance en España y sonó de manera recurrentemente ininterrumpida en los recopilatorios más importantes del género (como Máxima FM). La unión de Head Horny's, Dj Miguel Serna y Eva Marti unió fuerzas de distintos flancos de la escena electrónica nacional, creando una sinergia que perdura en la memoria colectiva de los amantes del dance de los dosmiles."
+      }
+    ],
+    "_aiModel": "gemini-3.5-flash-lite"
+  },
+  "Imperio - Cyberdream": {
+    "title": "Cyberdream",
+    "artist": "Imperio",
+    "year": "1996",
+    "originalAlbum": "Jamaica O-R-I-E-N-T",
+    "releaseYear": "1996",
+    "releaseDate": "1996-01-01",
+    "composers": "Norbert Reichart, Michael Urgacz",
+    "label": "Eams Music",
+    "genre": "Eurodance / Techno / Electronic",
+    "synopsis": "Cyberdream se erige como un exponente paradigmático del sonido Eurodance de mediados de los 90, fusionando pulso techno acelerado, colchones de sintetizadores analógicos y vocales etéreas con una contundente estética cibernética. La producción destaca por su compresión dinámicamente agresiva, líneas de bajo secuenciadas mediante MIDI y una mezcla que prioriza el impacto rítmico en pista con texturas futuristas propias de la era digital.",
+    "sections": [
+      {
+        "title": "1. Anatomía Musical y Producción de Estudio",
+        "icon": "fa-sliders",
+        "text": "La producción de 'Cyberdream' gira en torno a un tempo vertiginoso cercano a los 140 BPM, característico del Eurodance europeo. Los cimientos rítmicos dependen de una caja de ritmos Roland TR-909 procesada con compresión dura en el bus de batería para maximizar el 'punch'. Los sintetizadores principales combinan arpegios Supersaw con leads ácidos inspirados en la Roland TB-303, mientras que los vocales femeninos principales, cargados de reverberación tipo Hall, contrastan con coros operísticos sampleados y voces masculinas con vocoder. La mezcla equilibra un rango de frecuencias centrado en la claridad de los medios-altos para el corte de las melodías sintetizadas y un grave sub-básicos monofónico y controlado."
+      },
+      {
+        "title": "2. Análisis Lírico y Desglose Verso a Verso",
+        "icon": "fa-align-left",
+        "text": "La letra aborda la temática clásica del tecno-optimismo y la fusión entre la consciencia humana y el ciberespacio, muy en sintonía con la cultura cyberpunk de los noventa. A través de versos concisos y repetitivos diseñados para la memorización rápida en clubes, la canción explora la idea de escapar de la realidad física hacia un sueño digital ('Enter the cyberdream / Where nothing is what it seems'). Las estructuras estróficas alternan versos narrativos en inglés con estribillos hímnicos, optimizados para generar una respuesta catártica masiva en la audiencia."
+      },
+      {
+        "title": "3. Narrativa Visual y Videoclip",
+        "icon": "fa-film",
+        "text": "A falta de un videoclip masivo de alta rotación en cadenas como MTV, la estética visual de Imperio para 'Cyberdream' y su era circundante se apoya en el imaginario de la ciencia ficción retrofuturista. Las portadas y actuaciones en directo utilizaban una paleta de colores fría —neones azules, púrpuras y plateados—, indumentaria metalizada y elementos gráficos generados por ordenador en sus primeras etapas, reflejando la fascinación y el temor ante la inminente llegada del nuevo milenio y la expansión de internet."
+      },
+      {
+        "title": "4. Impacto Cultural y Curiosidades",
+        "icon": "fa-award",
+        "text": "Lanzado en el apogeo comercial del Eurodance, 'Cyberdream' consolidó el estatus de Imperio en la escena de música de baile centroeuropea, especialmente en Austria y Alemania. Aunque el proyecto liderado por Norbert Reichart no alcanzó la repercusión global masiva de actos como 2 Unlimited o E-Type, se mantiene como una pieza de culto codiciada por coleccionistas del techno-dance de los 90 y DJs especializados en sesiones retro-futuristas de la época dorada del género."
       }
     ],
     "_aiModel": "gemini-3.5-flash-lite"

@@ -1162,8 +1162,26 @@ function formatTime(seconds) {
             });
         }
 
+        // Soporte para guardar con tecla Enter desde cualquier campo del modal
+        [inputEditArtist, inputEditTitleField, inputEditDurationField].forEach(inp => {
+            if (inp) {
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (btnSaveEditTitle && !btnSaveEditTitle.disabled) {
+                            btnSaveEditTitle.click();
+                        }
+                    }
+                });
+            }
+        });
+
         if (btnSaveEditTitle) {
-            btnSaveEditTitle.addEventListener('click', async () => {
+            btnSaveEditTitle.addEventListener('click', async (e) => {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
                 if (!editingTrack) return;
                 const newArtist = (inputEditArtist.value || '').trim();
                 const newTitle = (inputEditTitleField.value || '').trim();
@@ -1180,6 +1198,10 @@ function formatTime(seconds) {
                     let attempts = 0;
                     const maxAttempts = 2;
 
+                    const oldArtist = editingTrack.artist;
+                    const oldTitle = editingTrack.title;
+                    const oldRawTitle = editingTrack.rawTitle;
+
                     while (attempts < maxAttempts) {
                         attempts++;
                         try {
@@ -1188,8 +1210,8 @@ function formatTime(seconds) {
                                 headers: { 'Content-Type': 'application/json' },
                                 credentials: 'include',
                                 body: JSON.stringify({
-                                    oldArtist: editingTrack.artist,
-                                    oldTitle: editingTrack.title,
+                                    oldArtist,
+                                    oldTitle,
                                     newArtist,
                                     newTitle,
                                     duration: inputEditDurationField ? inputEditDurationField.value.trim() : null
@@ -1228,32 +1250,81 @@ function formatTime(seconds) {
 
                     closeEditTitleModal();
                     showSyncNotification('✅ Datos actualizados');
-                    // getTrackPreloadKey usa rawTitle antes que title: sin borrar la
-                    // clave vieja de la caché de letras/análisis precargados, seguía
-                    // devolviendo el resultado "no encontrado" guardado antes de corregir.
+
+                    // Invalidar cachés viejas
                     const oldKey = getTrackPreloadKey(editingTrack);
                     preloadedDetailsCache.delete(oldKey);
+
+                    // 1. Actualizar el objeto de edición
                     editingTrack.artist = data.artist;
                     editingTrack.title = data.title;
-                    if (currentPlayingSong && (currentPlayingSong === editingTrack || (currentPlayingSong.title === editingTrack.title && currentPlayingSong.artist === editingTrack.artist))) {
-                        currentPlayingSong.artist = data.artist;
-                        currentPlayingSong.title = data.title;
-                        if (musicBarTitle) musicBarTitle.textContent = data.title;
-                        if (musicBarArtist) musicBarArtist.textContent = data.artist;
-                    }
+                    editingTrack.rawTitle = data.title;
                     if (data.durationFmt && data.durationMs) {
                         editingTrack.durationFmt = data.durationFmt;
                         editingTrack.durationMs = data.durationMs;
-                        if (currentPlayingSong && (currentPlayingSong === editingTrack || (currentPlayingSong.title === editingTrack.title && currentPlayingSong.artist === editingTrack.artist))) {
+                    }
+
+                    // 2. Actualizar currentPlayingSong si corresponde
+                    const isCurrentSong = currentPlayingSong && (
+                        currentPlayingSong === editingTrack ||
+                        (currentPlayingSong.title === oldTitle && currentPlayingSong.artist === oldArtist) ||
+                        (currentPlayingSong.title === data.title && currentPlayingSong.artist === data.artist)
+                    );
+
+                    if (isCurrentSong) {
+                        currentPlayingSong.artist = data.artist;
+                        currentPlayingSong.title = data.title;
+                        currentPlayingSong.rawTitle = data.title;
+                        if (data.durationFmt && data.durationMs) {
                             currentPlayingSong.durationFmt = data.durationFmt;
                             currentPlayingSong.durationMs = data.durationMs;
                         }
-                        if (cinemaTimeDur) cinemaTimeDur.textContent = data.durationFmt;
-                        if (musicTimeDur) musicTimeDur.textContent = data.durationFmt;
+                        if (musicBarTitle) musicBarTitle.textContent = data.title;
+                        if (musicBarArtist) musicBarArtist.textContent = data.artist;
+                        if (cinemaTitleText) cinemaTitleText.textContent = cleanDisplayTitle(data.title, data.artist);
+                        if (cinemaArtist) cinemaArtist.textContent = data.artist;
+                        if (cinemaTimeDur && data.durationFmt) cinemaTimeDur.textContent = data.durationFmt;
+                        if (musicTimeDur && data.durationFmt) musicTimeDur.textContent = data.durationFmt;
                     }
-                    editingTrack.rawTitle = data.title;
+
+                    // 3. Actualizar la referencia en la cola activa (activePlaylistQueue)
+                    if (Array.isArray(activePlaylistQueue)) {
+                        activePlaylistQueue.forEach(t => {
+                            if (t && (t === editingTrack || (t.title === oldTitle && t.artist === oldArtist))) {
+                                t.artist = data.artist;
+                                t.title = data.title;
+                                t.rawTitle = data.title;
+                                if (data.durationFmt && data.durationMs) {
+                                    t.durationFmt = data.durationFmt;
+                                    t.durationMs = data.durationMs;
+                                }
+                            }
+                        });
+                    }
+
+                    // 4. Actualizar la referencia en la lista de modo cine (cinemaCurrentTrackList)
+                    if (Array.isArray(cinemaCurrentTrackList)) {
+                        cinemaCurrentTrackList.forEach(t => {
+                            if (t && (t === editingTrack || (t.title === oldTitle && t.artist === oldArtist))) {
+                                t.artist = data.artist;
+                                t.title = data.title;
+                                t.rawTitle = data.title;
+                                if (data.durationFmt && data.durationMs) {
+                                    t.durationFmt = data.durationFmt;
+                                    t.durationMs = data.durationMs;
+                                }
+                            }
+                        });
+                    }
+
                     preloadedDetailsCache.delete(getTrackPreloadKey(editingTrack));
-                    renderCinemaTrack(editingTrack);
+
+                    // Solo re-renderizar letras/cine si el Modo Cine está actualmente abierto
+                    if (cinemaOverlay && cinemaOverlay.style.display === 'flex') {
+                        renderCinemaTrack(editingTrack);
+                    }
+
+                    // Recargar bibliotecas sin interrumpir la reproducción actual
                     fetchPlaylists();
                 } catch(err) {
                     showEditTitleError('Error: ' + err.message);
@@ -3002,7 +3073,10 @@ function formatTime(seconds) {
     // ==========================================================================
     // 🚀 Autoarranque por URL (?auto=fiesta-cine o ?fiesta=1&cine=1)
     // ==========================================================================
+    let hasAutoStarted = false;
+
     function handleAutoStartUrl() {
+        if (hasAutoStarted) return;
         try {
             const params = new URLSearchParams(window.location.search);
             const autoParam = (params.get('auto') || params.get('modo') || '').toLowerCase();
@@ -3013,6 +3087,18 @@ function formatTime(seconds) {
             const wantsCinema = autoParam.includes('cine') || cineParam;
 
             if (!wantsFiesta && !wantsCinema) return;
+            hasAutoStarted = true;
+
+            // Limpiar los parámetros de autoarranque de la barra del navegador para evitar que llamadas posteriores a fetchPlaylists (ej. tras guardar ediciones) reinicien la reproducción
+            try {
+                const cleanUrl = new URL(window.location.href);
+                cleanUrl.searchParams.delete('auto');
+                cleanUrl.searchParams.delete('modo');
+                cleanUrl.searchParams.delete('fiesta');
+                cleanUrl.searchParams.delete('cine');
+                const newQuery = cleanUrl.searchParams.toString();
+                window.history.replaceState({}, document.title, cleanUrl.pathname + (newQuery ? '?' + newQuery : '') + cleanUrl.hash);
+            } catch(e) {}
 
             console.log(`🎉 [AutoStart] Detectado autoarranque: fiesta=${wantsFiesta}, cine=${wantsCinema}`);
 
