@@ -1492,32 +1492,59 @@ function getTrackMetadata(artist, title) {
 
 
 
-function cleanDisplayTitle(rawTitle) {
+function cleanDisplayTitle(rawTitle, artist = '') {
     if (!rawTitle) return '';
     let title = String(rawTitle).trim();
+
+    // 0. Si el título empieza por "Artista - Canción", quitar el prefijo del artista
+    if (artist && title.includes(' - ')) {
+        const parts = title.split(' - ');
+        const candidateArtist = parts[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        const normArtist = String(artist).toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (candidateArtist.length >= 3 && (normArtist.includes(candidateArtist) || candidateArtist.includes(normArtist))) {
+            title = parts.slice(1).join(' - ').trim();
+        }
+    }
 
     // 1. Quitar corchetes enteros tipo [The Official 2010 FIFA World Cup (TM) Song] o [feat. ...]
     title = title.replace(/\s*\[[^\]]+\]/g, '');
 
-    // 2. Quitar menciones promocionales, bandas sonoras, eventos y películas tras guión o en paréntesis
-    title = title.replace(/\s*-\s*(?:From\s+.*?Soundtrack|From\s+the\s+Film|From\s+Barbie|From\s+["“].*?["”]|from\s+the\s+series|Spider-Man:.*?|The\s+Gong\s+Gong\s+Song.*?|Operación\s+Triunfo\s+\d{4}|Serenade\s+From\s+the\s+Stars).*/gi, '');
-    title = title.replace(/\s*[\(\[]\s*(?:The\s+Official\s+\d{4}\s+FIFA.*?|Official\s+Song\s+UEFA.*?|from\s+DreamWorks.*?|Fifty\s+Shades\s+Darker|From\s+.*?Soundtrack)\s*[\)\]]/gi, '');
+    // 2. Quitar caracteres asiáticos en paréntesis (ej. (纯享版), (강남스타일))
+    title = title.replace(/\s*\([\u4e00-\u9fa5\uac00-\ud7af\u3040-\u30ff]+\)/g, '');
 
-    // 3. Quitar videos oficiales, audios, lyric videos entre paréntesis
+    // 3. Quitar enfrentamientos/versus en paréntesis (ej. (Avicii Vs. Nicky Romero), (Kungs Vs. Cookin' On 3 Burners))
+    title = title.replace(/\s*\([^)]*?\b(?:Vs\.?|Versus)\b[^)]*?\)/gi, '');
+
+    // 4. Quitar menciones promocionales, bandas sonoras, temas de películas y series tras guión o en paréntesis
+    title = title.replace(/\s+-\s*(?:(?:Love\s+)?Theme\s+From|From\s+.*?Soundtrack|From\s+the\s+Film|From\s+Barbie|From\s+["“].*?["”]|from\s+the\s+series|Spider-Man:.*?|The\s+Gong\s+Gong\s+Song.*?|Operación\s+Triunfo\s+\d{4}|Serenade\s+From\s+the\s+Stars|La\s+Canción\s+Oficial.*?).*/gi, '');
+    title = title.replace(/\s*[\(\[]\s*(?:The\s+Official\s+\d{4}\s+FIFA.*?|Official\s+Song\s+UEFA.*?|La\s+Canción\s+Oficial.*?|from\s+DreamWorks.*?|Fifty\s+Shades\s+Darker|Spider-Man.*?|iTunes\s+Session|From\s+.*?Soundtrack|From\s+["“].*?["”]|(?:Love\s+)?Theme\s+from\s+.*?)\s*[\)\]]/gi, '');
+
+    // 5. Quitar videos oficiales, audios, lyric videos entre paréntesis
     title = title.replace(/\s*\(\s*(?:Official\s+(?:Music\s+)?Video|Video\s+Oficial|Music\s+Video|Official\s+Audio|Audio\s+Oficial|Lyric\s+Video|Video\s+con\s+Letra|Visualizer)\s*\)/gi, '');
 
-    // 4. Quitar colaboraciones / feat redundantes (tanto tras guión como entre paréntesis)
-    title = title.replace(/\s*-\s*(?:Featuring\s+.*|feat\.?\s+.*|ft\.?\s+.*|with\s+.*)$/i, '');
+    // 6. Quitar colaboraciones / feat redundantes (tanto tras guión como entre paréntesis)
+    title = title.replace(/\s+-\s*(?:Featuring\s+.*|feat\.?\s+.*|ft\.?\s+.*|with\s+.*|dueto\s+con\s+.*|Prod\.\s+by\s+.*|.*?\bfeaturing\b.*)$/i, '');
     title = title.replace(/\s*\(\s*(?:feat\.?|ft\.?|featuring|with)\s+[^)]+\)/gi, '');
 
-    // 5. Quitar remasters y años de reedición
-    title = title.replace(/\s*-\s*(?:\d{4}\s+Remaster(?:ed)?|Remaster(?:ed)?(?:\s+\d{4})?|Re-Recorded(?:\s+Version)?|Remastered\s+Version).*/gi, '');
+    // 7. Quitar remasters, outtakes, monos y años de reedición tras guión
+    title = title.replace(/\s+-\s*(?:\d{4}\s+Remaster(?:ed)?|Remaster(?:ed)?(?:\s+\d{4})?|Versi[oó]n\s+\d{4}(?:\s+Remasterizada)?|Re-Recorded(?:\s+Version)?|Remastered\s+Version|Original\s+(?:19\d\d|20\d\d)\s+Version|Mono|Studio\s+Outtake|\d{4}).*$/gi, '');
 
-    // 6. Quitar cualquier versión técnica o corte entre paréntesis: Mix, Edit, Version, Remix, Remaster, Live, Acoustic, Dub, Instrumental
+    // 8. Quitar cualquier versión técnica o corte entre paréntesis: Mix, Edit, Version, Remix, Remaster, Live, Acoustic, Dub, Instrumental
     title = title.replace(/\s*\(\s*[^)]*?\b(?:Mix|Edit|Version|Versión|Remix|Remaster(?:ed)?|Re-Recorded|Live|En\s+Directo|En\s+Vivo|Ao\s+Vivo|Acoustic|Ac[uú]stico|Ac[uú]stica|Dub|Instrumental|12["'\u201d\u2019]?|7["'\u201d\u2019]?)\b[^)]*?\)/gi, '');
 
-    // 7. Quitar cortes técnicos tras guión al final del título
-    title = title.replace(/\s*-\s*(?:.*?\b(?:Radio\s+Edit|Radio\s+Mix|Radio\s+Version|Single\s+Version|Single\s+Mix|Album\s+Version|Original\s+Mix|Club\s+Mix|Extended\s+Mix|Extended\s+Version|Maxi\s+Version|Remaster(?:ed)?(?:\s+\d{4})?|\d{4}\s+Remaster|Re-Recorded|Live|En\s+Directo|En\s+Vivo|Ao\s+Vivo|Acoustic|Ac[uú]stico|Remix|Edit)\b.*)$/gi, '');
+    // 9. Quitar cortes técnicos, estilos o versiones de idioma tras guión (Mix, Edit, Version, Extended, Film Version, etc.)
+    title = title.replace(/\s+-\s*(?:.*?\b(?:Radio\s+Edit|Radio\s+Mix|Radio\s+Version|Single\s+Version|Single\s+Mix|Album\s+Version|Original\s+Mix|Club\s+Mix|Extended\s+Mix|Extended\s+Version|Extendet\s+Version|Maxi\s+Version|Film\s+Version|Non-Film\s+Version|Remaster(?:ed)?(?:\s+\d{4})?|\d{4}\s+Remaster|Re-Recorded|Live|En\s+Directo|En\s+Vivo|Ao\s+Vivo|Acoustic|Ac[uú]stico|Remix|Edit|Extension\s+Mix|Smoked\s+Mix|Vocal\s+Mix|Full\s+Vocal\s+Mix|Extended\s+Vocal\s+Mix|Extended\s+Instrumental\s+Mix|Nico\s+Parisi\s+Mix|DJ\s+Gert\s+Mix|Cyber\s+Video\s+Mix|12["'\u201d\u2019]?(?:\s+Inch)?(?:\s+Version|\s+Mix)?|7["'\u201d\u2019]?(?:\s+Mix)?|Reprise|Renovado|Extended|Radio|Vocal\s+2\.0|Cap\.\s*\d+.*)\b.*)$/gi, '');
+
+    // 10. Quitar cualquier Mix / Version tras guión que contenga "Mix" o "Version" al final
+    title = title.replace(/\s+-\s*(?:.*?\b(?:Mix|Version|Versión)\b.*)$/gi, '');
+
+    // 11. Quitar versiones de idioma / estilo tras guión (Spanish, Salsa, Bachata, Spanglish...)
+    title = title.replace(/\s+-\s*(?:New\s+)?(?:Spanish|Spanglish|Batuspanish|European|Short|Real|Original(?:\s+B-Side)?|Bachata|Salsa|Tango|MTO|Ángeles)(?:\s+(?:Version|Versión|Mix|Remix|Edit|Audio))?.*$/gi, '');
+    title = title.replace(/\s+-\s*(?:Version|Versión)\s+(?:MTO|Tango|Bachata|Salsa|Española|Spanish|\d{4}).*$/gi, '');
+    title = title.replace(/\s+-\s*(?:Bachata|Salsa|Spanglish|Reprise|Renovado|Extended|Radio).*$/gi, '');
+
+    // 12. Limpieza de paréntesis abiertos no cerrados (ej. "Mesa Que Mas Aplauda (version - Española")
+    title = title.replace(/\s*\([^\)]*$/, '').trim();
 
     // Limpieza final de espacios o guiones colgantes
     title = title.replace(/\s+-\s*$/, '').trim();
@@ -2184,7 +2211,7 @@ function computePlaylistsResponse() {
                 }
             }
 
-            const finalTitle = cleanDisplayTitle(override ? cleanTitle : (meta.displayTitle || cleanTitle));
+            const finalTitle = cleanDisplayTitle(override ? cleanTitle : (meta.displayTitle || cleanTitle), artist);
 
             enrichedTracks.push({
                 artist: artist,
