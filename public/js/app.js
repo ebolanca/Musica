@@ -3398,7 +3398,8 @@ function formatTime(seconds) {
                         title: currentSong.rawTitle || currentSong.title,
                         category: getTrackPlaylistName(currentSong),
                         discardCurrent: true,
-                        expectedDurationSec: expectedDurationSec || null
+                        expectedDurationSec: expectedDurationSec || null,
+                        audioUrl: currentSong.audioUrl || (mainMusicAudio ? mainMusicAudio.src : null)
                     })
                 });
                 clearTimeout(timeoutId);

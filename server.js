@@ -251,7 +251,9 @@ function loadTitleOverrides() {
 loadTitleOverrides();
 
 function titleOverrideKey(artist, title) {
-    return `${String(artist || '').toLowerCase().trim()} - ${String(title || '').toLowerCase().trim()}`;
+    const normA = String(artist || '').toLowerCase().replace(/[,&]/g, ' ').replace(/\s+/g, ' ').trim();
+    const normT = cleanTrackTitle(String(title || '')).toLowerCase().trim();
+    return `${normA} - ${normT}`;
 }
 
 function saveTitleOverrides() {
@@ -3964,8 +3966,23 @@ app.post('/api/track/replace-clean-audio', blockInPublicMode, async (req, res) =
         let targetFileName = `${artist} - ${title}.mp3`;
         let targetFilePath = path.join(targetFolder, targetFileName);
 
+        // Si el cliente envía la URL del audio que está sonando actualmente, priorizar ese archivo exacto
+        let matchedByAudioUrl = false;
+        if (req.body.audioUrl) {
+            try {
+                const u = new URL(req.body.audioUrl, 'http://localhost');
+                const relFile = path.basename(decodeURIComponent(u.pathname));
+                if (relFile && fs.existsSync(path.join(targetFolder, relFile))) {
+                    targetFileName = relFile;
+                    targetFilePath = path.join(targetFolder, relFile);
+                    matchedByAudioUrl = true;
+                    console.log(`[CLEAN DOWNLOAD] 🎯 Archivo objetivo prioritario desde audioUrl reproductor: "${relFile}"`);
+                }
+            } catch(e){}
+        }
+
         // Si ya existe un archivo con nombre similar en la carpeta (ej. sin paréntesis o caracteres especiales), reutilizar su nombre exacto
-        if (!fs.existsSync(targetFilePath) && fs.existsSync(targetFolder)) {
+        if (!matchedByAudioUrl && !fs.existsSync(targetFilePath) && fs.existsSync(targetFolder)) {
             const files = fs.readdirSync(targetFolder);
             const wantedNorm = cleanTrackKey(artist) + '_' + cleanTrackKey(cleanT);
             const wantedTKey = cleanTrackKey(cleanT);
