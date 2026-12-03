@@ -2622,7 +2622,8 @@ function formatTime(seconds) {
                     artist: track.artist,
                     title: track.title,
                     rawTitle: track.rawTitle,
-                    playlistName: playlistName
+                    playlistName: playlistName,
+                    coverUrl: track.coverUrl || null
                 })
             }).catch(() => {});
         }
@@ -5082,21 +5083,42 @@ function formatTime(seconds) {
     }
 
     // ==========================================================================
-    // 📊 Estadísticas del Catálogo Musical
     // ==========================================================================
-    function openStatsModal() {
-        if (!statsModal || !statsContent) return;
-        
+    // 📊 Estadísticas del Catálogo Musical & 🕒 Historial Diario
+    // ==========================================================================
+    let currentStatsTab = 'catalog';
+    let cachedDailyHistoryPayload = null;
+    let selectedHistoryDate = null;
+    let historySearchFilter = '';
+    let historyOnlyRepeats = false;
+
+    function formatSpanishDayLabel(isoDate, todayIso) {
+        if (!isoDate) return '';
+        if (isoDate === todayIso) return 'Hoy';
+        try {
+            const [y, m, d] = isoDate.split('-').map(Number);
+            const [ty, tm, td] = (todayIso || '').split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const tdt = new Date(ty, tm - 1, td);
+            const diffDays = Math.round((tdt - dt) / 86400000);
+            if (diffDays === 1) return 'Ayer';
+            return dt.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+        } catch(e) {
+            return isoDate;
+        }
+    }
+
+    function renderCatalogStatsTab() {
+        if (!statsContent) return;
+
         let totalTracks = 0;
         let totalDurationMs = 0;
         let totalWithLyrics = 0;
         let totalWithAnalysis = 0;
         const artistCounts = {};
         const decadeCounts = { '60s & 70s': 0, '80s': 0, '90s': 0, '2000s': 0, '2010s+': 0 };
-        const playlistBreakdown = {};
 
         for (const [pName, tracks] of Object.entries(allPlaylists)) {
-            playlistBreakdown[pName] = tracks.length;
             tracks.forEach(t => {
                 totalTracks++;
                 totalDurationMs += (t.durationMs || 210000);
@@ -5152,7 +5174,7 @@ function formatTime(seconds) {
                         <div class="stats-bar-item">
                             <div class="stats-bar-header">
                                 <span>${dec}</span>
-                                <span style="color:var(--spotify-green);">${count} temas (${Math.round((count/totalTracks)*100)}%)</span>
+                                <span style="color:var(--spotify-green);">${count} temas (${totalTracks ? Math.round((count/totalTracks)*100) : 0}%)</span>
                             </div>
                             <div class="stats-bar-track">
                                 <div class="stats-bar-fill" style="width: ${Math.round((count/maxDecadeCount)*100)}%;"></div>
@@ -5166,7 +5188,7 @@ function formatTime(seconds) {
                     ${sortedArtists.map(([art, count]) => `
                         <div class="stats-bar-item">
                             <div class="stats-bar-header">
-                                <span style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${art}</span>
+                                <span style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(art)}</span>
                                 <span style="color:#38bdf8;">${count} canciones</span>
                             </div>
                             <div class="stats-bar-track">
@@ -5177,6 +5199,241 @@ function formatTime(seconds) {
                 </div>
             </div>
         `;
+    }
+
+    function updateTodayHistoryBadge(payload) {
+        const badge = document.getElementById('stats-history-today-badge');
+        if (!badge || !payload) return;
+        const todaySummary = (payload.days || []).find(d => d.date === payload.today);
+        const count = todaySummary ? todaySummary.totalPlays : 0;
+        if (count > 0) {
+            badge.textContent = count;
+            badge.style.display = 'inline-block';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+
+    function findTrackInAllPlaylists(artist, title) {
+        const normA = normalizeText(artist);
+        const normT = normalizeText(title);
+        for (const [pName, tracks] of Object.entries(allPlaylists || {})) {
+            for (const t of tracks) {
+                if (normalizeText(t.artist) === normA && normalizeText(t.title) === normT) {
+                    return { ...t, playlistName: pName };
+                }
+            }
+        }
+        return null;
+    }
+
+    function renderDailyHistoryTab() {
+        if (!statsContent) return;
+        const data = cachedDailyHistoryPayload;
+        if (!data) {
+            statsContent.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Cargando historial diario...</div>`;
+            return;
+        }
+
+        const days = data.days || [];
+        if (days.length === 0) {
+            statsContent.innerHTML = `
+                <div style="text-align:center; padding:50px 20px; color:var(--text-muted);">
+                    <i class="fa-solid fa-clock-rotate-left" style="font-size:2.6rem; opacity:0.35; margin-bottom:12px;"></i>
+                    <p style="font-size:1rem; color:#e2e8f0; font-weight:600; margin:0 0 6px 0;">Todavía no hay reproducciones registradas</p>
+                    <p style="font-size:0.86rem; margin:0;">En cuanto escuches canciones, aquí aparecerá el registro exacto de cada día con hora y control de repetidos.</p>
+                </div>
+            `;
+            return;
+        }
+
+        if (!selectedHistoryDate || !days.some(d => d.date === selectedHistoryDate)) {
+            selectedHistoryDate = days[0].date;
+        }
+
+        const activeDaySummary = days.find(d => d.date === selectedHistoryDate) || days[0];
+        const rawEntries = (data.entriesByDay && data.entriesByDay[activeDaySummary.date]) || [];
+        const q = normalizeText(historySearchFilter);
+
+        const filteredEntries = rawEntries.filter(it => {
+            if (historyOnlyRepeats && (it.dayCount || 1) <= 1) return false;
+            if (!q) return true;
+            return normalizeText(it.artist).includes(q) || normalizeText(it.title).includes(q) || normalizeText(it.playlist).includes(q);
+        });
+
+        const quickDays = days.slice(0, 3);
+        const repeatsColor = activeDaySummary.repeatCount > 0 ? '#fbbf24' : '#4ade80';
+        const repeatsText = activeDaySummary.repeatCount > 0
+            ? `${activeDaySummary.repeatCount} repetida${activeDaySummary.repeatCount === 1 ? '' : 's'}`
+            : '0 repetidas ✓';
+
+        statsContent.innerHTML = `
+            <div class="daily-history-toolbar">
+                <div class="daily-day-controls">
+                    ${quickDays.map(d => `
+                        <button type="button" class="daily-day-chip ${d.date === activeDaySummary.date ? 'active' : ''}" data-history-date="${d.date}">
+                            ${escapeHtml(formatSpanishDayLabel(d.date, data.today))} (${d.totalPlays})
+                        </button>
+                    `).join('')}
+                    ${days.length > 1 ? `
+                        <select id="daily-history-date-select" class="daily-day-select" title="Elegir otro día">
+                            ${days.map(d => `
+                                <option value="${d.date}" ${d.date === activeDaySummary.date ? 'selected' : ''}>
+                                    ${d.date} — ${d.totalPlays} temas${d.repeatCount > 0 ? ` (${d.repeatCount} rep.)` : ''}
+                                </option>
+                            `).join('')}
+                        </select>
+                    ` : ''}
+                    ${activeDaySummary.repeatCount > 0 ? `
+                        <button type="button" class="daily-day-chip ${historyOnlyRepeats ? 'active' : ''}" id="btn-history-only-repeats" title="Mostrar solo canciones repetidas ese día">
+                            <i class="fa-solid fa-repeat"></i> Solo repetidas
+                        </button>
+                    ` : ''}
+                </div>
+                <input type="text" id="daily-history-search" class="daily-search-input" placeholder="Filtrar artista, título o lista..." value="${escapeHtml(historySearchFilter)}">
+            </div>
+
+            <div class="daily-summary-row">
+                <div class="daily-summary-card">
+                    <span class="daily-summary-num">${activeDaySummary.totalPlays}</span>
+                    <span class="daily-summary-lbl">Reproducciones (${escapeHtml(formatSpanishDayLabel(activeDaySummary.date, data.today))})</span>
+                </div>
+                <div class="daily-summary-card">
+                    <span class="daily-summary-num" style="color:#38bdf8;">${activeDaySummary.uniqueTracks}</span>
+                    <span class="daily-summary-lbl">Canciones distintas</span>
+                </div>
+                <div class="daily-summary-card">
+                    <span class="daily-summary-num" style="color:${repeatsColor};">${repeatsText}</span>
+                    <span class="daily-summary-lbl">Control de repetición diaria</span>
+                </div>
+            </div>
+
+            <div class="daily-history-list" id="daily-history-list">
+                ${filteredEntries.length === 0 ? `
+                    <div style="text-align:center; padding:30px; color:var(--text-muted); font-size:0.88rem;">
+                        No hay canciones que coincidan con el filtro en este día.
+                    </div>
+                ` : filteredEntries.map((it, idx) => `
+                    <div class="daily-history-row ${(it.dayCount || 1) > 1 ? 'is-repeat' : ''}">
+                        <span class="daily-history-time">${escapeHtml(it.time || '--:--')}</span>
+                        ${it.coverUrl
+                            ? `<img src="${escapeHtml(it.coverUrl)}" alt="" class="daily-history-cover" onerror="this.style.visibility='hidden'">`
+                            : `<div class="daily-history-cover" style="display:flex;align-items:center;justify-content:center;color:#64748b;"><i class="fa-solid fa-music"></i></div>`
+                        }
+                        <div class="daily-history-info">
+                            <div class="daily-history-title">${escapeHtml(it.title || '')}</div>
+                            <div class="daily-history-meta">
+                                <span>${escapeHtml(it.artist || '')}</span>
+                                <span class="daily-playlist-pill">${escapeHtml(it.playlist || 'Biblioteca')}</span>
+                            </div>
+                        </div>
+                        ${(it.dayCount || 1) > 1 ? `<span class="daily-repeat-badge" title="Sonó ${it.dayCount} veces este día">×${it.dayCount}</span>` : ''}
+                        <button type="button" class="daily-play-btn" data-hist-play-idx="${idx}" title="Reproducir esta canción">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+        // Eventos del historial diario
+        statsContent.querySelectorAll('[data-history-date]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedHistoryDate = btn.getAttribute('data-history-date');
+                historyOnlyRepeats = false;
+                renderDailyHistoryTab();
+            });
+        });
+
+        const dateSelect = document.getElementById('daily-history-date-select');
+        if (dateSelect) {
+            dateSelect.addEventListener('change', () => {
+                selectedHistoryDate = dateSelect.value;
+                historyOnlyRepeats = false;
+                renderDailyHistoryTab();
+            });
+        }
+
+        const btnRepeats = document.getElementById('btn-history-only-repeats');
+        if (btnRepeats) {
+            btnRepeats.addEventListener('click', () => {
+                historyOnlyRepeats = !historyOnlyRepeats;
+                renderDailyHistoryTab();
+            });
+        }
+
+        const searchInp = document.getElementById('daily-history-search');
+        if (searchInp) {
+            searchInp.addEventListener('input', () => {
+                const pos = searchInp.selectionStart;
+                historySearchFilter = searchInp.value;
+                renderDailyHistoryTab();
+                const freshInp = document.getElementById('daily-history-search');
+                if (freshInp) {
+                    freshInp.focus();
+                    try { freshInp.setSelectionRange(pos, pos); } catch(e) {}
+                }
+            });
+        }
+
+        statsContent.querySelectorAll('[data-hist-play-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-hist-play-idx'), 10);
+                const item = filteredEntries[idx];
+                if (!item) return;
+                const found = findTrackInAllPlaylists(item.artist, item.title);
+                if (found) {
+                    handleCardPlayClick(found);
+                    if (statsModal) {
+                        statsModal.classList.remove('active');
+                        setTimeout(() => { if (!statsModal.classList.contains('active')) statsModal.style.display = 'none'; }, 200);
+                    }
+                } else {
+                    showSyncNotification(`⚠️ No se encontró "${item.title}" en las listas cargadas`);
+                }
+            });
+        });
+    }
+
+    async function loadDailyHistoryData(andRenderIfActive = false) {
+        try {
+            const res = await fetch('/api/history/daily', { cache: 'no-store' });
+            if (res.ok) {
+                cachedDailyHistoryPayload = await res.json();
+                updateTodayHistoryBadge(cachedDailyHistoryPayload);
+                if (andRenderIfActive && currentStatsTab === 'history') {
+                    renderDailyHistoryTab();
+                }
+            }
+        } catch(e) {
+            console.error('Error cargando historial diario:', e);
+        }
+    }
+
+    function setStatsTab(tabName) {
+        currentStatsTab = tabName;
+        document.querySelectorAll('.stats-tab-btn').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-stats-tab') === tabName);
+        });
+        if (tabName === 'history') {
+            renderDailyHistoryTab();
+            loadDailyHistoryData(true);
+        } else {
+            renderCatalogStatsTab();
+        }
+    }
+
+    document.querySelectorAll('.stats-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setStatsTab(btn.getAttribute('data-stats-tab') || 'catalog');
+        });
+    });
+
+    function openStatsModal() {
+        if (!statsModal || !statsContent) return;
+
+        setStatsTab(currentStatsTab);
+        loadDailyHistoryData(currentStatsTab === 'history');
 
         statsModal.style.display = 'flex';
         // Forzar reflow antes de añadir la clase active para la animación de entrada
@@ -7481,9 +7738,183 @@ function formatTime(seconds) {
         });
     }
 
+    // ==========================================================================
+    // ➕ Añadir Canción Manualmente (sin Spotify: YouTube o archivo MP3)
+    // ==========================================================================
+    function initAddManualTrackFeature() {
+        const btnOpen = document.getElementById('btn-open-add-track');
+        const modal = document.getElementById('modal-add-track');
+        const btnClose = document.getElementById('btn-close-add-track');
+        const selectPlaylist = document.getElementById('select-add-track-playlist');
+        const inputArtist = document.getElementById('input-add-track-artist');
+        const inputTitle = document.getElementById('input-add-track-title');
+        const inputUrl = document.getElementById('input-add-track-url');
+        const btnSearchYt = document.getElementById('btn-add-track-search-yt');
+        const panelUrl = document.getElementById('add-track-panel-url');
+        const panelFile = document.getElementById('add-track-panel-file');
+        const inputFile = document.getElementById('input-add-track-file');
+        const btnSelectFile = document.getElementById('btn-add-track-select-file');
+        const fileInfoBox = document.getElementById('add-track-selected-file-info');
+        const fileNameText = document.getElementById('add-track-file-name-text');
+        const fileSizeText = document.getElementById('add-track-file-size-text');
+        const statusMsg = document.getElementById('add-track-status-msg');
+        const btnSubmit = document.getElementById('btn-submit-add-track');
+
+        if (!btnOpen || !modal) return;
+
+        let addMode = 'url';
+        let selectedFile = null;
+
+        function setStatus(msg, type = 'info') {
+            if (!statusMsg) return;
+            statusMsg.style.display = 'block';
+            statusMsg.innerHTML = msg;
+            if (type === 'error') {
+                statusMsg.style.color = '#f87171';
+                statusMsg.style.background = 'rgba(248, 113, 113, 0.12)';
+            } else if (type === 'success') {
+                statusMsg.style.color = '#4ade80';
+                statusMsg.style.background = 'rgba(74, 222, 128, 0.12)';
+            } else {
+                statusMsg.style.color = '#38bdf8';
+                statusMsg.style.background = 'rgba(56, 189, 248, 0.12)';
+            }
+        }
+
+        function setMode(mode) {
+            addMode = mode;
+            modal.querySelectorAll('.add-track-mode-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-add-mode') === mode);
+            });
+            if (panelUrl) panelUrl.style.display = mode === 'url' ? 'block' : 'none';
+            if (panelFile) panelFile.style.display = mode === 'file' ? 'block' : 'none';
+        }
+
+        function openModal() {
+            const validLists = ['Música viejuna', 'Siglo XXI', 'Española', 'Dance', 'Música latina'];
+            if (selectPlaylist && validLists.includes(currentTab)) {
+                selectPlaylist.value = currentTab;
+            }
+            if (inputArtist) inputArtist.value = '';
+            if (inputTitle) inputTitle.value = '';
+            if (inputUrl) inputUrl.value = '';
+            selectedFile = null;
+            if (inputFile) inputFile.value = '';
+            if (fileInfoBox) fileInfoBox.style.display = 'none';
+            if (statusMsg) statusMsg.style.display = 'none';
+            setMode('url');
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            if (inputArtist) setTimeout(() => inputArtist.focus(), 80);
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            setTimeout(() => { modal.style.display = 'none'; }, 200);
+        }
+
+        btnOpen.addEventListener('click', openModal);
+        if (btnClose) btnClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        modal.querySelectorAll('.add-track-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => setMode(btn.getAttribute('data-add-mode') || 'url'));
+        });
+
+        if (btnSearchYt) {
+            btnSearchYt.addEventListener('click', () => {
+                const q = `${(inputArtist ? inputArtist.value : '').trim()} ${(inputTitle ? inputTitle.value : '').trim()} audio`.trim();
+                window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q || 'musica')}`, '_blank', 'noopener');
+            });
+        }
+
+        if (btnSelectFile && inputFile) {
+            btnSelectFile.addEventListener('click', () => inputFile.click());
+            inputFile.addEventListener('change', (e) => {
+                const f = e.target.files && e.target.files[0];
+                if (!f) return;
+                selectedFile = f;
+                if (fileNameText) fileNameText.textContent = f.name;
+                if (fileSizeText) fileSizeText.textContent = `(${(f.size / (1024 * 1024)).toFixed(2)} MB)`;
+                if (fileInfoBox) fileInfoBox.style.display = 'flex';
+                // Si el nombre del archivo tiene formato "Artista - Título.mp3" y los campos están vacíos, autocompletarlos
+                if (inputArtist && inputTitle && !inputArtist.value.trim() && !inputTitle.value.trim()) {
+                    const base = f.name.replace(/\.[^.]+$/, '');
+                    const dashIdx = base.indexOf(' - ');
+                    if (dashIdx !== -1) {
+                        inputArtist.value = base.slice(0, dashIdx).trim();
+                        inputTitle.value = base.slice(dashIdx + 3).trim();
+                    }
+                }
+            });
+        }
+
+        if (btnSubmit) {
+            btnSubmit.addEventListener('click', async () => {
+                const playlist = selectPlaylist ? selectPlaylist.value : 'Música viejuna';
+                const artist = (inputArtist ? inputArtist.value : '').trim();
+                const title = (inputTitle ? inputTitle.value : '').trim();
+
+                if (!artist || !title) {
+                    setStatus('⚠️ Indica el Artista y el Título de la canción.', 'error');
+                    return;
+                }
+                if (addMode === 'file' && !selectedFile) {
+                    setStatus('⚠️ Selecciona primero un archivo de audio desde tu equipo.', 'error');
+                    return;
+                }
+
+                btnSubmit.disabled = true;
+                btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Procesando...';
+
+                try {
+                    let res = null;
+                    if (addMode === 'file') {
+                        setStatus('<i class="fa-solid fa-spinner fa-spin"></i> Subiendo y convirtiendo a MP3 en OMEN...', 'info');
+                        const uploadUrl = `/api/track/add-manual-upload?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(title)}&playlist=${encodeURIComponent(playlist)}`;
+                        res = await fetch(uploadUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/octet-stream' },
+                            credentials: 'include',
+                            body: selectedFile
+                        });
+                    } else {
+                        const urlVal = (inputUrl ? inputUrl.value : '').trim();
+                        setStatus(`<i class="fa-solid fa-spinner fa-spin"></i> ${urlVal ? 'Descargando audio desde el enlace' : 'Buscando y descargando audio automáticamente'} (puede tardar 15-40s)...`, 'info');
+                        res = await fetch('/api/track/add-manual-url', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'include',
+                            body: JSON.stringify({ artist, title, playlist, url: urlVal || null })
+                        });
+                    }
+
+                    const data = await res.json().catch(() => null);
+                    if (!res.ok || !data || !data.success) {
+                        throw new Error((data && data.error) || `Error del servidor (HTTP ${res.status})`);
+                    }
+
+                    setStatus(`✅ ¡"${escapeHtml(data.title)}" añadida a ${escapeHtml(data.playlist)}!`, 'success');
+                    showSyncNotification(`✅ Canción añadida: ${data.artist} - ${data.title} [${data.playlist}]`);
+                    fetchPlaylists();
+                    setTimeout(closeModal, 1100);
+                } catch(err) {
+                    setStatus('❌ ' + escapeHtml(err.message), 'error');
+                } finally {
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerHTML = '<i class="fa-solid fa-plus"></i> Añadir a la Biblioteca';
+                }
+            });
+        }
+    }
+
     // Inicializar características complementarias una vez que todo el DOM está listo
     initCoverChangeFeature();
     initEditTitleFeature();
+    initAddManualTrackFeature();
         // Inicializar botón de análisis en Modo Cine
     const btnCinemaAnalysis = document.getElementById('btn-cinema-analysis');
     const btnCinemaCloseAnalysis = document.getElementById('btn-cinema-close-analysis');

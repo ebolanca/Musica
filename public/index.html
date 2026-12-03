@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Música - Plataforma de Videoclips & Análisis Sónico</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
-    <link rel="stylesheet" href="css/style.css?v=2.5.3">
+    <link rel="stylesheet" href="css/style.css?v=2.5.4">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -18,7 +18,7 @@
             </div>
             <div class="logo-title">
                 <h1>Música</h1>
-                <p>Plataforma de Videoclips & Análisis Sónico v2.5.3</p>
+                <p>Plataforma de Videoclips & Análisis Sónico v2.5.4</p>
             </div>
         </div>
 
@@ -124,6 +124,9 @@
                 <span class="results-count" id="results-count-text">Cargando canciones...</span>
             </div>
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <button class="btn-action btn-add-manual-track" id="btn-open-add-track" title="Añadir una canción manualmente (subiendo MP3 o desde YouTube) sin depender de Spotify">
+                    <i class="fa-solid fa-plus"></i> Añadir canción
+                </button>
                 <button class="btn-action btn-recommendations" id="btn-open-recommendations" title="Descubridor de Éxitos & Radar de Emisoras en Vivo" style="background: linear-gradient(135deg, #10b981, #0284c7); color: #fff; border: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
                     <i class="fa-solid fa-satellite-dish"></i> Recomendaciones & Radar
                 </button>
@@ -294,6 +297,15 @@
                     </p>
                 </div>
                 <button class="btn-close-modal" id="btn-close-stats" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="stats-tabs-bar" id="stats-tabs-bar">
+                <button type="button" class="stats-tab-btn active" data-stats-tab="catalog">
+                    <i class="fa-solid fa-chart-pie"></i> Resumen del Catálogo
+                </button>
+                <button type="button" class="stats-tab-btn" data-stats-tab="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Historial Diario
+                    <span class="stats-tab-badge" id="stats-history-today-badge" style="display: none;">0</span>
+                </button>
             </div>
             <div class="modal-body stats-modal-body" id="stats-content">
                 <!-- Rendered dynamically -->
@@ -832,7 +844,91 @@
         </div>
     </div>
 
+    <!-- Modal: Añadir Canción Manualmente (sin Spotify) -->
+    <div class="modal-backdrop" id="modal-add-track" style="display: none;">
+        <div class="modal-container" style="max-width: 520px; width: 95%; box-sizing: border-box;">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <h3 class="modal-title" style="color:#fff; font-size:1.25rem; font-weight:800; display:flex; align-items:center; gap:10px;">
+                        <i class="fa-solid fa-circle-plus" style="color: var(--spotify-green, #1db954);"></i> Añadir Canción Manualmente
+                    </h3>
+                    <p class="modal-subtitle" style="color:var(--text-muted); font-size:0.86rem; margin-top:3px;">
+                        Incorpora temas que no estén en Spotify directamente a tu biblioteca en OMEN.
+                    </p>
+                </div>
+                <button class="btn-close-modal" id="btn-close-add-track" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                    <label for="select-add-track-playlist" style="display:block; font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">Lista de destino</label>
+                    <select id="select-add-track-playlist" class="cover-search-input" style="cursor:pointer;">
+                        <option value="Música viejuna">Música viejuna</option>
+                        <option value="Siglo XXI">Siglo XXI</option>
+                        <option value="Española">Española</option>
+                        <option value="Dance">Dance</option>
+                        <option value="Música latina">Música latina</option>
+                    </select>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label for="input-add-track-artist" style="display:block; font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">Artista</label>
+                        <input type="text" id="input-add-track-artist" class="cover-search-input" placeholder="Ej: Héroes del Silencio">
+                    </div>
+                    <div>
+                        <label for="input-add-track-title" style="display:block; font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">Título</label>
+                        <input type="text" id="input-add-track-title" class="cover-search-input" placeholder="Ej: Entre Dos Tierras">
+                    </div>
+                </div>
+
+                <!-- Selector de modo de origen -->
+                <div class="add-track-mode-tabs">
+                    <button type="button" class="add-track-mode-btn active" data-add-mode="url">
+                        <i class="fa-brands fa-youtube" style="color:#ff4444;"></i> Enlace YouTube / Auto
+                    </button>
+                    <button type="button" class="add-track-mode-btn" data-add-mode="file">
+                        <i class="fa-solid fa-file-audio" style="color:var(--spotify-green, #1db954);"></i> Subir Archivo MP3
+                    </button>
+                </div>
+
+                <!-- Panel URL / Auto-búsqueda -->
+                <div id="add-track-panel-url" class="add-track-source-panel">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <label for="input-add-track-url" style="font-size:0.82rem; color:var(--text-muted);">Enlace de YouTube o SoundCloud (opcional)</label>
+                        <button type="button" id="btn-add-track-search-yt" class="party-dd-quick-btn" style="color:#f87171; font-size:0.78rem;">
+                            <i class="fa-brands fa-youtube"></i> Buscar en YouTube ↗
+                        </button>
+                    </div>
+                    <input type="text" id="input-add-track-url" class="cover-search-input" placeholder="https://www.youtube.com/watch?v=... (vacío = búsqueda automática)">
+                    <p style="font-size:0.76rem; color:var(--text-muted); margin:6px 0 0 0; line-height:1.4;">
+                        Si pegas un enlace se descargará exactamente ese vídeo en MP3. Si lo dejas vacío, el servidor buscará el audio automáticamente.
+                    </p>
+                </div>
+
+                <!-- Panel Subir Archivo -->
+                <div id="add-track-panel-file" class="add-track-source-panel" style="display: none;">
+                    <input type="file" id="input-add-track-file" accept=".mp3,.m4a,.flac,.ogg,.wav" style="display: none;">
+                    <div class="file-drop-zone" id="btn-add-track-select-file" style="padding: 18px;">
+                        <i class="fa-solid fa-cloud-arrow-up file-zone-icon" style="font-size:1.6rem;"></i>
+                        <div style="font-weight: 700; color: #fff; font-size: 0.9rem;">Haz clic para seleccionar el archivo de audio</div>
+                        <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;">MP3, M4A, FLAC, WAV u OGG (máx. 60 MB)</div>
+                    </div>
+                    <div id="add-track-selected-file-info" style="display: none; margin-top: 8px;" class="selected-file-badge">
+                        <i class="fa-solid fa-file-audio" style="color: var(--spotify-green);"></i>
+                        <span id="add-track-file-name-text" style="font-weight: 600;">archivo.mp3</span>
+                        <span id="add-track-file-size-text" style="color: var(--text-muted); font-size: 0.8rem;">(0 MB)</span>
+                    </div>
+                </div>
+
+                <div id="add-track-status-msg" style="display: none; padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; text-align: center;"></div>
+
+                <button type="button" class="btn-action" id="btn-submit-add-track" style="background: var(--spotify-green, #1db954); color: #000; font-weight: 700; justify-content: center; padding: 11px;">
+                    <i class="fa-solid fa-plus"></i> Añadir a la Biblioteca
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
-    <script src="js/app.js?v=2.5.3"></script>
+    <script src="js/app.js?v=2.5.4"></script>
 </body>
 </html>

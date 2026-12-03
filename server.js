@@ -17,6 +17,7 @@ const TITLE_OVERRIDES_PATH = path.join(DATA_DIR, 'title_overrides.json');
 const METADATA_CACHE_FILE = path.join(DATA_DIR, 'metadata_cache.json');
 const ANALYSES_DB_PATH = path.join(DATA_DIR, 'analyses_db.json');
 const PLAYBACK_HISTORY_FILE = path.join(DATA_DIR, 'playback_history.json');
+const DAILY_LOG_FILE = path.join(DATA_DIR, 'daily_listening_log.json');
 
 // Utilidades robustas de I/O y sanitización de BOM UTF-8
 function stripBom(str) {
@@ -1957,6 +1958,103 @@ function enrichMissingPlaylistsFromDisk(playlistsData) {
     return playlistsData;
 }
 
+// Fusiona cualquier archivo de audio presente en las carpetas del disco que no esté en tracks_cache.json
+// (permite añadir canciones que no están en Spotify y que sobrevivan a las sincronizaciones de spotdl-sync)
+function mergeDiskTracksIntoPlaylists(playlistsData) {
+    if (!fs.existsSync(OMEN_MUSIC_DIR)) return playlistsData;
+
+    const targetPlaylists = [
+        { key: 'Música viejuna', dirs: ['Música viejuna Roberto', 'Música viejuna'] },
+        { key: 'Siglo XXI', dirs: ['Siglo XXI Roberto', 'Siglo XXI'] },
+        { key: 'Dance', dirs: ['Dance'] },
+        { key: 'Española', dirs: ['Española'] },
+        { key: 'Música latina', dirs: ['Música latina'] }
+    ];
+
+    const stripNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+    for (const target of targetPlaylists) {
+        // Localizar la clave activa en playlistsData que corresponde a esta lista
+        let activeKey = Object.keys(playlistsData).find(k => {
+            const norm = normalizePlaylistKey(k);
+            if (norm !== target.key) return false;
+            if (target.key === 'Música viejuna' && Object.keys(playlistsData).some(ok => /viejuna.*roberto/i.test(ok))) {
+                return /viejuna.*roberto/i.test(k);
+            }
+            if (target.key === 'Siglo XXI' && Object.keys(playlistsData).some(ok => /siglo.*xxi.*roberto/i.test(ok))) {
+                return /siglo.*xxi.*roberto/i.test(k);
+            }
+            return true;
+        });
+
+        if (!activeKey) {
+            activeKey = target.key;
+            playlistsData[activeKey] = [];
+        }
+
+        const existingList = playlistsData[activeKey];
+        if (!Array.isArray(existingList)) continue;
+
+        const existingSet = new Set();
+        const existingTitlesByFirstArtist = new Set();
+        for (const item of existingList) {
+            let a = Array.isArray(item) ? item[0] : item.artist;
+            let t = Array.isArray(item) ? item[1] : item.title;
+            const ov = titleOverrides[titleOverrideKey(a, t)];
+            if (ov) { a = ov.artist; t = ov.title; }
+            const cleanT = cleanTrackTitle(t);
+            existingSet.add(`${stripNorm(a)}_${stripNorm(cleanT)}`);
+            const firstA = stripNorm(String(a || '').split(/[,&]/)[0]);
+            if (firstA && stripNorm(cleanT)) {
+                existingTitlesByFirstArtist.add(`${firstA}_${stripNorm(cleanT)}`);
+            }
+        }
+
+        let addedCount = 0;
+        for (const dirName of target.dirs) {
+            const fPath = path.join(OMEN_MUSIC_DIR, dirName);
+            if (!fs.existsSync(fPath)) continue;
+            try {
+                const files = fs.readdirSync(fPath);
+                for (const file of files) {
+                    const ext = path.extname(file).toLowerCase();
+                    if (!['.mp3', '.m4a', '.flac', '.wav', '.ogg'].includes(ext)) continue;
+                    const base = path.basename(file, ext);
+                    const dashIdx = base.indexOf(' - ');
+                    if (dashIdx === -1) continue;
+                    const rawArtist = base.slice(0, dashIdx).trim();
+                    const rawTitle = base.slice(dashIdx + 3).trim();
+                    if (!rawArtist || !rawTitle) continue;
+
+                    let effA = rawArtist;
+                    let effT = rawTitle;
+                    const ov = titleOverrides[titleOverrideKey(effA, effT)];
+                    if (ov) { effA = ov.artist; effT = ov.title; }
+                    const cleanT = cleanTrackTitle(effT);
+                    const fullKey = `${stripNorm(effA)}_${stripNorm(cleanT)}`;
+                    const firstA = stripNorm(String(effA).split(/[,&]/)[0]);
+                    const firstKey = `${firstA}_${stripNorm(cleanT)}`;
+
+                    if (existingSet.has(fullKey) || (firstA.length >= 3 && existingTitlesByFirstArtist.has(firstKey))) {
+                        continue;
+                    }
+
+                    existingSet.add(fullKey);
+                    if (firstA) existingTitlesByFirstArtist.add(firstKey);
+                    existingList.push([rawArtist, rawTitle]);
+                    addedCount++;
+                }
+            } catch(e) {}
+        }
+
+        if (addedCount > 0) {
+            console.log(`➕ [DISCO MANUAL] +${addedCount} pistas locales fusionadas en '${target.key}'`);
+        }
+    }
+
+    return playlistsData;
+}
+
 // Generador síncrono/optimizado de datos de playlists (enriquecimiento O(1))
 function computePlaylistsResponse() {
 
@@ -1972,6 +2070,8 @@ function computePlaylistsResponse() {
 
     // Completar cualquier lista faltante o vacía directamente desde los .m3u y carpetas del disco
     playlistsData = enrichMissingPlaylistsFromDisk(playlistsData);
+    // Fusionar siempre cualquier MP3 manual/local de las carpetas que no figure en tracks_cache.json
+    playlistsData = mergeDiskTracksIntoPlaylists(playlistsData);
 
     // Datos por defecto/backup si no se puede leer el caché remoto
     if (Object.keys(playlistsData).length === 0) {
@@ -2467,7 +2567,110 @@ app.post('/api/jellyfin/refresh', blockInPublicMode, async (req, res) => {
 // 🎧 HISTORIAL DE REPRODUCCIÓN CENTRALIZADO (Multi-sesión y Multi-dispositivo)
 // ==========================================================================
 const OMEN_PLAYBACK_HISTORY_FILE = IS_RUNNING_ON_OMEN ? PLAYBACK_HISTORY_FILE : '\\\\100.95.0.24\\omen D\\03_Trabajo\\Musica\\data\\playback_history.json';
+const OMEN_DAILY_LOG_FILE = IS_RUNNING_ON_OMEN ? DAILY_LOG_FILE : '\\\\100.95.0.24\\omen D\\03_Trabajo\\Musica\\data\\daily_listening_log.json';
 let cachedPlaybackHistory = null;
+let cachedDailyLog = null;
+
+function formatLocalDateTimeMadrid(ts) {
+    const d = new Date(ts);
+    try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Europe/Madrid',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).formatToParts(d);
+        const get = (t) => (parts.find(p => p.type === t) || {}).value || '00';
+        const hour = get('hour') === '24' ? '00' : get('hour');
+        return {
+            date: `${get('year')}-${get('month')}-${get('day')}`,
+            time: `${hour}:${get('minute')}`
+        };
+    } catch(e) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return {
+            date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+            time: `${pad(d.getHours())}:${pad(d.getMinutes())}`
+        };
+    }
+}
+
+function loadDailyLog() {
+    if (cachedDailyLog) return cachedDailyLog;
+    cachedDailyLog = [];
+    if (fs.existsSync(DAILY_LOG_FILE)) {
+        try {
+            const parsed = safeJsonParse(fs.readFileSync(DAILY_LOG_FILE, 'utf8'), []);
+            cachedDailyLog = Array.isArray(parsed) ? parsed : [];
+        } catch(e) {
+            console.error('Error leyendo daily_listening_log.json:', e.message);
+        }
+    }
+    return cachedDailyLog;
+}
+
+function saveDailyLog() {
+    try {
+        const list = Array.isArray(cachedDailyLog) ? cachedDailyLog : [];
+        // Mantener un máximo de 5000 reproducciones recientes
+        if (list.length > 5000) {
+            cachedDailyLog = list.slice(list.length - 5000);
+        }
+        const dataStr = JSON.stringify(cachedDailyLog, null, 2);
+        safeAtomicWriteSync(DAILY_LOG_FILE, dataStr);
+        if (!IS_RUNNING_ON_OMEN) {
+            try {
+                if (fs.existsSync(path.dirname(OMEN_DAILY_LOG_FILE))) {
+                    fs.writeFile(OMEN_DAILY_LOG_FILE, dataStr, 'utf8', () => {});
+                }
+            } catch(e) {}
+        }
+    } catch(e) {
+        console.error('Error guardando daily_listening_log.json:', e.message);
+    }
+}
+
+function appendDailyListeningEntry({ trackId, artist, title, playlistName, coverUrl, ts }) {
+    const log = loadDailyLog();
+    const isInternalPool = !playlistName || /^(global_party|party_mix_|search_)/i.test(playlistName);
+    const cleanPlaylist = isInternalPool ? null : normalizePlaylistKey(playlistName);
+
+    // Deduplicar llamadas dobles del mismo tema dentro de 45 segundos (ej. Modo Fiesta registra lista + pool)
+    const last = log.length > 0 ? log[log.length - 1] : null;
+    if (last && last.trackId === trackId && Math.abs(ts - (last.ts || 0)) < 45000) {
+        if (!last.playlist && cleanPlaylist) {
+            last.playlist = cleanPlaylist;
+            saveDailyLog();
+        }
+        if (!last.coverUrl && coverUrl) {
+            last.coverUrl = coverUrl;
+            saveDailyLog();
+        }
+        return;
+    }
+
+    const { date, time } = formatLocalDateTimeMadrid(ts);
+    let resolvedCover = coverUrl || null;
+    if (!resolvedCover) {
+        const meta = getTrackMetadata(artist, title);
+        if (meta && meta.coverUrl) resolvedCover = meta.coverUrl;
+    }
+
+    log.push({
+        ts,
+        date,
+        time,
+        trackId,
+        artist,
+        title,
+        playlist: cleanPlaylist || 'Biblioteca',
+        coverUrl: resolvedCover
+    });
+    saveDailyLog();
+}
 
 function loadPlaybackHistory() {
     if (cachedPlaybackHistory) return cachedPlaybackHistory;
@@ -2502,9 +2705,59 @@ app.get('/api/playback/history', (req, res) => {
     res.json(loadPlaybackHistory());
 });
 
+app.get('/api/history/daily', (req, res) => {
+    try {
+        const log = loadDailyLog();
+        const byDay = {};
+        for (const entry of log) {
+            if (!entry || !entry.date) continue;
+            if (!byDay[entry.date]) byDay[entry.date] = [];
+            byDay[entry.date].push(entry);
+        }
+
+        const dates = Object.keys(byDay).sort((a, b) => b.localeCompare(a));
+        const daysSummary = [];
+        const entriesByDay = {};
+
+        for (const date of dates) {
+            const items = byDay[date];
+            const counts = {};
+            for (const it of items) {
+                counts[it.trackId] = (counts[it.trackId] || 0) + 1;
+            }
+            const uniqueTracks = Object.keys(counts).length;
+            const repeatCount = items.length - uniqueTracks;
+
+            daysSummary.push({
+                date,
+                totalPlays: items.length,
+                uniqueTracks,
+                repeatCount
+            });
+
+            // Ordenar más reciente primero y anotar cuántas veces sonó cada canción ese día
+            entriesByDay[date] = [...items].reverse().map(it => ({
+                ...it,
+                dayCount: counts[it.trackId] || 1
+            }));
+        }
+
+        const todayStr = formatLocalDateTimeMadrid(Date.now()).date;
+        res.json({
+            today: todayStr,
+            totalEntries: log.length,
+            days: daysSummary,
+            entriesByDay
+        });
+    } catch(e) {
+        console.error('Error en /api/history/daily:', e.message);
+        res.status(500).json({ error: e.message });
+    }
+});
+
 app.post('/api/playback/mark-played', (req, res) => {
     try {
-        const { artist, title, rawTitle, playlistName } = req.body;
+        const { artist, title, rawTitle, playlistName, coverUrl } = req.body;
         if (!artist || (!title && !rawTitle)) {
             return res.status(400).json({ error: 'Faltan parámetros' });
         }
@@ -2532,6 +2785,14 @@ app.post('/api/playback/mark-played', (req, res) => {
         }
 
         savePlaybackHistory();
+        appendDailyListeningEntry({
+            trackId,
+            artist,
+            title: title || rawTitle,
+            playlistName,
+            coverUrl,
+            ts: now
+        });
         res.json({ success: true, trackId, playCount: hist[trackId].playCount, lastPlayed: now });
     } catch(e) {
         res.status(500).json({ error: e.message });
@@ -3177,6 +3438,230 @@ app.post('/api/track/upload-replace', blockInPublicMode, (req, res) => {
         });
     } catch(e) {
         console.error('Error en upload-replace:', e);
+        res.status(500).json({ error: e.message });
+    }
+});
+
+// Helper: resolver carpeta destino física en OMEN_MUSIC_DIR para añadir una canción nueva a una lista
+function resolveManualAddFolder(playlistName) {
+    const normList = normalizePlaylistKey(playlistName || 'Música viejuna');
+    const robertoCandidate = path.join(OMEN_MUSIC_DIR, `${normList} Roberto`);
+    if ((normList === 'Música viejuna' || normList === 'Siglo XXI') && fs.existsSync(robertoCandidate)) {
+        return { folderName: `${normList} Roberto`, folderPath: robertoCandidate, playlist: normList };
+    }
+    const basePath = path.join(OMEN_MUSIC_DIR, normList);
+    if (!fs.existsSync(basePath)) {
+        try { fs.mkdirSync(basePath, { recursive: true }); } catch(e) {}
+    }
+    return { folderName: normList, folderPath: basePath, playlist: normList };
+}
+
+// Helper: enriquecer en segundo plano metadatos y letra tras añadir una canción manual
+function enrichNewlyAddedTrackInBackground(artist, cleanT) {
+    setImmediate(async () => {
+        try {
+            const resolved = await resolveTrackMetadataOnline(artist, cleanT);
+            if (resolved) {
+                const stripAcc = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                metadataCache[`${artist} - ${cleanT}`.toLowerCase()] = resolved;
+                metadataCache[cleanT.toLowerCase()] = resolved;
+                const normKey = stripAcc(`${artist}${cleanT}`).replace(/[^a-z0-9]/g, '');
+                metadataCache[normKey] = resolved;
+                saveMetadataCacheDebounced();
+                invalidatePlaylistsCache();
+            }
+        } catch(e) {}
+        try {
+            const lrcurl = `https://lrclib.net/api/get?artist_name=${encodeURIComponent(artist)}&track_name=${encodeURIComponent(cleanT)}`;
+            const lrcres = await fetchLrclib(lrcurl, 8000);
+            if (lrcres && lrcres.ok) {
+                const lrcdata = await lrcres.json();
+                if (lrcdata.syncedLyrics) {
+                    let freshLyrics = parseLrc(lrcdata.syncedLyrics);
+                    if (freshLyrics) {
+                        freshLyrics = await translateLyricsBatch(freshLyrics);
+                        cachedLyricsDb[`${artist} - ${cleanT}`] = freshLyrics;
+                        cachedLyricsDb[cleanT] = freshLyrics;
+                        saveLyricsDbDebounced();
+                    }
+                }
+            }
+        } catch(e) {}
+    });
+}
+
+// API: Añadir canción manual subiendo archivo MP3/M4A/FLAC/WAV/OGG desde el navegador
+app.post('/api/track/add-manual-upload', blockInPublicMode, (req, res) => {
+    try {
+        let { artist, title, playlist } = req.query;
+        if (!artist || !title) {
+            return res.status(400).json({ error: 'Artista y título son obligatorios' });
+        }
+        artist = sanitizeArtistTitleInput(artist);
+        title = sanitizeArtistTitleInput(title);
+        if (!artist || !title) {
+            return res.status(400).json({ error: 'Artista o título inválidos tras el saneado' });
+        }
+
+        const declaredLength = parseInt(req.headers['content-length'], 10);
+        if (declaredLength && declaredLength > MAX_UPLOAD_BYTES) {
+            return res.status(413).json({ error: `Archivo demasiado grande (máximo ${Math.floor(MAX_UPLOAD_BYTES / 1024 / 1024)}MB)` });
+        }
+
+        const cleanT = cleanTrackTitle(title);
+        const { folderName, folderPath, playlist: normPlaylist } = resolveManualAddFolder(playlist);
+        const targetFileName = `${artist} - ${cleanT}.mp3`;
+        const targetFilePath = path.join(folderPath, targetFileName);
+
+        const tempDir = path.join(__dirname, 'data');
+        if (!fs.existsSync(tempDir)) try { fs.mkdirSync(tempDir, { recursive: true }); } catch(e){}
+        const tempUploadPath = path.join(tempDir, `manual_upload_${Date.now()}.raw`);
+        const fileStream = fs.createWriteStream(tempUploadPath);
+
+        let receivedBytes = 0;
+        let aborted = false;
+        req.on('data', (chunk) => {
+            receivedBytes += chunk.length;
+            if (!aborted && receivedBytes > MAX_UPLOAD_BYTES) {
+                aborted = true;
+                fileStream.destroy();
+                req.destroy();
+                try { fs.unlinkSync(tempUploadPath); } catch(e){}
+                if (!res.headersSent) {
+                    res.status(413).json({ error: `Archivo demasiado grande (máximo ${Math.floor(MAX_UPLOAD_BYTES / 1024 / 1024)}MB)` });
+                }
+            }
+        });
+
+        req.pipe(fileStream);
+
+        fileStream.on('finish', async () => {
+            if (aborted) return;
+            try {
+                if (!fs.existsSync(tempUploadPath) || fs.statSync(tempUploadPath).size < 50000) {
+                    try { if (fs.existsSync(tempUploadPath)) fs.unlinkSync(tempUploadPath); } catch(e){}
+                    return res.status(400).json({ error: 'El archivo subido es demasiado pequeño o inválido.' });
+                }
+
+                const binDir = path.join(__dirname, 'bin');
+                const ffmpegBin = fs.existsSync(path.join(binDir, 'ffmpeg.exe')) ? `"${path.join(binDir, 'ffmpeg.exe')}"` : 'ffmpeg';
+                const finalTempMp3 = path.join(tempDir, `manual_converted_${Date.now()}.mp3`);
+
+                const convertCmd = `${ffmpegBin} -y -i "${tempUploadPath}" -vn -c:a libmp3lame -b:a 320k "${finalTempMp3}"`;
+                await new Promise((resolve) => {
+                    execWithTreeKill(convertCmd, { timeout: 45000, windowsHide: true }, () => resolve());
+                });
+
+                const pathToCopy = (fs.existsSync(finalTempMp3) && fs.statSync(finalTempMp3).size >= 50000)
+                    ? finalTempMp3
+                    : tempUploadPath;
+
+                fs.copyFileSync(pathToCopy, targetFilePath);
+                try { fs.unlinkSync(tempUploadPath); } catch(e){}
+                try { if (fs.existsSync(finalTempMp3)) fs.unlinkSync(finalTempMp3); } catch(e){}
+
+                invalidateAudioCache();
+                invalidatePlaylistsCache();
+                invalidateCollectionIndex();
+                enrichNewlyAddedTrackInBackground(artist, cleanT);
+
+                const relUrl = `/media-music/${encodeURIComponent(folderName)}/${encodeURIComponent(targetFileName)}`;
+                console.log(`✅ [ADD MANUAL UPLOAD] Añadida "${artist} - ${cleanT}" a [${normPlaylist}] en: ${targetFilePath}`);
+                return res.json({
+                    success: true,
+                    artist,
+                    title: cleanT,
+                    playlist: normPlaylist,
+                    fileName: targetFileName,
+                    relUrl
+                });
+            } catch(err) {
+                console.error('Error procesando subida manual:', err);
+                return res.status(500).json({ error: 'Error procesando archivo: ' + err.message });
+            }
+        });
+
+        fileStream.on('error', (err) => {
+            if (aborted) return;
+            if (!res.headersSent) res.status(500).json({ error: err.message });
+        });
+    } catch(e) {
+        console.error('Error en /api/track/add-manual-upload:', e);
+        res.status(500).json({ error: e.message });
+    }
+});
+
+// API: Añadir canción manual desde URL de YouTube/SoundCloud o búsqueda automática
+app.post('/api/track/add-manual-url', blockInPublicMode, async (req, res) => {
+    try {
+        let { artist, title, playlist, url } = req.body || {};
+        if (!artist || !title) {
+            return res.status(400).json({ error: 'Artista y título son obligatorios' });
+        }
+        artist = sanitizeArtistTitleInput(artist);
+        title = sanitizeArtistTitleInput(title);
+        if (!artist || !title) {
+            return res.status(400).json({ error: 'Artista o título inválidos tras el saneado' });
+        }
+
+        const cleanT = cleanTrackTitle(title);
+        const { folderName, folderPath, playlist: normPlaylist } = resolveManualAddFolder(playlist);
+        const targetFileName = `${artist} - ${cleanT}.mp3`;
+        const targetFilePath = path.join(folderPath, targetFileName);
+        const tempOutput = path.join(__dirname, 'data', `manual_yt_${Date.now()}.mp3`);
+
+        const ytdlpBin = resolveYtDlpBin();
+        const ffmpegDir = resolveFfmpegDir();
+        const cookiesArg = getYtDlpCookiesArg();
+
+        let targetSource = '';
+        const trimmedUrl = (url || '').trim();
+        if (trimmedUrl) {
+            if (!/^https?:\/\//i.test(trimmedUrl)) {
+                return res.status(400).json({ error: 'El enlace debe comenzar por http:// o https://' });
+            }
+            targetSource = trimmedUrl;
+        } else {
+            targetSource = `ytsearch1:${artist} ${cleanT} audio`;
+        }
+
+        console.log(`⬇️ [ADD MANUAL URL] Descargando "${artist} - ${cleanT}" para [${normPlaylist}] desde: ${targetSource}`);
+        const dlCmd = `${ytdlpBin} ${cookiesArg} --ffmpeg-location "${ffmpegDir}" -x --audio-format mp3 --audio-quality 0 --no-playlist -o "${tempOutput}" "${targetSource.replace(/"/g, '')}"`.replace(/\s+/g, ' ');
+
+        const dlResult = await new Promise((resolve) => {
+            execWithTreeKill(dlCmd, { maxBuffer: 10 * 1024 * 1024, timeout: 90000, windowsHide: true }, (err, stdout, stderr) => {
+                if (!err && fs.existsSync(tempOutput) && fs.statSync(tempOutput).size >= 100000) {
+                    return resolve({ ok: true });
+                }
+                resolve({ ok: false, stderr: (stderr || '').slice(-300) });
+            });
+        });
+
+        if (!dlResult.ok) {
+            try { if (fs.existsSync(tempOutput)) fs.unlinkSync(tempOutput); } catch(e){}
+            return res.status(500).json({ error: 'No se pudo descargar el audio desde ese enlace/búsqueda. Prueba con otro enlace de YouTube o sube el MP3 directamente.' });
+        }
+
+        fs.copyFileSync(tempOutput, targetFilePath);
+        try { fs.unlinkSync(tempOutput); } catch(e){}
+
+        invalidateAudioCache();
+        invalidatePlaylistsCache();
+        invalidateCollectionIndex();
+        enrichNewlyAddedTrackInBackground(artist, cleanT);
+
+        const relUrl = `/media-music/${encodeURIComponent(folderName)}/${encodeURIComponent(targetFileName)}`;
+        console.log(`✅ [ADD MANUAL URL] Guardada "${artist} - ${cleanT}" en [${normPlaylist}]: ${targetFilePath}`);
+        return res.json({
+            success: true,
+            artist,
+            title: cleanT,
+            playlist: normPlaylist,
+            fileName: targetFileName,
+            relUrl
+        });
+    } catch(e) {
+        console.error('Error en /api/track/add-manual-url:', e);
         res.status(500).json({ error: e.message });
     }
 });

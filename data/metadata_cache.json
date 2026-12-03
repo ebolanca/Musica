@@ -3948,15 +3948,15 @@
     "artist": "Sonique",
     "album": "Hear My Cry",
     "year": "2000",
-    "date": "2000-09-25",
+    "date": "2000-10-23",
     "releaseYear": "2000",
-    "releaseDate": "2000-09-25",
+    "releaseDate": "2000-10-23",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/c661b8fab2d6f1e15bba1bd82be2e422/1000x1000-000000-80-0-0.jpg",
     "durationMs": 266726,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Sonia Clarke (Sonique), Rick Knowles, Graham Stack",
-    "label": "Serious Records / Universal Music",
-    "genre": "Dance-Pop / Eurodance / Trance-Pop",
+    "composers": "Sonique, Rick Knowles, Simon Belkin, Andy Belkin",
+    "label": "Serious Records",
+    "genre": "Dance-Pop / Eurodance / Club / House",
     "geminiEnriched": true
   },
   "sky": {
@@ -3965,15 +3965,15 @@
     "artist": "Sonique",
     "album": "Hear My Cry",
     "year": "2000",
-    "date": "2000-09-25",
+    "date": "2000-10-23",
     "releaseYear": "2000",
-    "releaseDate": "2000-09-25",
+    "releaseDate": "2000-10-23",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/c661b8fab2d6f1e15bba1bd82be2e422/1000x1000-000000-80-0-0.jpg",
     "durationMs": 266726,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Sonia Clarke (Sonique), Rick Knowles, Graham Stack",
-    "label": "Serious Records / Universal Music",
-    "genre": "Dance-Pop / Eurodance / Trance-Pop",
+    "composers": "Sonique, Rick Knowles, Simon Belkin, Andy Belkin",
+    "label": "Serious Records",
+    "genre": "Dance-Pop / Eurodance / Club / House",
     "geminiEnriched": true
   },
   "damiano david - born with a broken heart": {
@@ -5467,7 +5467,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "U2 (Bono, The Edge, Adam Clayton, Larry Mullen Jr.)",
     "label": "Island Records / Interscope Records",
-    "genre": "Alternative Rock / Pop Rock / Arena Rock",
+    "genre": "Alternative Rock / Pop Rock / Stadium Rock",
     "geminiEnriched": true
   },
   "coldplay - trouble": {
@@ -11257,7 +11257,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Nelly Furtado",
     "label": "DreamWorks Records",
-    "genre": "Folk Pop / Pop Rock / Contemporary Pop",
+    "genre": "Folk Pop / Pop Rock",
     "geminiEnriched": true
   },
   "nelly furtado - all good things (come to an end)": {
@@ -11788,7 +11788,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Jon Bon Jovi, Richie Sambora, Max Martin",
     "label": "Island Records",
-    "genre": "Hard Rock / Pop Rock / Arena Rock",
+    "genre": "Hard Rock / Pop Rock",
     "geminiEnriched": true
   },
   "*nsync - bye bye bye": {
@@ -11805,7 +11805,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Kristian Lundin, Jake Schulze, Andreas Carlsson",
     "label": "Jive Records",
-    "genre": "Teen Pop / Dance-Pop",
+    "genre": "Teen Pop / Dance-Pop / Contemporary R&B",
     "geminiEnriched": true
   },
   "tom jones, mousse t. - sexbomb": {
@@ -11872,7 +11872,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Madonna Ciccone, Mirwais Ahmadzaï",
     "label": "Maverick Records / Warner Bros. Records",
-    "genre": "Dance-Pop / Electro-Disco / Tech-House",
+    "genre": "Dance-pop / Electro-disco / Tech-house",
     "geminiEnriched": true
   },
   "santana, the product g&b - maria maria (feat. the product g&b)": {
@@ -11903,9 +11903,9 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/9739769057203c37f03d6fc5a92a9909/1000x1000-000000-80-0-0.jpg",
     "durationMs": 206627,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Ira Shickman, Kara DioGuardi, Paula Abdul, Osborne Bingham",
+    "composers": "Ira Shickman, Osborne Bingham, Kara DioGuardi, Paula Abdul",
     "label": "Parlophone",
-    "genre": "Dance-Pop / Disco-Pop",
+    "genre": "Dance-pop / Disco-pop / Nu-disco",
     "geminiEnriched": true
   },
   "destiny's child - survivor": {
@@ -11940,7 +11940,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Enya, Roma Ryan, Nicky Ryan",
     "label": "Reprise Records / Warner Music",
-    "genre": "New Age / Ambient Pop / Ethereal Wave",
+    "genre": "New Age / Ambient Pop",
     "geminiEnriched": true
   },
   "westlife - uptown girl - radio edit": {
@@ -11999,15 +11999,15 @@
     "artist": "Daft Punk",
     "album": "Discovery",
     "year": "2000",
-    "date": "2000-11-30",
+    "date": "2000-11-13",
     "releaseYear": "2000",
-    "releaseDate": "2000-11-30",
+    "releaseDate": "2000-11-13",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
     "durationMs": 480040,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Thomas Bangalter, Guy-Manuel de Homem-Christo, Anthony Moore",
+    "composers": "Thomas Bangalter, Guy-Manuel de Homem-Christo, Romanthony",
     "label": "Virgin Records",
-    "genre": "French House / Dance-Pop",
+    "genre": "French House / Electronic Pop / Disco-House",
     "geminiEnriched": true
   },
   "kylie minogue - in your eyes": {
@@ -16063,13 +16063,17 @@
     "artist": "Manuel Carrasco, Malú",
     "album": "Inercia",
     "year": "2008",
-    "date": "2008-09-16",
+    "date": "2008-09-30",
     "releaseYear": "2008",
-    "releaseDate": "2008-09-16",
+    "releaseDate": "2008-09-30",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/85ea4b630592b3c0f320fe0071c14870/1000x1000-000000-80-0-0.jpg",
     "durationMs": 234000,
     "durationFmt": "3:54",
-    "source": "Deezer / Apple Music Official Master Catalog"
+    "source": "Deezer / Apple Music Official Master Catalog",
+    "composers": "Manuel Carrasco",
+    "label": "Sony Music Entertainment",
+    "genre": "Pop / Balada Romántica",
+    "geminiEnriched": true
   },
   "la oreja de van gogh - dulce locura": {
     "title": "Dulce Locura",
@@ -17748,8 +17752,8 @@
     "durationMs": 308560,
     "source": "Deezer + Apple Music Resolver",
     "composers": "Alejandro Sanz",
-    "label": "WEA Latina",
-    "genre": "Latin Pop / Pop Ballad",
+    "label": "WEA Latina / Warner Music Spain",
+    "genre": "Pop Latino / Balada Romántica",
     "geminiEnriched": true
   },
   "la oreja de van gogh - cuídate": {
@@ -17764,7 +17768,7 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/8aab382313c0a183a422a7ceb01e49e4/1000x1000-000000-80-0-0.jpg",
     "durationMs": 168133,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Xabier San Martín, Pablo Benegas, Amaia Montero, Álvaro Fuentes, Haritz Garde",
+    "composers": "Amaia Montero, Pablo Benegas, Xabi San Martín, Álvaro Fuentes, Haritz Garde",
     "label": "Sony Music / Epic",
     "genre": "Pop Rock / Twee Pop",
     "geminiEnriched": true
@@ -19675,7 +19679,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Amaia Montero, Xabi San Martín, Pablo Benegas, Álvaro Fuentes, Haritz Garde",
     "label": "Sony Music / Epic",
-    "genre": "Pop Rock / Latin Pop",
+    "genre": "Pop Rock / Pop Acústico",
     "geminiEnriched": true
   },
   "el canto del loco - peter pan": {
@@ -22883,9 +22887,9 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/fbd79c70fb988d7e7205a99448f81660/1000x1000-000000-80-0-0.jpg",
     "durationMs": 221227,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Damon Sharpe, Greg Lawson, Wayne Hector, Kevin \"She'kspere\" Briggs, Kandi Burruss",
+    "composers": "Damon Sharpe, Greg Lawson, Wayne Hector, Kevin \"She's Kpen\" Briggs, Shea Taylor",
     "label": "Epic Records",
-    "genre": "R&B / Pop / Dance-Pop",
+    "genre": "Dance-Pop / R&B / Contemporary R&B",
     "geminiEnriched": true
   },
   "jennifer lopez - waiting for tonight": {
@@ -24732,7 +24736,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Diane Warren",
     "label": "Curb Records",
-    "genre": "Dance-Pop / Country Pop / Adult Contemporary",
+    "genre": "Dance-Pop / Pop Rock / Country Pop",
     "geminiEnriched": true
   },
   "inxs - need you tonight": {
@@ -35123,21 +35127,17 @@
     "geminiEnriched": true
   },
   "ian van dahl, marsha - castles in the sky - radio mix": {
-    "title": "Castles In The Sky - Radio Mix",
-    "displayTitle": "Castles In The Sky - Radio Mix",
+    "title": "Castles In The Sky",
+    "displayTitle": "Castles In The Sky",
     "artist": "Ian van Dahl, Marsha",
-    "album": "Ace",
+    "album": "Castles in the Sky (feat. Marsha) [Remixes] - Single",
     "year": "2000",
-    "date": "2000-09-18",
+    "date": "2000-05-01",
     "releaseYear": "2000",
-    "releaseDate": "2000-09-18",
-    "coverUrl": "https://cdn-images.dzcdn.net/images/cover/ea22043984d6d94b4db200b34dd05635/1000x1000-000000-80-0-0.jpg",
+    "releaseDate": "2000-05-01",
+    "coverUrl": "https://cdn-images.dzcdn.net/images/cover/23d0467bc678daee2694d7b362841201/1000x1000-000000-80-0-0.jpg",
     "durationMs": 227133,
-    "source": "Deezer + Apple Music Resolver",
-    "composers": "Christophe Chantzis, Erik Vanspauwen",
-    "label": "A&S Productions",
-    "genre": "Trance / Vocal Trance / Eurodance",
-    "geminiEnriched": true
+    "source": "Deezer + Apple Music Resolver"
   },
   "ian van dahl, marsha - castles in the sky": {
     "title": "Castles In The Sky",
@@ -35145,15 +35145,15 @@
     "artist": "Ian van Dahl, Marsha",
     "album": "Ace",
     "year": "2000",
-    "date": "2000-11-20",
+    "date": "2000-09-04",
     "releaseYear": "2000",
-    "releaseDate": "2000-11-20",
+    "releaseDate": "2000-09-04",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/ea22043984d6d94b4db200b34dd05635/1000x1000-000000-80-0-0.jpg",
     "durationMs": 227133,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Christophe Chantzis, Erik Vanspauwen",
-    "label": "A&S Productions",
-    "genre": "Trance / Vocal Trance / Eurodance",
+    "composers": "Christophe Chantzis, Erik Van Biesen",
+    "label": "A&S Productions / Antler-Subway",
+    "genre": "Trance / Eurodance / Electronic",
     "geminiEnriched": true
   },
   "century, john wesley - lover why - vocal dream mix": {
@@ -35652,21 +35652,17 @@
     "geminiEnriched": true
   },
   "milk inc. - walk on water - h2o radio mix": {
-    "title": "Walk on Water - H2O Radio Mix",
-    "displayTitle": "Walk on Water - H2O Radio Mix",
+    "title": "Walk on Water",
+    "displayTitle": "Walk on Water",
     "artist": "Milk Inc.",
-    "album": "Land of the Living",
-    "year": "2000",
-    "date": "2000-09-18",
-    "releaseYear": "2000",
-    "releaseDate": "2000-09-18",
-    "coverUrl": "https://cdn-images.dzcdn.net/images/cover/0b35721932495a88c46cc231093f42b5/1000x1000-000000-80-0-0.jpg",
+    "album": "Moods",
+    "year": "1972",
+    "date": "1972-07-15",
+    "releaseYear": "1972",
+    "releaseDate": "1972-07-15",
+    "coverUrl": "https://cdn-images.dzcdn.net/images/cover/420234debd2928decb282d18534644d6/1000x1000-000000-80-0-0.jpg",
     "durationMs": 185094,
-    "source": "Deezer + Apple Music Resolver",
-    "composers": "Regi Penxten, Filip Vandueren, Ann Vervoort",
-    "label": "Antler-Subway",
-    "genre": "Eurodance / Trance / Vocal Trance",
-    "geminiEnriched": true
+    "source": "Deezer + Apple Music Resolver"
   },
   "milk inc. - land of the living - radio mix": {
     "title": "Land of the Living - Radio Mix",
@@ -38508,21 +38504,17 @@
     "geminiEnriched": true
   },
   "melanie c, hex hector - i turn to you - hex hector radio mix": {
-    "title": "I Turn To You - Hex Hector Radio Mix",
-    "displayTitle": "I Turn To You - Hex Hector Radio Mix",
+    "title": "I Turn To You",
+    "displayTitle": "I Turn To You",
     "artist": "Melanie C, Hex Hector",
     "album": "Northern Star",
-    "year": "2000",
-    "date": "2000-08-07",
-    "releaseYear": "2000",
-    "releaseDate": "2000-08-07",
+    "year": "1999",
+    "date": "1999-10-18",
+    "releaseYear": "1999",
+    "releaseDate": "1999-10-18",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/f20a0a19158fea0ac436d9ac240c97fb/1000x1000-000000-80-0-0.jpg",
     "durationMs": 352173,
-    "source": "Deezer + Apple Music Resolver",
-    "composers": "Melanie Chisholm, Rick Nowels, Billy Steinberg",
-    "label": "Virgin Records",
-    "genre": "Dance-Pop / Club House / Hi-NRG",
-    "geminiEnriched": true
+    "source": "Deezer + Apple Music Resolver"
   },
   "la luna - take me": {
     "title": "Take Me",
@@ -57632,15 +57624,15 @@
     "artist": "Ian van Dahl, Marsha",
     "album": "Ace",
     "year": "2000",
-    "date": "2000-11-20",
+    "date": "2000-09-04",
     "releaseYear": "2000",
-    "releaseDate": "2000-11-20",
+    "releaseDate": "2000-09-04",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/ea22043984d6d94b4db200b34dd05635/1000x1000-000000-80-0-0.jpg",
     "durationMs": 227133,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Christophe Chantzis, Erik Vanspauwen",
-    "label": "A&S Productions",
-    "genre": "Trance / Vocal Trance / Eurodance",
+    "composers": "Christophe Chantzis, Erik Van Biesen",
+    "label": "A&S Productions / Antler-Subway",
+    "genre": "Trance / Eurodance / Electronic",
     "geminiEnriched": true
   },
   "jam & spoon feat. plavka - right in the night (fall in love with music)": {
@@ -57740,7 +57732,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Melanie Chisholm, Rick Nowels, Billy Steinberg",
     "label": "Virgin Records",
-    "genre": "Dance-Pop / Eurodance / Progressive House",
+    "genre": "Dance-Pop / Electronic / Club Remix",
     "geminiEnriched": true
   },
   "wintermute - hands of fate": {
@@ -64189,7 +64181,7 @@
     "title": "Noches de Fantasía",
     "displayTitle": "Noches de Fantasía",
     "artist": "Joseph Fonseca",
-    "album": "A Mover el Esqueleto",
+    "album": "Noches de Fantasía",
     "year": "2000",
     "date": "2000-01-01",
     "releaseYear": "2000",
@@ -64197,8 +64189,8 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/a8ab67c182c1f4f9f1ffdb7d90347e5d/1000x1000-000000-80-0-0.jpg",
     "durationMs": 266627,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Modesto Rosario",
-    "label": "Karen Records",
+    "composers": "Wilfran Castillo",
+    "label": "Universal Music Latino",
     "genre": "Merengue / Tropical",
     "geminiEnriched": true
   },
@@ -103100,7 +103092,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Enya, Roma Ryan, Nicky Ryan",
     "label": "Reprise Records / Warner Music",
-    "genre": "New Age / Ambient Pop / Ethereal Wave",
+    "genre": "New Age / Ambient Pop",
     "geminiEnriched": true
   },
   "spinning around": {
@@ -103115,9 +103107,9 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/9739769057203c37f03d6fc5a92a9909/1000x1000-000000-80-0-0.jpg",
     "durationMs": 206627,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Ira Shickman, Kara DioGuardi, Paula Abdul, Osborne Bingham",
+    "composers": "Ira Shickman, Osborne Bingham, Kara DioGuardi, Paula Abdul",
     "label": "Parlophone",
-    "genre": "Dance-Pop / Disco-Pop",
+    "genre": "Dance-pop / Disco-pop / Nu-disco",
     "geminiEnriched": true
   },
   "music": {
@@ -103134,7 +103126,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Madonna Ciccone, Mirwais Ahmadzaï",
     "label": "Maverick Records / Warner Bros. Records",
-    "genre": "Dance-Pop / Electro-Disco / Tech-House",
+    "genre": "Dance-pop / Electro-disco / Tech-house",
     "geminiEnriched": true
   },
   "bye bye bye": {
@@ -103151,7 +103143,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Kristian Lundin, Jake Schulze, Andreas Carlsson",
     "label": "Jive Records",
-    "genre": "Teen Pop / Dance-Pop",
+    "genre": "Teen Pop / Dance-Pop / Contemporary R&B",
     "geminiEnriched": true
   },
   "bad": {
@@ -103372,7 +103364,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "U2 (Bono, The Edge, Adam Clayton, Larry Mullen Jr.)",
     "label": "Island Records / Interscope Records",
-    "genre": "Alternative Rock / Pop Rock / Arena Rock",
+    "genre": "Alternative Rock / Pop Rock / Stadium Rock",
     "geminiEnriched": true
   },
   "in the end": {
@@ -104006,7 +103998,7 @@
     "title": "Noches de Fantasía",
     "displayTitle": "Noches de Fantasía",
     "artist": "Joseph Fonseca",
-    "album": "A Mover el Esqueleto",
+    "album": "Noches de Fantasía",
     "year": "2000",
     "date": "2000-01-01",
     "releaseYear": "2000",
@@ -104014,8 +104006,8 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/a8ab67c182c1f4f9f1ffdb7d90347e5d/1000x1000-000000-80-0-0.jpg",
     "durationMs": 266627,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Modesto Rosario",
-    "label": "Karen Records",
+    "composers": "Wilfran Castillo",
+    "label": "Universal Music Latino",
     "genre": "Merengue / Tropical",
     "geminiEnriched": true
   },
@@ -104184,7 +104176,7 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/970dce98eeea6729244c0ae71707a83d/1000x1000-000000-80-0-0.jpg",
     "durationMs": 269208,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Guy Berryman, Jon Buckland, Will Champion, Chris Martin",
+    "composers": "Guy Berryman, Jonny Buckland, Will Champion, Chris Martin",
     "label": "Parlophone",
     "genre": "Alternative Rock / Post-Britpop",
     "geminiEnriched": true
@@ -104201,7 +104193,7 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/970dce98eeea6729244c0ae71707a83d/1000x1000-000000-80-0-0.jpg",
     "durationMs": 269208,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Guy Berryman, Jon Buckland, Will Champion, Chris Martin",
+    "composers": "Guy Berryman, Jonny Buckland, Will Champion, Chris Martin",
     "label": "Parlophone",
     "genre": "Alternative Rock / Post-Britpop",
     "geminiEnriched": true
@@ -104254,7 +104246,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Cristiano Spiller, Sophie Ellis-Bextor, Rob Davis",
     "label": "Positiva Records / Defected Records",
-    "genre": "House / Filter House / Dance-Pop",
+    "genre": "House / Disco House / Dance-Pop",
     "geminiEnriched": true
   },
   "groovejet (if this ain't love)": {
@@ -104271,7 +104263,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Cristiano Spiller, Sophie Ellis-Bextor, Rob Davis",
     "label": "Positiva Records / Defected Records",
-    "genre": "House / Filter House / Dance-Pop",
+    "genre": "House / Disco House / Dance-Pop",
     "geminiEnriched": true
   },
   "in-grid - tu es foutu - radio edit": {
@@ -105703,8 +105695,8 @@
     "durationMs": 405693,
     "source": "Deezer + Apple Music Resolver",
     "composers": "Uffe Savery, Morten Friis, Michael Parsberg",
-    "label": "Republic Records / Universal Music",
-    "genre": "Tribal House / Trance / Electronic Dance Music",
+    "label": "Republic Records",
+    "genre": "Trance / Tribal House / Electronic",
     "geminiEnriched": true
   },
   "safri duo - played-a": {
@@ -107986,13 +107978,17 @@
     "artist": "Manuel Carrasco, Malú",
     "album": "Inercia",
     "year": "2008",
-    "date": "2008-09-16",
+    "date": "2008-09-30",
     "releaseYear": "2008",
-    "releaseDate": "2008-09-16",
+    "releaseDate": "2008-09-30",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/85ea4b630592b3c0f320fe0071c14870/1000x1000-000000-80-0-0.jpg",
     "durationMs": 234000,
     "durationFmt": "3:54",
-    "source": "Deezer / Apple Music Official Master Catalog"
+    "source": "Deezer / Apple Music Official Master Catalog",
+    "composers": "Manuel Carrasco",
+    "label": "Sony Music Entertainment",
+    "genre": "Pop / Balada Romántica",
+    "geminiEnriched": true
   },
   "manuel carrasco malú - que nadie": {
     "title": "Que Nadie",
@@ -114096,15 +114092,15 @@
     "artist": "Daft Punk",
     "album": "Discovery",
     "year": "2000",
-    "date": "2000-11-30",
+    "date": "2000-11-13",
     "releaseYear": "2000",
-    "releaseDate": "2000-11-30",
+    "releaseDate": "2000-11-13",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
     "durationMs": 480040,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Thomas Bangalter, Guy-Manuel de Homem-Christo, Anthony Moore",
+    "composers": "Thomas Bangalter, Guy-Manuel de Homem-Christo, Romanthony",
     "label": "Virgin Records",
-    "genre": "French House / Dance-Pop",
+    "genre": "French House / Electronic Pop / Disco-House",
     "geminiEnriched": true
   },
   "it's my life": {
@@ -114121,7 +114117,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Jon Bon Jovi, Richie Sambora, Max Martin",
     "label": "Island Records",
-    "genre": "Hard Rock / Pop Rock / Arena Rock",
+    "genre": "Hard Rock / Pop Rock",
     "geminiEnriched": true
   },
   "rock dj": {
@@ -114153,9 +114149,9 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/fbd79c70fb988d7e7205a99448f81660/1000x1000-000000-80-0-0.jpg",
     "durationMs": 221227,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Damon Sharpe, Greg Lawson, Wayne Hector, Kevin \"She'kspere\" Briggs, Kandi Burruss",
+    "composers": "Damon Sharpe, Greg Lawson, Wayne Hector, Kevin \"She's Kpen\" Briggs, Shea Taylor",
     "label": "Epic Records",
-    "genre": "R&B / Pop / Dance-Pop",
+    "genre": "Dance-Pop / R&B / Contemporary R&B",
     "geminiEnriched": true
   },
   "can't fight the moonlight": {
@@ -114172,7 +114168,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Diane Warren",
     "label": "Curb Records",
-    "genre": "Dance-Pop / Country Pop / Adult Contemporary",
+    "genre": "Dance-Pop / Pop Rock / Country Pop",
     "geminiEnriched": true
   },
   "bruno mars - marry you": {
@@ -114256,8 +114252,8 @@
     "durationMs": 308560,
     "source": "Deezer + Apple Music Resolver",
     "composers": "Alejandro Sanz",
-    "label": "WEA Latina",
-    "genre": "Latin Pop / Pop Ballad",
+    "label": "WEA Latina / Warner Music Spain",
+    "genre": "Pop Latino / Balada Romántica",
     "geminiEnriched": true
   },
   "paris": {
@@ -114274,7 +114270,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Amaia Montero, Xabi San Martín, Pablo Benegas, Álvaro Fuentes, Haritz Garde",
     "label": "Sony Music / Epic",
-    "genre": "Pop Rock / Latin Pop",
+    "genre": "Pop Rock / Pop Acústico",
     "geminiEnriched": true
   },
   "nacho - báilame": {
@@ -128718,13 +128714,17 @@
     "artist": "Manuel Carrasco, Malú",
     "album": "Inercia",
     "year": "2008",
-    "date": "2008-09-16",
+    "date": "2008-09-30",
     "releaseYear": "2008",
-    "releaseDate": "2008-09-16",
+    "releaseDate": "2008-09-30",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/85ea4b630592b3c0f320fe0071c14870/1000x1000-000000-80-0-0.jpg",
     "durationMs": 234000,
     "durationFmt": "3:54",
-    "source": "Deezer / Apple Music Official Master Catalog"
+    "source": "Deezer / Apple Music Official Master Catalog",
+    "composers": "Manuel Carrasco",
+    "label": "Sony Music Entertainment",
+    "genre": "Pop / Balada Romántica",
+    "geminiEnriched": true
   },
   "dulce locura": {
     "title": "Dulce Locura",
@@ -130230,7 +130230,7 @@
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/8aab382313c0a183a422a7ceb01e49e4/1000x1000-000000-80-0-0.jpg",
     "durationMs": 168133,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Xabier San Martín, Pablo Benegas, Amaia Montero, Álvaro Fuentes, Haritz Garde",
+    "composers": "Amaia Montero, Pablo Benegas, Xabi San Martín, Álvaro Fuentes, Haritz Garde",
     "label": "Sony Music / Epic",
     "genre": "Pop Rock / Twee Pop",
     "geminiEnriched": true
@@ -138778,7 +138778,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Nelly Furtado",
     "label": "DreamWorks Records",
-    "genre": "Folk Pop / Pop Rock / Contemporary Pop",
+    "genre": "Folk Pop / Pop Rock",
     "geminiEnriched": true
   },
   "feel": {
@@ -146778,7 +146778,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Cristiano Spiller, Sophie Ellis-Bextor, Rob Davis",
     "label": "Positiva Records / Defected Records",
-    "genre": "House / Filter House / Dance-Pop",
+    "genre": "House / Disco House / Dance-Pop",
     "geminiEnriched": true
   },
   "laurent wolf - no stress": {
@@ -147356,15 +147356,15 @@
     "artist": "Ian van Dahl, Marsha",
     "album": "Ace",
     "year": "2000",
-    "date": "2000-11-20",
+    "date": "2000-09-04",
     "releaseYear": "2000",
-    "releaseDate": "2000-11-20",
+    "releaseDate": "2000-09-04",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/ea22043984d6d94b4db200b34dd05635/1000x1000-000000-80-0-0.jpg",
     "durationMs": 227133,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Christophe Chantzis, Erik Vanspauwen",
-    "label": "A&S Productions",
-    "genre": "Trance / Vocal Trance / Eurodance",
+    "composers": "Christophe Chantzis, Erik Van Biesen",
+    "label": "A&S Productions / Antler-Subway",
+    "genre": "Trance / Eurodance / Electronic",
     "geminiEnriched": true
   },
   "hugel, ultra naté - movin' to the sun": {
@@ -149327,15 +149327,15 @@
     "artist": "Milk Inc.",
     "album": "Land of the Living",
     "year": "2000",
-    "date": "2000-05-22",
+    "date": "2000-09-04",
     "releaseYear": "2000",
-    "releaseDate": "2000-05-22",
+    "releaseDate": "2000-09-04",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/0b35721932495a88c46cc231093f42b5/1000x1000-000000-80-0-0.jpg",
     "durationMs": 185094,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Regi Penxten, Filip Vandueren",
+    "composers": "Regi Penxten, Filip Vandueren, Ann Vervoort",
     "label": "Antler-Subway",
-    "genre": "Eurodance / Trance / Vocal Trance",
+    "genre": "Eurotrance / Dance-Pop",
     "geminiEnriched": true
   },
   "walk on water": {
@@ -149344,15 +149344,15 @@
     "artist": "Milk Inc.",
     "album": "Land of the Living",
     "year": "2000",
-    "date": "2000-05-22",
+    "date": "2000-09-04",
     "releaseYear": "2000",
-    "releaseDate": "2000-05-22",
+    "releaseDate": "2000-09-04",
     "coverUrl": "https://cdn-images.dzcdn.net/images/cover/0b35721932495a88c46cc231093f42b5/1000x1000-000000-80-0-0.jpg",
     "durationMs": 185094,
     "source": "Deezer + Apple Music Resolver",
-    "composers": "Regi Penxten, Filip Vandueren",
+    "composers": "Regi Penxten, Filip Vandueren, Ann Vervoort",
     "label": "Antler-Subway",
-    "genre": "Eurodance / Trance / Vocal Trance",
+    "genre": "Eurotrance / Dance-Pop",
     "geminiEnriched": true
   },
   "land of the living": {
@@ -152446,7 +152446,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Melanie Chisholm, Rick Nowels, Billy Steinberg",
     "label": "Virgin Records",
-    "genre": "Dance-Pop / Eurodance / Progressive House",
+    "genre": "Dance-Pop / Electronic / Club Remix",
     "geminiEnriched": true
   },
   "i turn to you": {
@@ -152463,7 +152463,7 @@
     "source": "Deezer + Apple Music Resolver",
     "composers": "Melanie Chisholm, Rick Nowels, Billy Steinberg",
     "label": "Virgin Records",
-    "genre": "Dance-Pop / Eurodance / Progressive House",
+    "genre": "Dance-Pop / Electronic / Club Remix",
     "geminiEnriched": true
   },
   "cyberdream - cyber video mix": {
@@ -160856,7 +160856,7 @@
     "durationMs": 240893,
     "source": "Deezer + Apple Music Resolver",
     "composers": "Eros Ramazzotti, Claudio Guidetti, Adelio Cogliati",
-    "label": "BMG / DDD",
+    "label": "BMG / Ariola",
     "genre": "Latin Pop / Pop Rock",
     "geminiEnriched": true
   },
@@ -160873,7 +160873,7 @@
     "durationMs": 240893,
     "source": "Deezer + Apple Music Resolver",
     "composers": "Eros Ramazzotti, Claudio Guidetti, Adelio Cogliati",
-    "label": "BMG / DDD",
+    "label": "BMG / Ariola",
     "genre": "Latin Pop / Pop Rock",
     "geminiEnriched": true
   },
@@ -161677,8 +161677,8 @@
     "durationMs": 405693,
     "source": "Deezer + Apple Music Resolver",
     "composers": "Uffe Savery, Morten Friis, Michael Parsberg",
-    "label": "Republic Records / Universal Music",
-    "genre": "Tribal House / Trance / Electronic Dance Music",
+    "label": "Republic Records",
+    "genre": "Trance / Tribal House / Electronic",
     "geminiEnriched": true
   },
   "dance 2 trance - power of american natives - vocal mix": {
