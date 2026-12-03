@@ -18,6 +18,8 @@ const METADATA_CACHE_FILE = path.join(DATA_DIR, 'metadata_cache.json');
 const ANALYSES_DB_PATH = path.join(DATA_DIR, 'analyses_db.json');
 const PLAYBACK_HISTORY_FILE = path.join(DATA_DIR, 'playback_history.json');
 const DAILY_LOG_FILE = path.join(DATA_DIR, 'daily_listening_log.json');
+const MANUAL_TRACKS_FILE = path.join(DATA_DIR, 'manual_tracks.json');
+const OMEN_MANUAL_TRACKS_FILE = IS_RUNNING_ON_OMEN ? MANUAL_TRACKS_FILE : '\\\\100.95.0.24\\omen D\\03_Trabajo\\Musica\\data\\manual_tracks.json';
 
 // Utilidades robustas de I/O y sanitización de BOM UTF-8
 function stripBom(str) {
@@ -1958,37 +1960,82 @@ function enrichMissingPlaylistsFromDisk(playlistsData) {
     return playlistsData;
 }
 
-// Fusiona cualquier archivo de audio presente en las carpetas del disco que no esté en tracks_cache.json
-// (permite añadir canciones que no están en Spotify y que sobrevivan a las sincronizaciones de spotdl-sync)
-function mergeDiskTracksIntoPlaylists(playlistsData) {
-    if (!fs.existsSync(OMEN_MUSIC_DIR)) return playlistsData;
+// Gestión del registro dedicado de canciones añadidas manualmente (sin Spotify)
+// Evita que reaparezcan MP3 antiguos que fueron eliminados de Spotify en el pasado.
+let cachedManualTracks = null;
 
-    const targetPlaylists = [
-        { key: 'Música viejuna', dirs: ['Música viejuna Roberto', 'Música viejuna'] },
-        { key: 'Siglo XXI', dirs: ['Siglo XXI Roberto', 'Siglo XXI'] },
-        { key: 'Dance', dirs: ['Dance'] },
-        { key: 'Española', dirs: ['Española'] },
-        { key: 'Música latina', dirs: ['Música latina'] }
-    ];
+function loadManualTracks() {
+    if (cachedManualTracks) return cachedManualTracks;
+    cachedManualTracks = {};
+    if (fs.existsSync(MANUAL_TRACKS_FILE)) {
+        try {
+            const parsed = safeJsonParse(fs.readFileSync(MANUAL_TRACKS_FILE, 'utf8'), {});
+            cachedManualTracks = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } catch(e) {
+            console.error('Error leyendo manual_tracks.json:', e.message);
+        }
+    }
+    return cachedManualTracks;
+}
+
+function saveManualTracks() {
+    try {
+        const dataStr = JSON.stringify(cachedManualTracks || {}, null, 2);
+        safeAtomicWriteSync(MANUAL_TRACKS_FILE, dataStr);
+        if (!IS_RUNNING_ON_OMEN) {
+            try {
+                if (fs.existsSync(path.dirname(OMEN_MANUAL_TRACKS_FILE))) {
+                    fs.writeFile(OMEN_MANUAL_TRACKS_FILE, dataStr, 'utf8', () => {});
+                }
+            } catch(e) {}
+        }
+    } catch(e) {
+        console.error('Error guardando manual_tracks.json:', e.message);
+    }
+}
+
+function registerManualTrack(playlistName, artist, title) {
+    const normPlaylist = normalizePlaylistKey(playlistName || 'Música viejuna');
+    const store = loadManualTracks();
+    if (!Array.isArray(store[normPlaylist])) store[normPlaylist] = [];
 
     const stripNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const keyNew = `${stripNorm(artist)}_${stripNorm(cleanTrackTitle(title))}`;
+    const alreadyExists = store[normPlaylist].some(it => {
+        const a = Array.isArray(it) ? it[0] : it.artist;
+        const t = Array.isArray(it) ? it[1] : it.title;
+        return `${stripNorm(a)}_${stripNorm(cleanTrackTitle(t))}` === keyNew;
+    });
 
-    for (const target of targetPlaylists) {
-        // Localizar la clave activa en playlistsData que corresponde a esta lista
+    if (!alreadyExists) {
+        store[normPlaylist].push({ artist, title, addedAt: new Date().toISOString() });
+        saveManualTracks();
+    }
+}
+
+// Fusiona únicamente las canciones registradas explícitamente en manual_tracks.json
+function mergeManualTracksIntoPlaylists(playlistsData) {
+    const manualStore = loadManualTracks();
+    const stripNorm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+    for (const [rawPl, manualItems] of Object.entries(manualStore)) {
+        if (!Array.isArray(manualItems) || manualItems.length === 0) continue;
+        const targetKey = normalizePlaylistKey(rawPl);
+
         let activeKey = Object.keys(playlistsData).find(k => {
             const norm = normalizePlaylistKey(k);
-            if (norm !== target.key) return false;
-            if (target.key === 'Música viejuna' && Object.keys(playlistsData).some(ok => /viejuna.*roberto/i.test(ok))) {
+            if (norm !== targetKey) return false;
+            if (targetKey === 'Música viejuna' && Object.keys(playlistsData).some(ok => /viejuna.*roberto/i.test(ok))) {
                 return /viejuna.*roberto/i.test(k);
             }
-            if (target.key === 'Siglo XXI' && Object.keys(playlistsData).some(ok => /siglo.*xxi.*roberto/i.test(ok))) {
+            if (targetKey === 'Siglo XXI' && Object.keys(playlistsData).some(ok => /siglo.*xxi.*roberto/i.test(ok))) {
                 return /siglo.*xxi.*roberto/i.test(k);
             }
             return true;
         });
 
         if (!activeKey) {
-            activeKey = target.key;
+            activeKey = targetKey;
             playlistsData[activeKey] = [];
         }
 
@@ -1996,59 +2043,28 @@ function mergeDiskTracksIntoPlaylists(playlistsData) {
         if (!Array.isArray(existingList)) continue;
 
         const existingSet = new Set();
-        const existingTitlesByFirstArtist = new Set();
         for (const item of existingList) {
             let a = Array.isArray(item) ? item[0] : item.artist;
             let t = Array.isArray(item) ? item[1] : item.title;
             const ov = titleOverrides[titleOverrideKey(a, t)];
             if (ov) { a = ov.artist; t = ov.title; }
-            const cleanT = cleanTrackTitle(t);
-            existingSet.add(`${stripNorm(a)}_${stripNorm(cleanT)}`);
-            const firstA = stripNorm(String(a || '').split(/[,&]/)[0]);
-            if (firstA && stripNorm(cleanT)) {
-                existingTitlesByFirstArtist.add(`${firstA}_${stripNorm(cleanT)}`);
-            }
+            existingSet.add(`${stripNorm(a)}_${stripNorm(cleanTrackTitle(t))}`);
         }
 
         let addedCount = 0;
-        for (const dirName of target.dirs) {
-            const fPath = path.join(OMEN_MUSIC_DIR, dirName);
-            if (!fs.existsSync(fPath)) continue;
-            try {
-                const files = fs.readdirSync(fPath);
-                for (const file of files) {
-                    const ext = path.extname(file).toLowerCase();
-                    if (!['.mp3', '.m4a', '.flac', '.wav', '.ogg'].includes(ext)) continue;
-                    const base = path.basename(file, ext);
-                    const dashIdx = base.indexOf(' - ');
-                    if (dashIdx === -1) continue;
-                    const rawArtist = base.slice(0, dashIdx).trim();
-                    const rawTitle = base.slice(dashIdx + 3).trim();
-                    if (!rawArtist || !rawTitle) continue;
-
-                    let effA = rawArtist;
-                    let effT = rawTitle;
-                    const ov = titleOverrides[titleOverrideKey(effA, effT)];
-                    if (ov) { effA = ov.artist; effT = ov.title; }
-                    const cleanT = cleanTrackTitle(effT);
-                    const fullKey = `${stripNorm(effA)}_${stripNorm(cleanT)}`;
-                    const firstA = stripNorm(String(effA).split(/[,&]/)[0]);
-                    const firstKey = `${firstA}_${stripNorm(cleanT)}`;
-
-                    if (existingSet.has(fullKey) || (firstA.length >= 3 && existingTitlesByFirstArtist.has(firstKey))) {
-                        continue;
-                    }
-
-                    existingSet.add(fullKey);
-                    if (firstA) existingTitlesByFirstArtist.add(firstKey);
-                    existingList.push([rawArtist, rawTitle]);
-                    addedCount++;
-                }
-            } catch(e) {}
+        for (const m of manualItems) {
+            const a = Array.isArray(m) ? m[0] : m.artist;
+            const t = Array.isArray(m) ? m[1] : m.title;
+            if (!a || !t) continue;
+            const k = `${stripNorm(a)}_${stripNorm(cleanTrackTitle(t))}`;
+            if (existingSet.has(k)) continue;
+            existingSet.add(k);
+            existingList.push([a, t]);
+            addedCount++;
         }
 
         if (addedCount > 0) {
-            console.log(`➕ [DISCO MANUAL] +${addedCount} pistas locales fusionadas en '${target.key}'`);
+            console.log(`➕ [MANUAL TRACKS] +${addedCount} pistas manuales fusionadas en '${targetKey}'`);
         }
     }
 
@@ -2070,8 +2086,8 @@ function computePlaylistsResponse() {
 
     // Completar cualquier lista faltante o vacía directamente desde los .m3u y carpetas del disco
     playlistsData = enrichMissingPlaylistsFromDisk(playlistsData);
-    // Fusionar siempre cualquier MP3 manual/local de las carpetas que no figure en tracks_cache.json
-    playlistsData = mergeDiskTracksIntoPlaylists(playlistsData);
+    // Fusionar únicamente las canciones añadidas manualmente desde la app (manual_tracks.json)
+    playlistsData = mergeManualTracksIntoPlaylists(playlistsData);
 
     // Datos por defecto/backup si no se puede leer el caché remoto
     if (Object.keys(playlistsData).length === 0) {
@@ -3560,6 +3576,7 @@ app.post('/api/track/add-manual-upload', blockInPublicMode, (req, res) => {
                 try { fs.unlinkSync(tempUploadPath); } catch(e){}
                 try { if (fs.existsSync(finalTempMp3)) fs.unlinkSync(finalTempMp3); } catch(e){}
 
+                registerManualTrack(normPlaylist, artist, cleanT);
                 invalidateAudioCache();
                 invalidatePlaylistsCache();
                 invalidateCollectionIndex();
@@ -3645,6 +3662,7 @@ app.post('/api/track/add-manual-url', blockInPublicMode, async (req, res) => {
         fs.copyFileSync(tempOutput, targetFilePath);
         try { fs.unlinkSync(tempOutput); } catch(e){}
 
+        registerManualTrack(normPlaylist, artist, cleanT);
         invalidateAudioCache();
         invalidatePlaylistsCache();
         invalidateCollectionIndex();
