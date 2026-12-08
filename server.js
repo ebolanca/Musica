@@ -11,7 +11,7 @@ const { fetchTrackMetadataFromWikiAndMB } = require('./scripts/metadata_wiki_pro
 const IS_RUNNING_ON_OMEN = fs.existsSync("D:\\media-library") || __dirname.toLowerCase().startsWith('d:\\') || fs.existsSync("/mnt/d/media-library") || __dirname.startsWith('/mnt/d');
 
 // Rutas de datos centralizadas
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.MUSICA_DATA_DIR ? path.resolve(process.env.MUSICA_DATA_DIR) : path.join(__dirname, 'data');
 const LYRICS_DB_PATH = path.join(DATA_DIR, 'lyrics_db.json');
 const TITLE_OVERRIDES_PATH = path.join(DATA_DIR, 'title_overrides.json');
 const METADATA_CACHE_FILE = path.join(DATA_DIR, 'metadata_cache.json');
@@ -2637,7 +2637,7 @@ function saveDailyLog() {
         }
         const dataStr = JSON.stringify(cachedDailyLog, null, 2);
         safeAtomicWriteSync(DAILY_LOG_FILE, dataStr);
-        if (!IS_RUNNING_ON_OMEN) {
+        if (!IS_RUNNING_ON_OMEN && !process.env.MUSICA_DATA_DIR) {
             try {
                 if (fs.existsSync(path.dirname(OMEN_DAILY_LOG_FILE))) {
                     fs.writeFile(OMEN_DAILY_LOG_FILE, dataStr, 'utf8', () => {});
@@ -2649,23 +2649,37 @@ function saveDailyLog() {
     }
 }
 
-function appendDailyListeningEntry({ trackId, artist, title, playlistName, coverUrl, ts }) {
+function appendDailyListeningEntry({ trackId, artist, title, playlistName, playlists, coverUrl, ts }) {
     const log = loadDailyLog();
-    const isInternalPool = !playlistName || /^(global_party|party_mix_|search_)/i.test(playlistName);
-    const cleanPlaylist = isInternalPool ? null : normalizePlaylistKey(playlistName);
+    const isInternalPool = (p) => !p || /^(global_party|party_mix_|search_)/i.test(p);
 
-    // Deduplicar llamadas dobles del mismo tema dentro de 45 segundos (ej. Modo Fiesta registra lista + pool)
-    const last = log.length > 0 ? log[log.length - 1] : null;
-    if (last && last.trackId === trackId && Math.abs(ts - (last.ts || 0)) < 45000) {
-        if (!last.playlist && cleanPlaylist) {
-            last.playlist = cleanPlaylist;
-            saveDailyLog();
+    let cleanPlaylist = null;
+    if (!isInternalPool(playlistName)) {
+        cleanPlaylist = normalizePlaylistKey(playlistName);
+    } else if (Array.isArray(playlists)) {
+        const realPool = playlists.find(p => typeof p === 'string' && !isInternalPool(p));
+        if (realPool) cleanPlaylist = normalizePlaylistKey(realPool);
+    }
+
+    // Deduplicar llamadas dobles del mismo tema dentro de 45 segundos mirando las últimas entradas recientes
+    const startIdx = Math.max(0, log.length - 20);
+    for (let i = log.length - 1; i >= startIdx; i--) {
+        const entry = log[i];
+        if (!entry) continue;
+        if (Math.abs(ts - (entry.ts || 0)) >= 45000) break;
+        if (entry.trackId === trackId) {
+            let changed = false;
+            if ((!entry.playlist || entry.playlist === 'Biblioteca') && cleanPlaylist) {
+                entry.playlist = cleanPlaylist;
+                changed = true;
+            }
+            if (!entry.coverUrl && coverUrl) {
+                entry.coverUrl = coverUrl;
+                changed = true;
+            }
+            if (changed) saveDailyLog();
+            return;
         }
-        if (!last.coverUrl && coverUrl) {
-            last.coverUrl = coverUrl;
-            saveDailyLog();
-        }
-        return;
     }
 
     const { date, time } = formatLocalDateTimeMadrid(ts);
@@ -2705,7 +2719,7 @@ function savePlaybackHistory() {
     try {
         const dataStr = JSON.stringify(cachedPlaybackHistory || {}, null, 2);
         safeAtomicWriteSync(PLAYBACK_HISTORY_FILE, dataStr);
-        if (!IS_RUNNING_ON_OMEN) {
+        if (!IS_RUNNING_ON_OMEN && !process.env.MUSICA_DATA_DIR) {
             try {
                 if (fs.existsSync(path.dirname(OMEN_PLAYBACK_HISTORY_FILE))) {
                     fs.writeFile(OMEN_PLAYBACK_HISTORY_FILE, dataStr, 'utf8', () => {});
@@ -2773,7 +2787,7 @@ app.get('/api/history/daily', (req, res) => {
 
 app.post('/api/playback/mark-played', (req, res) => {
     try {
-        const { artist, title, rawTitle, playlistName, coverUrl } = req.body;
+        const { artist, title, rawTitle, playlistName, playlists, coverUrl } = req.body;
         if (!artist || (!title && !rawTitle)) {
             return res.status(400).json({ error: 'Faltan parámetros' });
         }
@@ -2782,6 +2796,18 @@ app.post('/api/playback/mark-played', (req, res) => {
         const normTit = (title || rawTitle || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
         const trackId = `${normArt}__${normTit}`;
 
+        const incomingPools = [];
+        if (Array.isArray(playlists)) {
+            for (const p of playlists) {
+                if (typeof p === 'string' && p.trim() && !incomingPools.includes(p.trim())) {
+                    incomingPools.push(p.trim());
+                }
+            }
+        }
+        if (typeof playlistName === 'string' && playlistName.trim() && !incomingPools.includes(playlistName.trim())) {
+            incomingPools.push(playlistName.trim());
+        }
+
         const now = Date.now();
         if (!hist[trackId]) {
             hist[trackId] = {
@@ -2789,14 +2815,19 @@ app.post('/api/playback/mark-played', (req, res) => {
                 title: title || rawTitle,
                 playCount: 1,
                 lastPlayed: now,
-                playlists: playlistName ? [playlistName] : []
+                playlists: [...incomingPools]
             };
         } else {
-            hist[trackId].playCount = (hist[trackId].playCount || 0) + 1;
-            hist[trackId].lastPlayed = now;
-            if (!hist[trackId].playlists) hist[trackId].playlists = [];
-            if (playlistName && !hist[trackId].playlists.includes(playlistName)) {
-                hist[trackId].playlists.push(playlistName);
+            const isRecentDuplicate = Math.abs(now - (hist[trackId].lastPlayed || 0)) < 45000;
+            if (!isRecentDuplicate) {
+                hist[trackId].playCount = (hist[trackId].playCount || 0) + 1;
+                hist[trackId].lastPlayed = now;
+            }
+            if (!Array.isArray(hist[trackId].playlists)) hist[trackId].playlists = [];
+            for (const p of incomingPools) {
+                if (!hist[trackId].playlists.includes(p)) {
+                    hist[trackId].playlists.push(p);
+                }
             }
         }
 
@@ -2806,10 +2837,11 @@ app.post('/api/playback/mark-played', (req, res) => {
             artist,
             title: title || rawTitle,
             playlistName,
+            playlists: incomingPools,
             coverUrl,
             ts: now
         });
-        res.json({ success: true, trackId, playCount: hist[trackId].playCount, lastPlayed: now });
+        res.json({ success: true, trackId, playCount: hist[trackId].playCount, lastPlayed: hist[trackId].lastPlayed });
     } catch(e) {
         res.status(500).json({ error: e.message });
     }
@@ -6253,7 +6285,7 @@ app.use((err, req, res, next) => {
     }
 });
 
-const PORT = 8087;
+const PORT = parseInt(process.env.PORT, 10) || 8087;
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Servidor de Música corriendo en http://localhost:${PORT}`);
     // Precalentar caché de playlists en memoria para respuesta instantánea (<5ms)

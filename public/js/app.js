@@ -46,6 +46,13 @@ const safeStorage = {
         } catch(e) {
             memoryStore[key] = val;
         }
+    },
+    removeItem(key) {
+        try {
+            localStorage.removeItem(key);
+        } catch(e) {
+            delete memoryStore[key];
+        }
     }
 };
 
@@ -1719,24 +1726,54 @@ function formatTime(seconds) {
     });
 
 
-    // Load initial data
-    updateSidebarActiveBadge(currentTab);
-    fetchPlaylists();
-    fetchPlaybackHistory();
-    renderQuickPills();
-
     let serverPlaybackHistory = {};
+    let playbackHistoryLoadedPromise = null;
 
     function fetchPlaybackHistory() {
-        fetch('/api/playback/history', { cache: 'no-store' })
-            .then(res => res.json())
+        const req = fetch('/api/playback/history', { cache: 'no-store' })
+            .then(res => (res.ok ? res.json() : null))
             .then(data => {
                 if (data && typeof data === 'object') {
-                    serverPlaybackHistory = data;
+                    // Fusionar manteniendo cualquier registro local más reciente en vuelo
+                    const merged = { ...data };
+                    for (const [tid, localInfo] of Object.entries(serverPlaybackHistory)) {
+                        const remoteInfo = merged[tid];
+                        if (!remoteInfo) {
+                            merged[tid] = localInfo;
+                        } else if ((localInfo.lastPlayed || 0) > (remoteInfo.lastPlayed || 0)) {
+                            const unionPools = Array.from(new Set([
+                                ...(Array.isArray(remoteInfo.playlists) ? remoteInfo.playlists : []),
+                                ...(Array.isArray(localInfo.playlists) ? localInfo.playlists : [])
+                            ]));
+                            merged[tid] = {
+                                ...remoteInfo,
+                                ...localInfo,
+                                playCount: Math.max(remoteInfo.playCount || 0, localInfo.playCount || 0),
+                                playlists: unionPools
+                            };
+                        }
+                    }
+                    serverPlaybackHistory = merged;
                 }
+                return serverPlaybackHistory;
             })
-            .catch(() => {});
+            .catch(() => serverPlaybackHistory);
+        playbackHistoryLoadedPromise = req;
+        return req;
     }
+
+    // Refrescar historial en segundo plano cuando la pestaña vuelve a primer plano (sincronización multi-dispositivo)
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            fetchPlaybackHistory();
+        }
+    });
+
+    // Load initial data
+    updateSidebarActiveBadge(currentTab);
+    fetchPlaybackHistory();
+    fetchPlaylists();
+    renderQuickPills();
 
     function sanitizePlaylistTracks(playlists) {
         if (!playlists) return playlists;
@@ -1775,7 +1812,9 @@ function formatTime(seconds) {
                 updateTabBadges();
                 updatePartyDjButtonLabel();
                 renderSongs();
-                handleAutoStartUrl();
+                Promise.resolve(playbackHistoryLoadedPromise).finally(() => {
+                    handleAutoStartUrl();
+                });
             })
             .catch(err => {
                 console.error('Error cargando playlists:', err);
@@ -2218,17 +2257,27 @@ function formatTime(seconds) {
     function playQueueTrack(track, modeLabel = null) {
         if (!track || !mainMusicAudio) return;
         
-        // Registrar canción como escuchada en su lista y en el historial persistente multi-sesión
+        // Registrar canción como escuchada en todos los pools activos en una sola llamada consolidada
         const effectivePlaylist = track.playlistName || (currentTab !== 'Radio' && currentTab !== 'Éxitos España' ? currentTab : null);
+        const poolsToMark = [];
         if (effectivePlaylist) {
             track.playlistName = effectivePlaylist;
-            markTrackAsPlayed(effectivePlaylist, track);
+            poolsToMark.push(effectivePlaylist);
         }
-        
+
         if (playbackMode === 'party_dj') {
-            markTrackAsPlayed(currentPartyPoolKey || 'global_party', track);
+            const partyKey = currentPartyPoolKey || 'global_party';
+            if (!poolsToMark.includes(partyKey)) poolsToMark.push(partyKey);
+            if (effectivePlaylist) {
+                const subPoolKey = `${partyKey}_${normalizeText(effectivePlaylist)}`;
+                if (!poolsToMark.includes(subPoolKey)) poolsToMark.push(subPoolKey);
+            }
         } else if (playbackMode === 'search_shuffle' && currentSearchShufflePoolKey) {
-            markTrackAsPlayed(currentSearchShufflePoolKey, track);
+            if (!poolsToMark.includes(currentSearchShufflePoolKey)) poolsToMark.push(currentSearchShufflePoolKey);
+        }
+
+        if (poolsToMark.length > 0) {
+            markTrackAsPlayed(poolsToMark, track);
         }
         
         // Stop radio if playing
@@ -2426,12 +2475,17 @@ function formatTime(seconds) {
         }
 
         // Si pulsa Play en otra canción: reproducir DE INMEDIATO esa canción (no ponerla a la cola)
-        // Y situar la cola activa en esa canción dentro de la lista actual
+        // y construir el resto de la cola excluyendo canciones ya reproducidas hoy o en el ciclo actual
         if (currentDisplayedTracks && currentDisplayedTracks.length > 0) {
-            const foundIdx = currentDisplayedTracks.findIndex(t => t.title === song.title && t.artist === song.artist);
+            const clickedTid = getTrackUniqueId(song);
+            const foundIdx = currentDisplayedTracks.findIndex(t => getTrackUniqueId(t) === clickedTid);
             if (foundIdx !== -1) {
-                activePlaylistQueue = currentDisplayedTracks;
-                currentQueueIndex = foundIdx;
+                const otherTracks = currentDisplayedTracks.filter(t => getTrackUniqueId(t) !== clickedTid);
+                const poolName = song.playlistName || (currentTab !== 'Radio' && currentTab !== 'Éxitos España' ? currentTab : 'Biblioteca');
+                const { unplayed } = getUnplayedPool(poolName, otherTracks);
+                const restShuffled = smartPrioritizedShuffle(unplayed);
+                activePlaylistQueue = [song, ...restShuffled];
+                currentQueueIndex = 0;
                 playbackMode = 'playlist_shuffle';
                 playQueueTrack(song);
                 return;
@@ -2526,23 +2580,51 @@ function formatTime(seconds) {
         return smartDeclusterArtists(combined);
     }
 
-    function getUnplayedPool(playlistName, allTracks) {
-        const poolKey = 'played_pool_' + normalizeText(playlistName);
-        let playedIds = [];
+    function getLocalDateKeyMadrid(ts) {
+        if (!ts) return '';
         try {
-            const raw = safeStorage.getItem(poolKey);
-            playedIds = raw ? JSON.parse(raw) : [];
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Europe/Madrid',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).formatToParts(new Date(ts));
+            const get = (t) => (parts.find(p => p.type === t) || {}).value || '00';
+            return `${get('year')}-${get('month')}-${get('day')}`;
         } catch(e) {
-            playedIds = [];
+            const d = new Date(ts);
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        }
+    }
+
+    function getUnplayedPool(playlistName, allTracks, extraPoolKeys = []) {
+        const poolKey = 'played_pool_' + normalizeText(playlistName);
+        const allPoolNames = [playlistName, ...(Array.isArray(extraPoolKeys) ? extraPoolKeys : [])].filter(Boolean);
+        const playedSet = new Set();
+
+        for (const pName of allPoolNames) {
+            const k = 'played_pool_' + normalizeText(pName);
+            try {
+                const raw = safeStorage.getItem(k);
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(parsed)) {
+                    parsed.forEach(id => { if (id) playedSet.add(id); });
+                }
+            } catch(e) {}
         }
 
-        // Combinar con el historial centralizado del servidor para persistencia multi-sesión y multi-dispositivo
+        // Combinar con el historial centralizado del servidor y bloquear canciones ya reproducidas HOY
+        const todayKey = getLocalDateKeyMadrid(Date.now());
+        const playedTodaySet = new Set();
         if (serverPlaybackHistory && typeof serverPlaybackHistory === 'object') {
             for (const [tid, info] of Object.entries(serverPlaybackHistory)) {
-                if (info && Array.isArray(info.playlists) && info.playlists.includes(playlistName)) {
-                    if (!playedIds.includes(tid)) {
-                        playedIds.push(tid);
-                    }
+                if (!info) continue;
+                if (info.lastPlayed && getLocalDateKeyMadrid(info.lastPlayed) === todayKey) {
+                    playedTodaySet.add(tid);
+                }
+                if (Array.isArray(info.playlists) && allPoolNames.some(p => info.playlists.includes(p))) {
+                    playedSet.add(tid);
                 }
             }
         }
@@ -2559,11 +2641,13 @@ function formatTime(seconds) {
             }
         });
 
-        let unplayed = uniqueAllTracks.filter(t => !playedIds.includes(getTrackUniqueId(t)));
+        let unplayed = uniqueAllTracks.filter(t => {
+            const tid = getTrackUniqueId(t);
+            return !playedSet.has(tid) && !playedTodaySet.has(tid);
+        });
 
-        // Si ya han sonado todas las canciones de la lista, reiniciamos el ciclo limpio
+        // Si ya han sonado todas las canciones del pool, reiniciamos el ciclo evitando repetir las de HOY si quedan otras
         if (unplayed.length === 0 && uniqueAllTracks.length > 0) {
-            playedIds = [];
             try { safeStorage.setItem(poolKey, JSON.stringify([])); } catch(e){}
             fetch('/api/playback/reset-pool', {
                 method: 'POST',
@@ -2571,62 +2655,80 @@ function formatTime(seconds) {
                 body: JSON.stringify({ playlistName })
             }).catch(() => {});
 
-            unplayed = [...uniqueAllTracks];
+            const notPlayedToday = uniqueAllTracks.filter(t => !playedTodaySet.has(getTrackUniqueId(t)));
+            unplayed = notPlayedToday.length > 0 ? notPlayedToday : [...uniqueAllTracks];
             if (typeof showSyncNotification === 'function') {
                 showSyncNotification(`🎉 ¡Has escuchado todas las canciones de ${playlistName}! Reiniciando ciclo.`);
             }
         }
 
-        return { unplayed, playedCount: playedIds.length, total: uniqueAllTracks.length };
+        const playedCount = uniqueAllTracks.length - unplayed.length;
+        return { unplayed, playedCount, total: uniqueAllTracks.length };
     }
 
-    function markTrackAsPlayed(playlistName, track) {
-        if (!playlistName || !track) return;
-        const poolKey = 'played_pool_' + normalizeText(playlistName);
-        let playedIds = [];
-        try {
-            const raw = safeStorage.getItem(poolKey);
-            playedIds = raw ? JSON.parse(raw) : [];
-        } catch(e) {
-            playedIds = [];
-        }
+    function markTrackAsPlayed(playlistNameOrList, track) {
+        if (!playlistNameOrList || !track) return;
+        const pools = (Array.isArray(playlistNameOrList) ? playlistNameOrList : [playlistNameOrList])
+            .filter(p => typeof p === 'string' && p.trim().length > 0);
+        if (pools.length === 0) return;
+
         const tid = getTrackUniqueId(track);
-        if (tid && !playedIds.includes(tid)) {
-            playedIds.push(tid);
-            try { safeStorage.setItem(poolKey, JSON.stringify(playedIds)); } catch(e){}
+        if (!tid) return;
+
+        for (const pName of pools) {
+            const poolKey = 'played_pool_' + normalizeText(pName);
+            let playedIds = [];
+            try {
+                const raw = safeStorage.getItem(poolKey);
+                playedIds = raw ? JSON.parse(raw) : [];
+            } catch(e) {
+                playedIds = [];
+            }
+            if (!playedIds.includes(tid)) {
+                playedIds.push(tid);
+                try { safeStorage.setItem(poolKey, JSON.stringify(playedIds)); } catch(e){}
+            }
         }
 
-        if (tid) {
-            if (!serverPlaybackHistory[tid]) {
-                serverPlaybackHistory[tid] = {
-                    artist: track.artist,
-                    title: track.title,
-                    playCount: 1,
-                    lastPlayed: Date.now(),
-                    playlists: [playlistName]
-                };
-            } else {
+        const now = Date.now();
+        if (!serverPlaybackHistory[tid]) {
+            serverPlaybackHistory[tid] = {
+                artist: track.artist,
+                title: track.title,
+                playCount: 1,
+                lastPlayed: now,
+                playlists: [...pools]
+            };
+        } else {
+            const isRecentDuplicate = Math.abs(now - (serverPlaybackHistory[tid].lastPlayed || 0)) < 45000;
+            if (!isRecentDuplicate) {
                 serverPlaybackHistory[tid].playCount = (serverPlaybackHistory[tid].playCount || 0) + 1;
-                serverPlaybackHistory[tid].lastPlayed = Date.now();
-                if (!serverPlaybackHistory[tid].playlists) serverPlaybackHistory[tid].playlists = [];
-                if (!serverPlaybackHistory[tid].playlists.includes(playlistName)) {
-                    serverPlaybackHistory[tid].playlists.push(playlistName);
+                serverPlaybackHistory[tid].lastPlayed = now;
+            }
+            if (!Array.isArray(serverPlaybackHistory[tid].playlists)) serverPlaybackHistory[tid].playlists = [];
+            for (const pName of pools) {
+                if (!serverPlaybackHistory[tid].playlists.includes(pName)) {
+                    serverPlaybackHistory[tid].playlists.push(pName);
                 }
             }
-
-            // Sincronizar en segundo plano con el servidor central para persistencia entre sesiones y dispositivos
-            fetch('/api/playback/mark-played', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    artist: track.artist,
-                    title: track.title,
-                    rawTitle: track.rawTitle,
-                    playlistName: playlistName,
-                    coverUrl: track.coverUrl || null
-                })
-            }).catch(() => {});
         }
+
+        const isInternalPool = (p) => /^(global_party|party_mix_|search_)/i.test(p);
+        const primaryPlaylist = pools.find(p => !isInternalPool(p)) || pools[0];
+
+        // Sincronizar en segundo plano con el servidor central en una única petición consolidada
+        fetch('/api/playback/mark-played', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                artist: track.artist,
+                title: track.title,
+                rawTitle: track.rawTitle,
+                playlistName: primaryPlaylist,
+                playlists: pools,
+                coverUrl: track.coverUrl || null
+            })
+        }).catch(() => {});
     }
 
     // En el acceso público (pensado para móvil), la reproducción aleatoria abre directamente
@@ -2983,11 +3085,7 @@ function formatTime(seconds) {
             const listTracks = (allPlaylists[pName] || []).map(t => ({ ...t, playlistName: pName }));
             if (listTracks.length > 0) {
                 const subPoolKey = `${poolKey}_${normalizeText(pName)}`;
-                let { unplayed } = getUnplayedPool(subPoolKey, listTracks);
-                if (unplayed.length === 0) {
-                    safeStorage.removeItem(`played_pool_${normalizeText(subPoolKey)}`);
-                    unplayed = [...listTracks];
-                }
+                const { unplayed } = getUnplayedPool(subPoolKey, listTracks, [pName, poolKey]);
                 const shuffled = smartPrioritizedShuffle(unplayed);
                 if (shuffled.length > 0) {
                     queues.push({ name: pName, tracks: shuffled });
@@ -2998,6 +3096,7 @@ function formatTime(seconds) {
         if (queues.length === 0) return [];
 
         const mixed = [];
+        const globalSeenIds = new Set();
         let hasMore = true;
 
         while (hasMore) {
@@ -3005,9 +3104,15 @@ function formatTime(seconds) {
             // Barajar aleatoriamente el orden de turno en cada ronda para variedad
             const roundQueues = fisherYatesShuffle([...queues]);
             for (const q of roundQueues) {
-                if (q.tracks.length > 0) {
-                    mixed.push(q.tracks.shift());
-                    hasMore = true;
+                while (q.tracks.length > 0) {
+                    const candidate = q.tracks.shift();
+                    const tid = getTrackUniqueId(candidate);
+                    if (!tid || !globalSeenIds.has(tid)) {
+                        if (tid) globalSeenIds.add(tid);
+                        mixed.push(candidate);
+                        hasMore = true;
+                        break;
+                    }
                 }
             }
         }
