@@ -1623,7 +1623,11 @@ app.set('trust proxy', true);
 // frontend servido por esta misma app son same-origin y no pasan por CORS en absoluto;
 // esto solo bloquea que OTRA web use la cookie de sesión del visitante contra esta API).
 const globalCors = cors({ origin: ['https://musicamix.staygandia.es', 'https://musicamix.majecruz.es'], credentials: true });
-const REMOTE_CORS_ORIGINS = new Set(['https://assistant.staygandia.es']);
+const REMOTE_CORS_ORIGINS = new Set([
+    'https://assistant.staygandia.es',
+    'http://portatil-omen:8123',
+    'http://192.168.1.39:8123'
+]);
 
 function remoteCors(req, res, next) {
     const origin = req.headers.origin;
@@ -1878,11 +1882,13 @@ app.post('/api/remote/command', async (req, res) => {
         return res.status(400).json({ ok: false, error: 'Acción no válida', allowed: [...REMOTE_ALLOWED_ACTIONS] });
     }
 
+    const wantsCinema = Boolean(b.cinema || b.cine);
     const cmd = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         action,
         value: b.value !== undefined ? b.value : null,
-        cine: Boolean(b.cine),
+        cine: wantsCinema,
+        cinema: wantsCinema,
         createdAt: Date.now(),
         expiresAt: Date.now() + REMOTE_COMMAND_TTL_MS
     };
@@ -1909,7 +1915,7 @@ app.post('/api/remote/command', async (req, res) => {
     if (action === 'play' || action === 'playlist' || action === 'party') {
         const launchPayload = {
             playlist: action === 'playlist' ? String(b.value || '') : (action === 'party' ? 'Modo Fiesta' : ''),
-            cine: Boolean(b.cine)
+            cine: wantsCinema
         };
         const launchResult = await callMsiDashboard('/api/musica/launch', launchPayload);
         cmd.fromLaunch = Boolean(launchResult.ok && launchResult.data && launchResult.data.launched);
