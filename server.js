@@ -102,19 +102,31 @@ process.on('uncaughtException', (err) => {
     console.error('⚠️ [UNCAUGHT EXCEPTION] (Capturado sin reiniciar servidor):', err && (err.stack || err.message || err));
 });
 
-// Cargar variables de entorno desde .env si existe
-const ENV_PATH = path.join(__dirname, '.env');
-if (fs.existsSync(ENV_PATH)) {
-    try {
-        const envLines = fs.readFileSync(ENV_PATH, 'utf8').split('\n');
-        for (const l of envLines) {
-            const trimmed = l.trim();
-            if (trimmed && !trimmed.startsWith('#') && trimmed.includes('=')) {
-                const [k, ...v] = trimmed.split('=');
-                process.env[k.trim()] = v.join('=').trim();
+// Cargar variables de entorno desde ~/.secrets/musica.env (OMEN) o .env local (MSI)
+const ENV_CANDIDATES = [
+    '/home/roberto/.secrets/musica.env',
+    path.join(__dirname, '.env')
+];
+for (const envPath of ENV_CANDIDATES) {
+    if (fs.existsSync(envPath)) {
+        try {
+            const envLines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+            for (const l of envLines) {
+                const trimmed = l.trim();
+                if (trimmed && !trimmed.startsWith('#') && trimmed.includes('=')) {
+                    const eqIdx = trimmed.indexOf('=');
+                    const k = trimmed.slice(0, eqIdx).trim();
+                    let v = trimmed.slice(eqIdx + 1).trim();
+                    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+                        v = v.slice(1, -1);
+                    }
+                    if (k && process.env[k] === undefined) {
+                        process.env[k] = v;
+                    }
+                }
             }
-        }
-    } catch(e){}
+        } catch(e){}
+    }
 }
 
 // ==========================================================================
@@ -122,8 +134,25 @@ if (fs.existsSync(ENV_PATH)) {
 // ==========================================================================
 const APP_PASSWORD = process.env.APP_PASSWORD || '';
 const SESSION_SECRET = process.env.SESSION_SECRET || '';
+const REMOTE_API_TOKEN = process.env.REMOTE_API_TOKEN || '';
+const MSI_DASHBOARD_URL = (process.env.MSI_DASHBOARD_URL || 'http://100.115.131.127:4000').replace(/\/+$/, '');
+const MSI_DISPLAY_API_KEY = process.env.MSI_DISPLAY_API_KEY || '';
 const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 días
 const SESSION_COOKIE_NAME = 'musica_session';
+
+function isValidRemoteToken(req) {
+    if (!REMOTE_API_TOKEN) return false;
+    const provided = String(req.headers['x-remote-token'] || '');
+    if (!provided) return false;
+    const a = Buffer.from(provided, 'utf8');
+    const b = Buffer.from(REMOTE_API_TOKEN, 'utf8');
+    if (a.length !== b.length) return false;
+    try {
+        return crypto.timingSafeEqual(a, b);
+    } catch (e) {
+        return false;
+    }
+}
 
 if (!APP_PASSWORD || !SESSION_SECRET) {
     console.warn('⚠️ [AUTH] APP_PASSWORD/SESSION_SECRET no configurados en .env: la app queda SIN protección de login.');
@@ -1593,7 +1622,25 @@ app.set('trust proxy', true);
 // Origen restringido al dominio público una vez publicado (las peticiones del propio
 // frontend servido por esta misma app son same-origin y no pasan por CORS en absoluto;
 // esto solo bloquea que OTRA web use la cookie de sesión del visitante contra esta API).
-app.use(cors({ origin: ['https://musicamix.staygandia.es', 'https://musicamix.majecruz.es'], credentials: true }));
+const globalCors = cors({ origin: ['https://musicamix.staygandia.es', 'https://musicamix.majecruz.es'], credentials: true });
+const REMOTE_CORS_ORIGINS = new Set(['https://assistant.staygandia.es']);
+
+function remoteCors(req, res, next) {
+    const origin = req.headers.origin;
+    if (origin && REMOTE_CORS_ORIGINS.has(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Remote-Token');
+    }
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+}
+
+app.use((req, res, next) => {
+    if (req.path.startsWith('/api/remote/')) return remoteCors(req, res, next);
+    return globalCors(req, res, next);
+});
 // Límite ampliado a 15mb: /api/covers/save recibe carátulas HD en base64 (el default de
 // 100kb las rechaza con PayloadTooLargeError en cada intento de subida local).
 app.use(express.json({ limit: '15mb' }));
@@ -1643,11 +1690,246 @@ app.post('/api/logout', (req, res) => {
 // de /media-music y /media-videos, por un token firmado de un solo uso: ver más abajo).
 app.use((req, res, next) => {
     if (req.path === '/receiver.html' || req.path === '/login.html') return next();
+    if (req.path.startsWith('/api/remote/')) {
+        if (req.method === 'OPTIONS') return next();
+        if (!isPublicHost(req)) return next();
+        if (isValidRemoteToken(req)) return next();
+        if (APP_PASSWORD && SESSION_SECRET && isAuthenticated(req)) return next();
+        return res.status(401).json({ error: 'No autorizado' });
+    }
     if (isAuthenticated(req) || isValidMediaTokenRequest(req)) return next();
     if (req.path.startsWith('/api/')) {
         return res.status(401).json({ error: 'No autenticado' });
     }
     res.redirect('/login.html');
+});
+
+// ==========================================================================
+// 📡 Puente ligero de Control Remoto SSE/REST (kiosko tablet <-> PC MSI)
+// ==========================================================================
+const remoteSseClients = new Set();
+const REMOTE_COMMAND_TTL_MS = 12000;
+const REMOTE_ALLOWED_ACTIONS = new Set(['toggle', 'play', 'pause', 'next', 'prev', 'playlist', 'party', 'stop', 'volume', 'mute']);
+let pendingRemoteCommands = [];
+let remotePlayerState = {
+    online: false,
+    playing: false,
+    autoplayBlocked: false,
+    title: '',
+    artist: '',
+    playlist: '',
+    mode: 'idle',
+    coverUrl: null,
+    volume: 0.85,
+    muted: false,
+    cinema: false,
+    clientName: null,
+    updatedAt: 0
+};
+
+function prunePendingRemoteCommands() {
+    const now = Date.now();
+    pendingRemoteCommands = pendingRemoteCommands.filter(c => c.expiresAt > now);
+}
+
+function signCoverUrlForRemote(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return null;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return null;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (trimmed.startsWith('/media-music/') || trimmed.startsWith('/media-videos/')) {
+        if (!SESSION_SECRET) return null;
+        let decodedPath;
+        try { decodedPath = decodeURIComponent(trimmed.split('?')[0]); } catch (e) { return null; }
+        const expiresAt = Date.now() + MEDIA_TOKEN_MAX_AGE_MS;
+        const mtoken = signMediaToken(decodedPath, expiresAt);
+        return `https://musicamix.staygandia.es${trimmed.split('?')[0]}?mtoken=${mtoken}&exp=${expiresAt}`;
+    }
+    return null;
+}
+
+function sendSseCommand(client, cmd) {
+    try {
+        client.res.write(`event: command\ndata: ${JSON.stringify(cmd)}\n\n`);
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+async function callMsiDashboard(endpoint, payload) {
+    if (!MSI_DASHBOARD_URL || !MSI_DISPLAY_API_KEY) {
+        return { ok: false, error: 'MSI_DASHBOARD_URL o MSI_DISPLAY_API_KEY no configurados' };
+    }
+    try {
+        const res = await fetch(`${MSI_DASHBOARD_URL}${endpoint}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Api-Key': MSI_DISPLAY_API_KEY
+            },
+            body: JSON.stringify(payload || {}),
+            signal: AbortSignal.timeout(8000)
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, status: res.status, data };
+    } catch (err) {
+        return { ok: false, error: err.message };
+    }
+}
+
+app.get('/api/remote/events', (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    if (typeof res.flushHeaders === 'function') res.flushHeaders();
+
+    const client = {
+        id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`,
+        res,
+        clientName: String(req.query.client || 'PC-MSI').slice(0, 40),
+        connectedAt: Date.now(),
+        pingTimer: null
+    };
+
+    remoteSseClients.add(client);
+    remotePlayerState.online = true;
+    remotePlayerState.clientName = client.clientName;
+    remotePlayerState.updatedAt = Date.now();
+
+    res.write(`: connected ${client.id}\n\n`);
+
+    client.pingTimer = setInterval(() => {
+        try {
+            res.write(': ping\n\n');
+        } catch (e) {
+            clearInterval(client.pingTimer);
+            remoteSseClients.delete(client);
+        }
+    }, 25000);
+
+    // Despachar comandos encolados vigentes (TTL 12 s) al instante
+    prunePendingRemoteCommands();
+    if (pendingRemoteCommands.length > 0) {
+        const toFlush = pendingRemoteCommands.splice(0, pendingRemoteCommands.length);
+        for (const cmd of toFlush) {
+            sendSseCommand(client, cmd);
+        }
+    }
+
+    req.on('close', () => {
+        if (client.pingTimer) clearInterval(client.pingTimer);
+        remoteSseClients.delete(client);
+        if (remoteSseClients.size === 0) {
+            remotePlayerState.online = false;
+            remotePlayerState.playing = false;
+            remotePlayerState.updatedAt = Date.now();
+        }
+    });
+});
+
+app.post('/api/remote/state', (req, res) => {
+    const b = req.body || {};
+    remotePlayerState = {
+        online: remoteSseClients.size > 0,
+        playing: Boolean(b.playing),
+        autoplayBlocked: Boolean(b.autoplayBlocked),
+        title: typeof b.title === 'string' ? b.title.slice(0, 200) : remotePlayerState.title,
+        artist: typeof b.artist === 'string' ? b.artist.slice(0, 200) : remotePlayerState.artist,
+        playlist: typeof b.playlist === 'string' ? b.playlist.slice(0, 100) : remotePlayerState.playlist,
+        mode: typeof b.mode === 'string' ? b.mode.slice(0, 40) : remotePlayerState.mode,
+        coverUrl: b.coverUrl !== undefined ? (typeof b.coverUrl === 'string' ? b.coverUrl.slice(0, 500) : null) : remotePlayerState.coverUrl,
+        volume: typeof b.volume === 'number' && !Number.isNaN(b.volume) ? Math.max(0, Math.min(1, b.volume)) : remotePlayerState.volume,
+        muted: typeof b.muted === 'boolean' ? b.muted : remotePlayerState.muted,
+        cinema: typeof b.cinema === 'boolean' ? b.cinema : remotePlayerState.cinema,
+        clientName: typeof b.clientName === 'string' ? b.clientName.slice(0, 40) : (remotePlayerState.clientName || 'PC-MSI'),
+        updatedAt: Date.now()
+    };
+    res.json({ ok: true, online: remotePlayerState.online });
+});
+
+app.get('/api/remote/status', (req, res) => {
+    const online = remoteSseClients.size > 0;
+    const playlists = cachedPlaylistsResponse ? Object.keys(cachedPlaylistsResponse) : [];
+    res.json({
+        online,
+        connectedClients: remoteSseClients.size,
+        playing: online ? remotePlayerState.playing : false,
+        autoplayBlocked: online ? remotePlayerState.autoplayBlocked : false,
+        title: online ? remotePlayerState.title : '',
+        artist: online ? remotePlayerState.artist : '',
+        playlist: online ? remotePlayerState.playlist : '',
+        mode: online ? remotePlayerState.mode : 'idle',
+        coverUrl: online ? signCoverUrlForRemote(remotePlayerState.coverUrl) : null,
+        volume: remotePlayerState.volume,
+        muted: remotePlayerState.muted,
+        cinema: online ? remotePlayerState.cinema : false,
+        clientName: online ? remotePlayerState.clientName : null,
+        updatedAt: remotePlayerState.updatedAt,
+        playlists
+    });
+});
+
+app.post('/api/remote/command', async (req, res) => {
+    const b = req.body || {};
+    const action = String(b.action || '').trim().toLowerCase();
+    if (!REMOTE_ALLOWED_ACTIONS.has(action)) {
+        return res.status(400).json({ ok: false, error: 'Acción no válida', allowed: [...REMOTE_ALLOWED_ACTIONS] });
+    }
+
+    const cmd = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        action,
+        value: b.value !== undefined ? b.value : null,
+        cine: Boolean(b.cine),
+        createdAt: Date.now(),
+        expiresAt: Date.now() + REMOTE_COMMAND_TTL_MS
+    };
+
+    if (action === 'stop') {
+        pendingRemoteCommands = [];
+        for (const client of remoteSseClients) {
+            sendSseCommand(client, cmd);
+        }
+        remotePlayerState.playing = false;
+        remotePlayerState.autoplayBlocked = false;
+        const stopResult = await callMsiDashboard('/api/musica/stop', {});
+        return res.json({ ok: true, action: 'stop', msiStop: stopResult });
+    }
+
+    if (remoteSseClients.size > 0) {
+        let sent = 0;
+        for (const client of remoteSseClients) {
+            if (sendSseCommand(client, cmd)) sent++;
+        }
+        return res.json({ ok: true, dispatched: true, clients: sent, action });
+    }
+
+    if (action === 'play' || action === 'playlist' || action === 'party') {
+        const launchPayload = {
+            playlist: action === 'playlist' ? String(b.value || '') : (action === 'party' ? 'Modo Fiesta' : ''),
+            cine: Boolean(b.cine)
+        };
+        const launchResult = await callMsiDashboard('/api/musica/launch', launchPayload);
+        cmd.fromLaunch = Boolean(launchResult.ok && launchResult.data && launchResult.data.launched);
+        prunePendingRemoteCommands();
+        pendingRemoteCommands.push(cmd);
+        return res.json({
+            ok: true,
+            dispatched: false,
+            wakingMsi: true,
+            queued: true,
+            action,
+            msiLaunch: launchResult
+        });
+    }
+
+    return res.status(409).json({
+        ok: false,
+        error: 'No hay ningún cliente MusicaMix conectado',
+        online: false
+    });
 });
 
 // El frontend la consulta al arrancar para saber si debe ocultar las funciones de edición

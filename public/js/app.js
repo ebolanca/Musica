@@ -2340,6 +2340,7 @@ function formatTime(seconds) {
                 const playPromise = mainMusicAudio.play();
                 if (playPromise !== undefined) {
                     playPromise.then(() => {
+                        remoteAutoplayBlocked = false;
                         if (currentPlayingSong === track) {
                             updateMusicBarState(true);
                         }
@@ -2347,7 +2348,10 @@ function formatTime(seconds) {
                         console.warn('[Audio Playback] play() pospuesto o bloqueado:', err.name, err.message);
                         if (currentPlayingSong !== track) return;
 
-                        if (err.name === 'AbortError' && retriesLeft > 0) {
+                        if (err.name === 'NotAllowedError') {
+                            remoteAutoplayBlocked = true;
+                            updateMusicBarState(false);
+                        } else if (err.name === 'AbortError' && retriesLeft > 0) {
                             setTimeout(() => {
                                 if (currentPlayingSong === track) attemptPlay(retriesLeft - 1);
                             }, 100);
@@ -2412,12 +2416,14 @@ function formatTime(seconds) {
     }
 
     function updateMusicBarState(isPlaying) {
+        if (isPlaying) remoteAutoplayBlocked = false;
         if (musicBtnPlay) {
             musicBtnPlay.innerHTML = isPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
         }
         if (cinemaPlay) {
             cinemaPlay.innerHTML = isPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
         }
+        scheduleRemoteStatePublish();
     }
 
     function playNextTrack() {
@@ -3177,49 +3183,85 @@ function formatTime(seconds) {
     }
 
     // ==========================================================================
-    // 🚀 Autoarranque por URL (?auto=fiesta-cine o ?fiesta=1&cine=1)
+    // 🚀 Autoarranque por URL (?auto=fiesta-cine, ?auto=play&playlist=... o ?fiesta=1&cine=1)
     // ==========================================================================
     let hasAutoStarted = false;
+    let lastAutoStartAt = 0;
+
+    function resolvePlaylistName(rawName) {
+        if (!rawName || typeof rawName !== 'string') return null;
+        const clean = rawName.trim();
+        if (!clean) return null;
+        if (/^(modo\s*fiesta|fiesta|party)$/i.test(clean)) return '__PARTY__';
+        const keys = Object.keys(allPlaylists || {});
+        if (keys.includes(clean)) return clean;
+        const normTarget = normalizeText(clean);
+        for (const k of keys) {
+            if (normalizeText(k) === normTarget) return k;
+        }
+        for (const k of keys) {
+            if (normalizeText(k).includes(normTarget) || normTarget.includes(normalizeText(k))) return k;
+        }
+        return null;
+    }
 
     function handleAutoStartUrl() {
         if (hasAutoStarted) return;
         try {
             const params = new URLSearchParams(window.location.search);
             const autoParam = (params.get('auto') || params.get('modo') || '').toLowerCase();
+            const playlistParam = (params.get('playlist') || '').trim();
             const fiestaParam = params.get('fiesta') === '1' || params.get('fiesta') === 'true';
             const cineParam = params.get('cine') === '1' || params.get('cine') === 'true';
 
             const wantsFiesta = autoParam.includes('fiesta') || fiestaParam;
+            const wantsPlay = autoParam === 'play' || autoParam.includes('play') || Boolean(playlistParam);
             const wantsCinema = autoParam.includes('cine') || cineParam;
 
-            if (!wantsFiesta && !wantsCinema) return;
+            if (!wantsFiesta && !wantsCinema && !wantsPlay) return;
             hasAutoStarted = true;
+            lastAutoStartAt = Date.now();
 
             // Limpiar los parámetros de autoarranque de la barra del navegador para evitar que llamadas posteriores a fetchPlaylists (ej. tras guardar ediciones) reinicien la reproducción
             try {
                 const cleanUrl = new URL(window.location.href);
                 cleanUrl.searchParams.delete('auto');
                 cleanUrl.searchParams.delete('modo');
+                cleanUrl.searchParams.delete('playlist');
                 cleanUrl.searchParams.delete('fiesta');
                 cleanUrl.searchParams.delete('cine');
                 const newQuery = cleanUrl.searchParams.toString();
                 window.history.replaceState({}, document.title, cleanUrl.pathname + (newQuery ? '?' + newQuery : '') + cleanUrl.hash);
             } catch(e) {}
 
-            console.log(`🎉 [AutoStart] Detectado autoarranque: fiesta=${wantsFiesta}, cine=${wantsCinema}`);
+            console.log(`🎉 [AutoStart] Detectado autoarranque: fiesta=${wantsFiesta}, play=${wantsPlay}, playlist=${playlistParam}, cine=${wantsCinema}`);
 
-            if (wantsFiesta) {
+            const maybeOpenAutoCinema = () => {
+                if (!wantsCinema) return;
+                setTimeout(() => {
+                    const trackToOpen = currentPlayingSong || (activePlaylistQueue && activePlaylistQueue.length > 0 ? activePlaylistQueue[0] : null);
+                    if (trackToOpen) {
+                        console.log('🎬 [AutoStart] Abriendo Modo Cine automático...');
+                        openCinemaMode(trackToOpen, activePlaylistQueue);
+                    }
+                }, 400);
+            };
+
+            const resolvedPl = resolvePlaylistName(playlistParam);
+            if (resolvedPl === '__PARTY__' || (wantsFiesta && !resolvedPl)) {
                 startPartyDjMode();
-
-                if (wantsCinema) {
-                    setTimeout(() => {
-                        const trackToOpen = currentPlayingSong || (activePlaylistQueue && activePlaylistQueue.length > 0 ? activePlaylistQueue[0] : null);
-                        if (trackToOpen) {
-                            console.log('🎬 [AutoStart] Abriendo Modo Cine automático...');
-                            openCinemaMode(trackToOpen, activePlaylistQueue);
-                        }
-                    }, 400);
+                maybeOpenAutoCinema();
+            } else if (resolvedPl) {
+                if (typeof selectPlaylistTab === 'function') selectPlaylistTab(resolvedPl);
+                startPlaylistShuffle(resolvedPl);
+                maybeOpenAutoCinema();
+            } else if (wantsPlay) {
+                if (allPlaylists[currentTab] && allPlaylists[currentTab].length > 0) {
+                    startPlaylistShuffle(currentTab);
+                } else {
+                    startPartyDjMode();
                 }
+                maybeOpenAutoCinema();
             } else if (wantsCinema) {
                 const trackList = allPlaylists[currentTab] || [];
                 if (trackList.length > 0) {
@@ -3231,6 +3273,7 @@ function formatTime(seconds) {
             const unlockAudioOnClick = () => {
                 if (mainMusicAudio && mainMusicAudio.paused && currentPlayingSong) {
                     mainMusicAudio.play().then(() => {
+                        remoteAutoplayBlocked = false;
                         updateMusicBarState(true);
                     }).catch(() => {});
                 }
@@ -8036,8 +8079,170 @@ function formatTime(seconds) {
         });
     }
 
+    // ==========================================================================
+    // 📡 Puente de Control Remoto SSE (para kiosko tablet)
+    // ==========================================================================
+    let remoteAutoplayBlocked = false;
+    let remoteEventSource = null;
+    let remoteStatePublishTimer = null;
+
+    function buildRemoteStatePayload() {
+        const isPlaying = Boolean(mainMusicAudio && !mainMusicAudio.paused && !mainMusicAudio.ended && currentPlayingSong);
+        const cinemaOpen = Boolean(cinemaOverlay && cinemaOverlay.style.display === 'flex');
+        return {
+            playing: isPlaying,
+            autoplayBlocked: remoteAutoplayBlocked,
+            title: currentPlayingSong ? cleanDisplayTitle(currentPlayingSong.title, currentPlayingSong.artist) : '',
+            artist: currentPlayingSong ? (currentPlayingSong.artist || '') : '',
+            playlist: (currentPlayingSong && currentPlayingSong.playlistName) || currentTab || '',
+            mode: playbackMode || 'idle',
+            coverUrl: (currentPlayingSong && currentPlayingSong.coverUrl) || null,
+            volume: mainMusicAudio ? Number(mainMusicAudio.volume.toFixed(2)) : 0.85,
+            muted: mainMusicAudio ? Boolean(mainMusicAudio.muted) : false,
+            cinema: cinemaOpen,
+            clientName: 'PC-MSI'
+        };
+    }
+
+    function publishRemoteStateNow() {
+        try {
+            fetch('/api/remote/state', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(buildRemoteStatePayload()),
+                keepalive: true
+            }).catch(() => {});
+        } catch (e) {}
+    }
+
+    function scheduleRemoteStatePublish() {
+        if (remoteStatePublishTimer) clearTimeout(remoteStatePublishTimer);
+        remoteStatePublishTimer = setTimeout(publishRemoteStateNow, 120);
+    }
+
+    function handleRemoteCommand(cmd) {
+        if (!cmd || !cmd.action) return;
+        const action = String(cmd.action).toLowerCase();
+
+        // Evitar doble disparo si el arranque por URL ya inició exactamente esta orden hace <6 s
+        if (cmd.fromLaunch && hasAutoStarted && (Date.now() - lastAutoStartAt < 6000) && currentPlayingSong) {
+            if (action === 'playlist' || action === 'party' || action === 'play') {
+                scheduleRemoteStatePublish();
+                return;
+            }
+        }
+
+        const safePlay = () => {
+            if (!mainMusicAudio) return;
+            if (!audioCtx) initAudioNormalizationGraph();
+            else if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            const p = mainMusicAudio.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => {
+                    remoteAutoplayBlocked = false;
+                    updateMusicBarState(true);
+                }).catch(err => {
+                    if (err && err.name === 'NotAllowedError') remoteAutoplayBlocked = true;
+                    updateMusicBarState(false);
+                });
+            }
+        };
+
+        if (action === 'toggle') {
+            if (!currentPlayingSong) {
+                if (allPlaylists[currentTab] && allPlaylists[currentTab].length > 0) startPlaylistShuffle(currentTab);
+                else startPartyDjMode();
+            } else if (mainMusicAudio && mainMusicAudio.paused) {
+                safePlay();
+            } else if (mainMusicAudio) {
+                mainMusicAudio.pause();
+                updateMusicBarState(false);
+            }
+        } else if (action === 'play') {
+            if (!currentPlayingSong) {
+                if (allPlaylists[currentTab] && allPlaylists[currentTab].length > 0) startPlaylistShuffle(currentTab);
+                else startPartyDjMode();
+            } else {
+                safePlay();
+            }
+        } else if (action === 'pause') {
+            if (mainMusicAudio) mainMusicAudio.pause();
+            updateMusicBarState(false);
+        } else if (action === 'next') {
+            playNextTrack();
+        } else if (action === 'prev') {
+            playPrevTrack();
+        } else if (action === 'party') {
+            startPartyDjMode();
+            if (cmd.cine && currentPlayingSong) openCinemaMode(currentPlayingSong, activePlaylistQueue);
+        } else if (action === 'playlist') {
+            const resolved = resolvePlaylistName(String(cmd.value || ''));
+            if (resolved === '__PARTY__') {
+                startPartyDjMode();
+            } else if (resolved) {
+                if (typeof selectPlaylistTab === 'function') selectPlaylistTab(resolved);
+                startPlaylistShuffle(resolved);
+            }
+            if (cmd.cine && currentPlayingSong) openCinemaMode(currentPlayingSong, activePlaylistQueue);
+        } else if (action === 'volume' && mainMusicAudio) {
+            const v = Math.max(0, Math.min(1, Number(cmd.value)));
+            if (!Number.isNaN(v)) {
+                mainMusicAudio.volume = v;
+                if (musicVolSlider) musicVolSlider.value = String(v);
+                scheduleRemoteStatePublish();
+            }
+        } else if (action === 'mute' && mainMusicAudio) {
+            mainMusicAudio.muted = typeof cmd.value === 'boolean' ? cmd.value : !mainMusicAudio.muted;
+            if (musicBtnMute) {
+                musicBtnMute.innerHTML = mainMusicAudio.muted ? '<i class="fa-solid fa-volume-xmark"></i>' : '<i class="fa-solid fa-volume-high"></i>';
+            }
+            scheduleRemoteStatePublish();
+        } else if (action === 'stop') {
+            if (mainMusicAudio) {
+                try { mainMusicAudio.pause(); } catch (e) {}
+                mainMusicAudio.src = '';
+                mainMusicAudio.removeAttribute('src');
+            }
+            updateMusicBarState(false);
+            publishRemoteStateNow();
+            if (remoteEventSource) {
+                try { remoteEventSource.close(); } catch (e) {}
+                remoteEventSource = null;
+            }
+            try { window.close(); } catch (e) {}
+        }
+    }
+
+    function initRemoteControlBridge() {
+        if (typeof EventSource === 'undefined') return;
+        if (/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || '')) return;
+
+        try {
+            remoteEventSource = new EventSource('/api/remote/events?client=PC-MSI');
+            remoteEventSource.onopen = () => {
+                publishRemoteStateNow();
+            };
+            remoteEventSource.addEventListener('command', (ev) => {
+                try {
+                    const cmd = JSON.parse(ev.data);
+                    handleRemoteCommand(cmd);
+                } catch (e) {
+                    console.warn('[Remote] Error procesando comando SSE:', e);
+                }
+            });
+            if (mainMusicAudio) {
+                mainMusicAudio.addEventListener('play', scheduleRemoteStatePublish);
+                mainMusicAudio.addEventListener('pause', scheduleRemoteStatePublish);
+                mainMusicAudio.addEventListener('volumechange', scheduleRemoteStatePublish);
+            }
+        } catch (e) {
+            console.warn('[Remote] No se pudo inicializar EventSource:', e);
+        }
+    }
+
     initChromecastFeature();
     initArtistGalleryFeature();
+    initRemoteControlBridge();
 
 });
 

@@ -2,7 +2,7 @@
 
 ## 1. Identidad y Entorno Exacto
 
-- **Estado:** Activo (`v2.5.7`)
+- **Estado:** Activo (`v2.5.8`)
 - **Última actualización:** 2026-12-11
 - **Propósito:** Plataforma web de streaming de música local y radios en directo (`https://musicamix.staygandia.es`), con Modo Cine/Karaoke sincronizado, normalización `-14 LUFS` (Web Audio API), Modo Fiesta multi-lista y análisis sónico/cultural con IA (Gemini / Ollama).
 - **Stack:** Node.js + Express 5 (`server.js`) + SPA cliente (`index.html`, `public/js/app.js`, `public/css/style.css`) + `bin/ffmpeg.exe` / `bin/yt-dlp.exe` + bases JSON locales (`data/`).
@@ -18,11 +18,11 @@
 
 | Ruta | Responsabilidad |
 | :--- | :--- |
-| `server.js` | API Express 5: streaming de audio/vídeo, caché, historial consolidado, anti-duplicado `45 s` y puente IA. |
+| `server.js` | API Express 5: streaming de audio/vídeo, caché, historial consolidado, anti-duplicado `45 s`, puente IA y control remoto SSE `/api/remote/*`. |
 | `index.html` | Entrada principal SPA servida por Express. |
-| `public/js/app.js` | Reproductor Web Audio (`-14 LUFS`), Modo Cine/Karaoke, Modo Fiesta (`globalSeenIds`) y control diario. |
+| `public/js/app.js` | Reproductor Web Audio (`-14 LUFS`), Modo Cine/Karaoke, Modo Fiesta (`globalSeenIds`), autoarranque URL y cliente remoto SSE. |
 | `public/css/style.css` | Estilos visuales, tema y maquetación de la SPA musical. |
-| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.5.7`). |
+| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.5.8`). |
 | `scripts/enrich_with_gemini.js` | Script de enriquecimiento sónico/cultural por lotes con Gemini API. |
 | `data/analyses_db.json` | Base local de análisis sónico/cultural generados por IA. |
 | `data/lyrics_db.json` | Base local de letras sincronizadas para Modo Cine/Karaoke. |
@@ -41,6 +41,7 @@
 | `data/manual_tracks.json` (OMEN) y listas `*_hits.json` | `server.js` (editor UI) | `server.js`, `public/js/app.js` | Fusión estricta de pistas manuales sin resucitar MP3 antiguos eliminados. |
 | API Express (`server.js`) registro consolidado | `public/js/app.js` → `server.js` | `server.js` | Marcado consolidado (`playlists[]` / `subPoolKey`) y ventana anti-duplicado de `45 s` en backend. |
 | Caddy (`musicamix.staygandia.es`) y `Dashboard_Global` | Infraestructura OMEN | Usuario final | Proxy inverso HTTPS hacia PM2 `musica` y enlace desde `Dashboard_Global`. |
+| Puente remoto `/api/remote/*` (`events`, `state`, `status`, `command`) | `server.js`, `public/js/app.js` | Kiosko (`assistant.staygandia.es`), PC MSI | CORS aislado a `https://assistant.staygandia.es`, fail-closed `X-Remote-Token` (`REMOTE_API_TOKEN` en `~/.secrets/musica.env`) y wake-on-demand hacia MSI `Dashboard_Global`. |
 
 ## 4. Comandos Operativos Validados
 
@@ -79,6 +80,6 @@ ssh omen "docker ps --format '{{.Names}} {{.Status}}' | grep -E 'videoclip-cache
 
 ## 6. Estado Actual y Deuda Técnica Abierta
 
-- [x] `v2.5.7` alineada en MSI/OMEN con carga de `.env` desde `/home/roberto/.secrets/musica.env` en scripts IA (`enrich_with_gemini.js`, `worker_ai_analyses.js`) y `musica` online en PM2 OMEN.
+- [x] `v2.5.8` alineada en MSI/OMEN: carga de `/home/roberto/.secrets/musica.env` en `server.js`, puente remoto SSE/REST `/api/remote/*` (CORS aislado + `X-Remote-Token` + wake MSI), `?auto=play&playlist=...` y detección `NotAllowedError` (`autoplayBlocked`), validado en vivo con `curl`.
 - [ ] Decidir si descartar (`git checkout -- data/...`) o aislar definitivamente los 3 JSON modificados en disco en MSI (`analyses_db.json`, `metadata_cache.json`, `radio_airplay_history.json`) y los datos runtime de `data/` en OMEN.
 - [ ] Monitorizar en producción el contador "Control de repetición diaria" durante sesiones prolongadas en Modo Fiesta y aleatorio.
