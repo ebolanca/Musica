@@ -81,5 +81,5 @@ ssh omen "docker ps --format '{{.Names}} {{.Status}}' | grep -E 'videoclip-cache
 ## 6. Estado Actual y Deuda Técnica Abierta
 
 - [x] `v2.5.9` alineada en MSI/OMEN: puente remoto SSE/REST `/api/remote/*` con CORS aislado (`assistant.staygandia.es`, `portatil-omen:8123`, `192.168.1.39:8123`), auth fail-closed `X-Remote-Token`, reenvío `cinema`/`cine` en wake MSI, `?auto=play&playlist=...` y detección `autoplayBlocked`.
-- [ ] Decidir si descartar (`git checkout -- data/...`) o aislar definitivamente los 3 JSON modificados en disco en MSI (`analyses_db.json`, `metadata_cache.json`, `radio_airplay_history.json`) y los datos runtime de `data/` en OMEN.
+- [x] Desvinculados de Git (`.gitignore` + `git rm --cached`) los 3 JSON runtime (`analyses_db.json`, `metadata_cache.json`, `radio_airplay_history.json`) conservando intactas las bases vivas en OMEN y MSI.
 - [ ] Monitorizar en producción el contador "Control de repetición diaria" durante sesiones prolongadas en Modo Fiesta y aleatorio.

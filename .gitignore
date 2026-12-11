@@ -13,4 +13,9 @@ data/temp_*
 data/*.mp3
 data/temp_downloads/
 
+# Bases vivas de ejecución en producción (OMEN)
+data/analyses_db.json
+data/metadata_cache.json
+data/radio_airplay_history.json
+
 .claude/
