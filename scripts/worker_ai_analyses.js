@@ -9,7 +9,7 @@ const OMEN_DB_PATH = '\\\\100.95.0.24\\omen D\\03_Trabajo\\Musica\\data\\analyse
 const META_PATH = path.join(__dirname, '../data/metadata_cache.json');
 const OMEN_META_PATH = '\\\\100.95.0.24\\omen D\\03_Trabajo\\Musica\\data\\metadata_cache.json';
 
-const ENV_PATH = path.join(__dirname, '../.env');
+const ENV_PATH = fs.existsSync('/home/roberto/.secrets/musica.env') ? '/home/roberto/.secrets/musica.env' : path.join(__dirname, '../.env');
 
 // Obtener GEMINI_API_KEY y SESSION_SECRET
 let geminiKey = process.env.GEMINI_API_KEY;

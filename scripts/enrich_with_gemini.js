@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Cargar .env
-const ENV_PATH = path.join(__dirname, '..', '.env');
+const ENV_PATH = fs.existsSync('/home/roberto/.secrets/musica.env') ? '/home/roberto/.secrets/musica.env' : path.join(__dirname, '..', '.env');
 if (fs.existsSync(ENV_PATH)) {
     try {
         const envLines = fs.readFileSync(ENV_PATH, 'utf8').split('\n');
