@@ -83,7 +83,7 @@ Musica/
    ```env
    PORT=8087
    GEMINI_API_KEY=tu_api_key_de_gemini
-   OLLAMA_HOST=http://100.95.217.45:11434
+   OLLAMA_HOST=http://100.95.0.24:11434
    ```
 
 4. Iniciar el servidor:
@@ -102,7 +102,7 @@ La aplicación estará disponible en `http://localhost:8087`.
 | Entorno | Host / IP | Puerto | Función |
 | :--- | :--- | :--- | :--- |
 | **PC Desarrollo (MSI)** | `localhost` | `8087` | Desarrollo local y pruebas |
-| **Servidor Central (OMEN)** | `100.95.217.45` | `8087` | Servicio 24/7 y almacenamiento multimedia (`D:\media-library\music`) |
+| **Servidor Central (OMEN)** | `100.95.0.24` | `8087` | Servicio 24/7 y almacenamiento multimedia (`D:\media-library\music`) |
 
 ### Despliegue y Sincronización
 Para actualizar la versión y sincronizar con el servidor OMEN:
@@ -111,12 +111,12 @@ Para actualizar la versión y sincronizar con el servidor OMEN:
 node scripts/sync_version.js
 
 # 2. Subir a GitHub
-git add .
+git add <archivos>
 git commit -m "vX.X.XX: <Resumen de cambios>"
 git push origin main
 
-# 3. Sincronizar en OMEN (vía red Tailscale)
-git -C "\\100.95.217.45\omen D\03_Trabajo\Musica" reset --hard origin/main
+# 3. Sincronizar en OMEN (vía SSH, preservando data/*.json)
+ssh omen "git -C /mnt/d/03_Trabajo/Musica pull --ff-only"
 ```
 
 ---

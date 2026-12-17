@@ -2,8 +2,8 @@
 
 ## 1. Identidad y Entorno Exacto
 
-- **Estado:** Activo (`v2.5.9`)
-- **Última actualización:** 2026-12-11
+- **Estado:** Activo (`v2.6.0`)
+- **Última actualización:** 2026-12-17
 - **Propósito:** Plataforma web de streaming de música local y radios en directo (`https://musicamix.staygandia.es`), con Modo Cine/Karaoke sincronizado, normalización `-14 LUFS` (Web Audio API), Modo Fiesta multi-lista y análisis sónico/cultural con IA (Gemini / Ollama).
 - **Stack:** Node.js + Express 5 (`server.js`) + SPA cliente (`index.html`, `public/js/app.js`, `public/css/style.css`) + `bin/ffmpeg.exe` / `bin/yt-dlp.exe` + bases JSON locales (`data/`).
 - **Remoto GitHub:** `https://github.com/ebolanca/Musica.git` (rama `main`)
@@ -22,7 +22,7 @@
 | `index.html` | Entrada principal SPA servida por Express. |
 | `public/js/app.js` | Reproductor Web Audio (`-14 LUFS`), Modo Cine/Karaoke, Modo Fiesta (`globalSeenIds`), autoarranque URL y cliente remoto SSE. |
 | `public/css/style.css` | Estilos visuales, tema y maquetación de la SPA musical. |
-| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.5.9`). |
+| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.6.0`). |
 | `scripts/enrich_with_gemini.js` | Script de enriquecimiento sónico/cultural por lotes con Gemini API. |
 | `data/analyses_db.json` | Base local de análisis sónico/cultural generados por IA. |
 | `data/lyrics_db.json` | Base local de letras sincronizadas para Modo Cine/Karaoke. |
@@ -46,22 +46,17 @@
 ## 4. Comandos Operativos Validados
 
 ### Validación sintáctica local (solo lectura)
-
 ```bash
-node --check server.js
-node --check public/js/app.js
-node --check scripts/sync_version.js
+node --check server.js && node --check public/js/app.js && node --check scripts/sync_version.js
 ```
 
 ### Subida Git selectiva (obligatorio excluir `data/*` local de MSI)
-
 ```bash
 git status -sb
 git add server.js public/ index.html package.json && git commit -m "vX.Y.Z: <resumen>" && git push origin main
 ```
 
 ### Sincronización Git y verificación PM2 en OMEN
-
 ```bash
 ssh omen "git -C /mnt/d/03_Trabajo/Musica pull --ff-only"
 ssh omen "pm2 list | grep -w musica"
@@ -80,6 +75,6 @@ ssh omen "docker ps --format '{{.Names}} {{.Status}}' | grep -E 'videoclip-cache
 
 ## 6. Estado Actual y Deuda Técnica Abierta
 
-- [x] `v2.5.9` alineada en MSI/OMEN: puente remoto SSE/REST `/api/remote/*` con CORS aislado (`assistant.staygandia.es`, `portatil-omen:8123`, `192.168.1.39:8123`), auth fail-closed `X-Remote-Token`, reenvío `cinema`/`cine` en wake MSI, `?auto=play&playlist=...` y detección `autoplayBlocked`.
-- [x] Desvinculados de Git (`.gitignore` + `git rm --cached`) los 3 JSON runtime (`analyses_db.json`, `metadata_cache.json`, `radio_airplay_history.json`) conservando intactas las bases vivas en OMEN y MSI.
+- [x] `v2.6.0` alineada en MSI/OMEN: actualizada IP Tailscale OMEN (`100.95.0.24`), `git add <archivos>` selectivo y sincronización vía SSH (`pull --ff-only`) en `README.md`.
+- [x] `v2.5.9` previa: puente remoto SSE/REST `/api/remote/*` (CORS aislado, `X-Remote-Token` fail-closed, `cinema`/`cine` en wake MSI, `?auto=play&playlist=...`, `autoplayBlocked`) y desvinculados en Git 3 JSON runtime (`analyses_db.json`, `metadata_cache.json`, `radio_airplay_history.json`).
 - [ ] Monitorizar en producción el contador "Control de repetición diaria" durante sesiones prolongadas en Modo Fiesta y aleatorio.
