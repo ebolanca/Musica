@@ -137,6 +137,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET || '';
 const REMOTE_API_TOKEN = process.env.REMOTE_API_TOKEN || '';
 const MSI_DASHBOARD_URL = (process.env.MSI_DASHBOARD_URL || 'http://100.115.131.127:4000').replace(/\/+$/, '');
 const MSI_DISPLAY_API_KEY = process.env.MSI_DISPLAY_API_KEY || '';
+const DOCKER_API_KEY = process.env.DOCKER_API_KEY || '';
 const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 días
 const SESSION_COOKIE_NAME = 'musica_session';
 
@@ -2850,15 +2851,27 @@ app.post('/api/jellyfin/refresh', blockInPublicMode, async (req, res) => {
         }).catch(() => {});
         
         // También disparar sincronización de spotdl-sync en OMEN para descargar nuevos temas de Spotify
-        try {
-            const omenDashboardHost = IS_RUNNING_ON_OMEN ? 'http://127.0.0.1:4000' : 'http://100.95.0.24:4000';
-            await fetch(`${omenDashboardHost}/api/docker/restart`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: 'spotdl-sync' }),
-                signal: AbortSignal.timeout(3000)
-            });
-        } catch(e){}
+        if (DOCKER_API_KEY) {
+            try {
+                const omenDashboardHost = IS_RUNNING_ON_OMEN ? 'http://127.0.0.1:4000' : 'http://100.95.0.24:4000';
+                const dockerRes = await fetch(`${omenDashboardHost}/api/docker/restart`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Api-Key': DOCKER_API_KEY
+                    },
+                    body: JSON.stringify({ name: 'spotdl-sync' }),
+                    signal: AbortSignal.timeout(3000)
+                });
+                if (!dockerRes.ok) {
+                    console.warn(`⚠️ [spotdl-sync] Dashboard_Global devolvió HTTP ${dockerRes.status}`);
+                }
+            } catch (e) {
+                console.warn('⚠️ [spotdl-sync] No se pudo contactar con Dashboard_Global:', e.message);
+            }
+        } else {
+            console.warn('⚠️ [spotdl-sync] DOCKER_API_KEY no configurada; omitiendo reinicio remoto.');
+        }
 
         await fetchJellyfinVideos();
         res.json({ success: true, count: cachedJellyfinVideos.length });
