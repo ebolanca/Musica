@@ -469,6 +469,40 @@ function execWithTreeKill(cmd, options, callback) {
     return child;
 }
 
+function execFileWithTreeKill(bin, args, options, callback) {
+    if (typeof options === 'function') {
+        callback = options;
+        options = {};
+    }
+    const { execFile } = require('child_process');
+    const safeOptions = Object.assign({
+        windowsHide: true,
+        shell: false,
+        maxBuffer: 20 * 1024 * 1024
+    }, options || {});
+    safeOptions.windowsHide = true;
+    safeOptions.shell = false;
+    const child = execFile(bin, args, safeOptions, callback);
+    const timeoutMs = safeOptions.timeout;
+    if (timeoutMs && child.pid) {
+        const pid = child.pid;
+        const killer = setTimeout(() => {
+            try {
+                if (process.platform === 'win32') {
+                    require('child_process').execSync(`taskkill /pid ${pid} /T /F`, {
+                        windowsHide: true,
+                        stdio: 'ignore'
+                    });
+                } else {
+                    process.kill(pid, 'SIGKILL');
+                }
+            } catch(e) {}
+        }, timeoutMs + 500);
+        child.once('exit', () => clearTimeout(killer));
+    }
+    return child;
+}
+
 function sanitizeArtistTitleInput(str) {
     if (!str) return '';
     return String(str)
@@ -4740,6 +4774,31 @@ function getYtDlpCookiesArg() {
     return `--js-runtimes node ${cookieArg}`.trim();
 }
 
+function resolveYtDlpBinPath() {
+    return resolveYtDlpBin().replace(/^"|"$/g, '');
+}
+
+function getYtDlpBaseArgs() {
+    const args = ['--js-runtimes', 'node'];
+    const candidates = [
+        path.join(__dirname, 'bin', 'cookies.txt'),
+        path.join(__dirname, 'cookies.txt'),
+        '/mnt/d/03_Trabajo/Musica/bin/cookies.txt',
+        '/mnt/d/03_Trabajo/Musica/cookies.txt',
+        '\\\\100.95.0.24\\omen D\\03_Trabajo\\Musica\\bin\\cookies.txt',
+        '\\\\100.95.0.24\\omen D\\03_Trabajo\\Musica\\cookies.txt'
+    ];
+    for (const c of candidates) {
+        try {
+            if (fs.existsSync(c)) {
+                args.push('--cookies', c);
+                break;
+            }
+        } catch(e) {}
+    }
+    return args;
+}
+
 let versionCycleIndex = {};
 const discardedVersionsStore = {};
 
@@ -5194,9 +5253,15 @@ function loadDismissedRecommendations() {
     return cachedDismissedRecommendations;
 }
 
+function writeJsonAtomic(filePath, data) {
+    const tmpPath = `${filePath}.tmp.${process.pid}.${Date.now()}`;
+    fs.writeFileSync(tmpPath, JSON.stringify(data || {}, null, 2), 'utf8');
+    fs.renameSync(tmpPath, filePath);
+}
+
 function saveDismissedRecommendations() {
     try {
-        fs.writeFileSync(RECOMMENDATIONS_DISMISSED_FILE, JSON.stringify(cachedDismissedRecommendations || {}, null, 2), 'utf8');
+        writeJsonAtomic(RECOMMENDATIONS_DISMISSED_FILE, cachedDismissedRecommendations);
     } catch(e) {
         console.error('Error guardando recommendations_dismissed.json:', e.message);
     }
@@ -5219,7 +5284,7 @@ function loadAirplayHistory() {
 
 function saveAirplayHistory() {
     try {
-        fs.writeFileSync(RADIO_AIRPLAY_FILE, JSON.stringify(cachedAirplayHistory || {}, null, 2), 'utf8');
+        writeJsonAtomic(RADIO_AIRPLAY_FILE, cachedAirplayHistory);
     } catch(e) {
         console.error('Error guardando radio_airplay_history.json:', e.message);
     }
@@ -5979,10 +6044,14 @@ function handleRecommendationsCatalog(req, res) {
     }
 }
 
+const RADAR_SCAN_CACHE_TTL_MS = 3 * 60 * 1000;
+const radarStationScanCache = new Map(); // stationId -> { ts, items }
+
 async function handleRecommendationsRadioRadar(req, res) {
     try {
         const playlist = normalizePlaylistKey(req.query.playlist || 'Música viejuna');
         const stationParam = (req.query.station || 'ALL').toUpperCase();
+        const forceRefresh = req.query.force === '1' || req.query.force === 'true';
 
         const availableStationKeys = PLAYLIST_RADAR_MAP[playlist] || PLAYLIST_RADAR_MAP['Música viejuna'];
         const stationsToScan = [];
@@ -5995,7 +6064,15 @@ async function handleRecommendationsRadioRadar(req, res) {
             }
         }
 
+        let liveScansCount = 0;
         const scanPromises = stationsToScan.map(async (st) => {
+            if (!forceRefresh && radarStationScanCache.has(st.id)) {
+                const cached = radarStationScanCache.get(st.id);
+                if (cached && (Date.now() - cached.ts) < RADAR_SCAN_CACHE_TTL_MS) {
+                    return cached.items;
+                }
+            }
+            liveScansCount++;
             let list = [];
             try {
                 if (st.type === 'triton') {
@@ -6017,7 +6094,9 @@ async function handleRecommendationsRadioRadar(req, res) {
                     list = (orb.status === 'fulfilled' ? orb.value : []).concat(myr.status === 'fulfilled' ? myr.value : []);
                 }
             } catch(e) {}
-            return list.map(item => ({ ...item, stationId: st.id, stationName: st.name }));
+            const mapped = list.map(item => ({ ...item, stationId: st.id, stationName: st.name }));
+            radarStationScanCache.set(st.id, { ts: Date.now(), items: mapped });
+            return mapped;
         });
 
         const results = await Promise.allSettled(scanPromises);
@@ -6029,7 +6108,7 @@ async function handleRecommendationsRadioRadar(req, res) {
         }
 
         // 1. Registrar primero las emisiones en el historial persistente
-        recordRadioPlays(allTracks);
+        if (liveScansCount > 0) recordRadioPlays(allTracks);
 
         // 2. Contabilizar repeticiones directas en el lote escaneado actual
         const batchSongCounts = {};
@@ -6290,7 +6369,8 @@ async function handleRecommendationsDownload(req, res) {
         const targetFilePath = path.join(targetFolder, targetFileName);
         const tempOutput = path.join(__dirname, 'data', `temp_rec_${Date.now()}.mp3`);
 
-        const ytdlpBin = resolveYtDlpBin();
+        const ytdlpBin = resolveYtDlpBinPath();
+        const baseArgs = getYtDlpBaseArgs();
         const ffmpegDir = resolveFfmpegDir();
 
         console.log(`[RECOMMENDATION DOWNLOAD] Añadiendo a [${targetPlaylist}]: ${artist} - ${cleanT}`);
@@ -6325,10 +6405,8 @@ async function handleRecommendationsDownload(req, res) {
 
         for (const q of searchQueries) {
             try {
-                const cookiesArg = getYtDlpCookiesArg();
-                const dumpCmd = `${ytdlpBin} ${cookiesArg} --dump-json --flat-playlist "${q}"`.replace(/\s+/g, " ");
                 const dumpOutput = await new Promise((resolve) => {
-                    execWithTreeKill(dumpCmd, { maxBuffer: 10 * 1024 * 1024, timeout: 15000, windowsHide: true }, (err, stdout) => {
+                    execFileWithTreeKill(ytdlpBin, [...baseArgs, '--dump-json', '--flat-playlist', q], { maxBuffer: 10 * 1024 * 1024, timeout: 15000, windowsHide: true }, (err, stdout) => {
                         resolve(stdout || '');
                     });
                 });
@@ -6401,12 +6479,10 @@ async function handleRecommendationsDownload(req, res) {
         for (let i = 0; i < validCandidates.length; i++) {
             const cand = validCandidates[i];
             const downloadUrl = cand.url.startsWith('http') ? cand.url : `https://www.youtube.com/watch?v=${cand.id}`;
-            const cookiesArg = getYtDlpCookiesArg();
-            const dlCmd = `${ytdlpBin} ${cookiesArg} --ffmpeg-location "${ffmpegDir}" -x --audio-format mp3 --audio-quality 0 -o "${tempOutput}" "${downloadUrl}"`.replace(/\s+/g, " ");
 
             console.log(`[RECOMMENDATION DOWNLOAD] Probando candidato [${i + 1}/${validCandidates.length}]: "${cand.title}"`);
             const ok = await new Promise((resolve) => {
-                execWithTreeKill(dlCmd, { maxBuffer: 10 * 1024 * 1024, timeout: 45000, windowsHide: true }, (err) => {
+                execFileWithTreeKill(ytdlpBin, [...baseArgs, '--ffmpeg-location', ffmpegDir, '-x', '--audio-format', 'mp3', '--audio-quality', '0', '-o', tempOutput, downloadUrl], { maxBuffer: 10 * 1024 * 1024, timeout: 45000, windowsHide: true }, (err) => {
                     if (!err && fs.existsSync(tempOutput)) {
                         const stats = fs.statSync(tempOutput);
                         if (stats.size >= 800000) return resolve(true);

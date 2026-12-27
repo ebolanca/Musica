@@ -2,7 +2,7 @@
 
 ## 1. Identidad y Entorno Exacto
 
-- **Estado:** Activo (`v2.6.4`)
+- **Estado:** Activo (`v2.6.5`)
 - **Última actualización:** 2026-12-27
 - **Propósito:** Plataforma web de streaming de música local y radios en directo (`https://musicamix.staygandia.es`), con Modo Cine/Karaoke sincronizado, normalización `-14 LUFS` (Web Audio API), Modo Fiesta multi-lista y análisis sónico/cultural con IA (Gemini / Ollama).
 - **Stack:** Node.js + Express 5 (`server.js`) + SPA cliente (`index.html`, `public/js/app.js`, `public/css/style.css`) + `bin/ffmpeg.exe` / `bin/yt-dlp.exe` + bases JSON locales (`data/`).
@@ -22,7 +22,7 @@
 | `index.html` | Entrada principal SPA servida por Express. |
 | `public/js/app.js` | Reproductor Web Audio (`-14 LUFS`), Modo Cine/Karaoke, Modo Fiesta (`globalSeenIds`), autoarranque URL y cliente remoto SSE. |
 | `public/css/style.css` | Estilos visuales, tema y maquetación de la SPA musical. |
-| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.6.4`). |
+| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.6.5`). |
 | `scripts/enrich_with_gemini.js` | Script de enriquecimiento sónico/cultural por lotes con Gemini API. |
 | `data/analyses_db.json` | Base local de análisis sónico/cultural generados por IA. |
 | `data/lyrics_db.json` | Base local de letras sincronizadas para Modo Cine/Karaoke. |
@@ -75,6 +75,6 @@ ssh omen "docker ps --format '{{.Names}} {{.Status}}' | grep -E 'videoclip-cache
 
 ## 6. Estado Actual y Deuda Técnica Abierta
 
-- [x] `v2.6.4` alineada en MSI/OMEN: eliminado fallback literal de `JELLYFIN_TOKEN` en `server.js`, corregida Vista Lista móvil (`.view-list-mode`) en `public/css/style.css` y añadido menú móvil `⋮` (`public/index.html`, `style.css`, `app.js`) ocultando filtros/acciones secundarias por defecto.
-- [x] Previas (`v2.6.3`–`v2.5.9`): compactación móvil (`<=768px`), Recomendaciones/Radar habilitados en móvil público desde lateral (`#tab-btn-retro` y 13 rutas), `X-Api-Key` en `/api/jellyfin/refresh`, puente remoto `/api/remote/*` y desvinculación Git de 3 JSON runtime en `data/`.
+- [x] `v2.6.5` alineada en MSI/OMEN: descarga de recomendaciones sin shell (`execFileWithTreeKill`, `resolveYtDlpBinPath`, `getYtDlpBaseArgs`), escritura JSON atómica (`writeJsonAtomic`) en descartes/airplay y caché Radar FM de 3 min con botón Actualizar forzado (`&force=1`).
+- [x] Previas (`v2.6.4`–`v2.5.9`): limpieza fallback `JELLYFIN_TOKEN`, Vista Lista móvil y menú `⋮`, compactación móvil (`<=768px`), Recomendaciones/Radar móvil (`#tab-btn-retro` y 13 rutas), `X-Api-Key` en `/api/jellyfin/refresh` y puente remoto `/api/remote/*`.
 - [ ] Monitorizar en producción el contador "Control de repetición diaria" durante sesiones prolongadas en Modo Fiesta y aleatorio.

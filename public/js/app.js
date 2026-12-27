@@ -7383,7 +7383,7 @@ function formatTime(seconds) {
         container.appendChild(gridBox);
     }
 
-    async function renderRetroRadarView() {
+    async function renderRetroRadarView(forceRefresh = false) {
         const wrapper = document.getElementById('retro-hits-main-wrapper') || document.querySelector('.retro-view-switch')?.parentNode || songsGrid.firstElementChild;
         if (!wrapper) return;
 
@@ -7426,10 +7426,11 @@ function formatTime(seconds) {
 
         wrapper.appendChild(radarContainer);
 
-        document.getElementById('btn-refresh-radar')?.addEventListener('click', renderRetroRadarView);
+        document.getElementById('btn-refresh-radar')?.addEventListener('click', () => renderRetroRadarView(true));
 
         try {
-            const res = await fetch(`/api/recommendations/radio-radar?playlist=${encodeURIComponent(curList)}&station=${encodeURIComponent(curStation)}`);
+            const forceParam = forceRefresh ? '&force=1' : '';
+            const res = await fetch(`/api/recommendations/radio-radar?playlist=${encodeURIComponent(curList)}&station=${encodeURIComponent(curStation)}${forceParam}`);
             if (!res.ok) throw new Error('Error consultando radar');
             const data = await res.json();
 
