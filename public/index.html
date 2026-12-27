@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Música - Plataforma de Videoclips & Análisis Sónico</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
-    <link rel="stylesheet" href="css/style.css?v=2.6.3">
+    <link rel="stylesheet" href="css/style.css?v=2.6.4">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
@@ -18,7 +18,7 @@
             </div>
             <div class="logo-title">
                 <h1>Música</h1>
-                <p>Plataforma de Videoclips & Análisis Sónico v2.6.3</p>
+                <p>Plataforma de Videoclips & Análisis Sónico v2.6.4</p>
             </div>
         </div>
 
@@ -67,6 +67,29 @@
             <button class="btn-action" id="btn-logout" title="Cerrar sesión">
                 <i class="fa-solid fa-right-from-bracket"></i>
             </button>
+            <div class="mobile-menu-wrapper" id="mobile-menu-wrapper">
+                <button class="btn-action btn-mobile-menu" id="btn-mobile-menu" type="button" title="Más opciones" aria-expanded="false">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+                <div class="mobile-tools-menu" id="mobile-tools-menu" hidden>
+                    <button type="button" class="mobile-menu-item" data-mobile-action="toggle-filters">
+                        <i class="fa-solid fa-sliders"></i> <span>Filtros, orden y vista</span>
+                    </button>
+                    <button type="button" class="mobile-menu-item" data-mobile-click="btn-playlist-shuffle">
+                        <i class="fa-solid fa-shuffle"></i> <span>Reproducción aleatoria</span>
+                    </button>
+                    <button type="button" class="mobile-menu-item" data-mobile-click="btn-open-add-track">
+                        <i class="fa-solid fa-plus"></i> <span>Añadir canción</span>
+                    </button>
+                    <button type="button" class="mobile-menu-item" data-mobile-click="btn-open-stats">
+                        <i class="fa-solid fa-chart-pie"></i> <span>Estadísticas</span>
+                    </button>
+                    <div class="mobile-menu-sep"></div>
+                    <button type="button" class="mobile-menu-item mobile-menu-danger" data-mobile-click="btn-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i> <span>Cerrar sesión</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -929,6 +952,6 @@
     </div>
 
     <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
-    <script src="js/app.js?v=2.6.3"></script>
+    <script src="js/app.js?v=2.6.4"></script>
 </body>
 </html>

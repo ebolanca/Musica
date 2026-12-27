@@ -2756,7 +2756,7 @@ function findAnalysisForTrack(artist, title) {
 // 🎬 Jellyfin Music Videos Integration (OMEN :8096)
 // ==========================================================================
 const JELLYFIN_HOST = process.env.JELLYFIN_HOST || (IS_RUNNING_ON_OMEN ? 'http://127.0.0.1:8096' : 'http://100.95.0.24:8096');
-const JELLYFIN_TOKEN = process.env.JELLYFIN_TOKEN || '128c3d9a51bd4b22bacaccad03ef9328';
+const JELLYFIN_TOKEN = process.env.JELLYFIN_TOKEN || '';
 const JELLYFIN_USER_ID = process.env.JELLYFIN_USER_ID || '9f5ea2fca2c7415ba5a030c05821e9f9';
 
 let cachedJellyfinVideos = [];

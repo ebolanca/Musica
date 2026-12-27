@@ -8246,5 +8246,47 @@ function formatTime(seconds) {
 
 });
 
+// Menú móvil ⋮ (delegación de acciones secundarias sin afectar a escritorio)
+document.addEventListener('DOMContentLoaded', () => {
+    const btnMenu = document.getElementById('btn-mobile-menu');
+    const menu = document.getElementById('mobile-tools-menu');
+    if (!btnMenu || !menu) return;
+
+    const closeMenu = () => {
+        menu.hidden = true;
+        btnMenu.setAttribute('aria-expanded', 'false');
+    };
+
+    btnMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = menu.hidden;
+        menu.hidden = !willOpen;
+        btnMenu.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    menu.addEventListener('click', (e) => {
+        const item = e.target.closest('.mobile-menu-item');
+        if (!item) return;
+        const action = item.getAttribute('data-mobile-action');
+        const targetId = item.getAttribute('data-mobile-click');
+        closeMenu();
+
+        if (action === 'toggle-filters') {
+            document.body.classList.toggle('mobile-filters-open');
+            return;
+        }
+        if (targetId) {
+            const targetBtn = document.getElementById(targetId);
+            if (targetBtn) targetBtn.click();
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!menu.hidden && !e.target.closest('#mobile-menu-wrapper')) {
+            closeMenu();
+        }
+    });
+});
+
 
     

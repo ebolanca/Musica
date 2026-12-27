@@ -6988,6 +6988,11 @@ body.public-mode .cinema-equalizer-wrap {
   }
 }
 
+.mobile-menu-wrapper {
+  display: none;
+  position: relative;
+}
+
 /* ==========================================================================
    📱 Compactación móvil (<= 768px): cabecera, controles y sección en 1er pantallazo
    ========================================================================== */
@@ -7168,6 +7173,167 @@ body.public-mode .cinema-equalizer-wrap {
     padding: 8px 8px !important;
     font-size: 0.78rem !important;
     white-space: nowrap !important;
+  }
+
+  /* Corrección Vista Lista en móvil (evita texto vertical y recorte lateral) */
+  .songs-grid.view-list-mode {
+    gap: 8px !important;
+  }
+
+  .songs-grid.view-list-mode .song-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+  }
+
+  .songs-grid.view-list-mode .card-body {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .songs-grid.view-list-mode .song-info-primary {
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .songs-grid.view-list-mode .song-info-primary .song-title,
+  .songs-grid.view-list-mode .song-info-primary .song-artist {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .songs-grid.view-list-mode .song-album-info,
+  .songs-grid.view-list-mode .song-year-info {
+    display: none !important;
+  }
+
+  .songs-grid.view-list-mode .song-badges-list {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+
+  /* Menú móvil ⋮ y reducción de ruido visual diario */
+  .app-header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .header-controls {
+    display: contents !important;
+  }
+
+  .header-controls .search-box {
+    order: 3 !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    margin-top: 2px !important;
+  }
+
+  .party-dropdown-wrapper {
+    order: 1 !important;
+    margin-left: auto !important;
+  }
+
+  .mobile-menu-wrapper {
+    display: block !important;
+    order: 2 !important;
+  }
+
+  .btn-mobile-menu {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .mobile-tools-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 220px;
+    background: #121a21;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mobile-tools-menu[hidden] {
+    display: none !important;
+  }
+
+  .mobile-menu-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #e5e7eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mobile-menu-item:active,
+  .mobile-menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-menu-item i {
+    width: 16px;
+    text-align: center;
+    color: #10b981;
+  }
+
+  .mobile-menu-sep {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 4px 6px;
+  }
+
+  .mobile-menu-danger,
+  .mobile-menu-danger i {
+    color: #f87171;
+  }
+
+  /* Ocultar acciones secundarias en primer pantallazo móvil (accesibles desde ⋮) */
+  .header-controls #btn-open-stats,
+  .header-controls #btn-logout,
+  .section-bar > div:last-child {
+    display: none !important;
+  }
+
+  /* Ocultar filtros/orden/vista por defecto en móvil; visibles al pulsar "Filtros, orden y vista" */
+  .controls-bar .quick-filter-box,
+  .controls-bar .sort-controls,
+  .controls-bar .view-controls {
+    display: none !important;
+  }
+
+  body.mobile-filters-open .controls-bar .quick-filter-box,
+  body.mobile-filters-open .controls-bar .sort-controls,
+  body.mobile-filters-open .controls-bar .view-controls {
+    display: flex !important;
   }
 }
 
