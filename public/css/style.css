@@ -6988,5 +6988,188 @@ body.public-mode .cinema-equalizer-wrap {
   }
 }
 
+/* ==========================================================================
+   📱 Compactación móvil (<= 768px): cabecera, controles y sección en 1er pantallazo
+   ========================================================================== */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+
+  .logo-container {
+    gap: 8px !important;
+  }
+
+  .logo-icon {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 0.95rem !important;
+    border-radius: 8px !important;
+  }
+
+  .logo-title h1 {
+    font-size: 1.15rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .logo-title p {
+    display: none !important;
+  }
+
+  .header-controls {
+    gap: 6px !important;
+    align-items: center !important;
+  }
+
+  .header-controls .search-box {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    padding: 7px 12px !important;
+  }
+
+  .header-controls .search-box input {
+    font-size: 0.85rem !important;
+  }
+
+  .header-controls .btn-action {
+    padding: 7px 10px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+
+  .header-controls #btn-logout {
+    margin-left: auto !important;
+    padding: 7px 11px !important;
+  }
+
+  /* Controles de lista compactos */
+  .main-container {
+    padding-top: 8px !important;
+  }
+
+  .controls-bar {
+    padding: 10px !important;
+    margin-bottom: 10px !important;
+    gap: 8px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+  }
+
+  .btn-sidebar-toggle {
+    width: 100% !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .btn-sidebar-text {
+    font-size: 0.82rem !important;
+    white-space: nowrap !important;
+  }
+
+  .sidebar-active-chip {
+    padding: 5px 10px !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 55% !important;
+  }
+
+  .quick-filter-box {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    padding: 6px 10px !important;
+  }
+
+  .quick-filter-box input {
+    font-size: 0.84rem !important;
+  }
+
+  .sort-controls {
+    flex: 1 1 auto !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+
+  .sort-controls label,
+  .view-controls .view-label {
+    display: none !important;
+  }
+
+  .sort-controls .select-wrapper {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .sort-dropdown {
+    width: 100% !important;
+    padding: 6px 28px 6px 10px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .btn-control-icon,
+  .btn-view-mode {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .view-controls {
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+  }
+
+  /* Cabecera de sección compacta */
+  .section-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin: 8px 0 10px 0 !important;
+    padding: 0 !important;
+  }
+
+  .section-title-group {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .section-title {
+    font-size: 1.05rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .results-count {
+    font-size: 0.75rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  .section-bar > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .section-bar > div:last-child .btn-action {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 8px 8px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+}
+
 
 
