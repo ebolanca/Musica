@@ -2,8 +2,8 @@
 
 ## 1. Identidad y Entorno Exacto
 
-- **Estado:** Activo (`v2.6.1`)
-- **Última actualización:** 2026-12-17
+- **Estado:** Activo (`v2.6.2`)
+- **Última actualización:** 2026-12-27
 - **Propósito:** Plataforma web de streaming de música local y radios en directo (`https://musicamix.staygandia.es`), con Modo Cine/Karaoke sincronizado, normalización `-14 LUFS` (Web Audio API), Modo Fiesta multi-lista y análisis sónico/cultural con IA (Gemini / Ollama).
 - **Stack:** Node.js + Express 5 (`server.js`) + SPA cliente (`index.html`, `public/js/app.js`, `public/css/style.css`) + `bin/ffmpeg.exe` / `bin/yt-dlp.exe` + bases JSON locales (`data/`).
 - **Remoto GitHub:** `https://github.com/ebolanca/Musica.git` (rama `main`)
@@ -22,7 +22,7 @@
 | `index.html` | Entrada principal SPA servida por Express. |
 | `public/js/app.js` | Reproductor Web Audio (`-14 LUFS`), Modo Cine/Karaoke, Modo Fiesta (`globalSeenIds`), autoarranque URL y cliente remoto SSE. |
 | `public/css/style.css` | Estilos visuales, tema y maquetación de la SPA musical. |
-| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.6.1`). |
+| `scripts/sync_version.js` | Sincronización de versión del proyecto (`v2.6.2`). |
 | `scripts/enrich_with_gemini.js` | Script de enriquecimiento sónico/cultural por lotes con Gemini API. |
 | `data/analyses_db.json` | Base local de análisis sónico/cultural generados por IA. |
 | `data/lyrics_db.json` | Base local de letras sincronizadas para Modo Cine/Karaoke. |
@@ -75,6 +75,6 @@ ssh omen "docker ps --format '{{.Names}} {{.Status}}' | grep -E 'videoclip-cache
 
 ## 6. Estado Actual y Deuda Técnica Abierta
 
-- [x] `v2.6.1` alineada en MSI/OMEN: `server.js` (`/api/jellyfin/refresh`) lee `DOCKER_API_KEY` y envía `X-Api-Key` al reiniciar `spotdl-sync` en `Dashboard_Global` (logueando HTTP/error u omitiendo si falta); actualizado también `forzar_sync_spotify.bat` local (ignorado en Git por `*.bat`).
-- [x] Previas (`v2.6.0`/`v2.5.9`): IP Tailscale OMEN (`100.95.0.24`) y despliegue SSH en `README.md`; puente remoto `/api/remote/*` (CORS aislado, `X-Remote-Token` fail-closed, `cinema`/`cine` en wake MSI, `?auto=play&playlist=...`, `autoplayBlocked`) y desvinculados en Git 3 JSON runtime (`analyses_db.json`, `metadata_cache.json`, `radio_airplay_history.json`).
+- [x] `v2.6.2` alineada en MSI/OMEN: habilitadas en modo móvil público las 13 rutas de Recomendaciones y Radar (`/api/recommendations/*`, `/api/retro-hits/*`) en `server.js` y restaurado el acceso lateral (`#tab-btn-retro`) en `public/css/style.css` (botón superior `#btn-open-recommendations` sigue oculto).
+- [x] Previas (`v2.6.1`–`v2.5.9`): `X-Api-Key` (`DOCKER_API_KEY`) en `/api/jellyfin/refresh`, IP Tailscale OMEN (`100.95.0.24`), puente remoto `/api/remote/*` (CORS aislado, `X-Remote-Token` fail-closed, `cinema`/`cine`, `?auto=play`) y desvinculación Git de 3 JSON runtime en `data/`.
 - [ ] Monitorizar en producción el contador "Control de repetición diaria" durante sesiones prolongadas en Modo Fiesta y aleatorio.

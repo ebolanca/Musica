@@ -5702,12 +5702,13 @@ video {
 
 /* ==========================================================================
    🔒 Acceso público (musicamix.majecruz.es): oculta edición de subtítulos/
-   audio/carátulas, radar de emisoras y sincronización/mantenimiento.
-   El bloqueo real vive en el servidor (blockInPublicMode); esto es solo UX.
+   audio/carátulas, sincronización/mantenimiento y el botón superior de
+   recomendaciones (Recomendaciones & Radar sí queda accesible desde el
+   panel lateral). El bloqueo real vive en el servidor (blockInPublicMode);
+   esto es solo UX.
    ========================================================================== */
 body.public-mode #btn-jellyfin-sync,
 body.public-mode #btn-open-recommendations,
-body.public-mode #tab-btn-retro,
 body.public-mode #cinema-top-toolbars-panel,
 body.public-mode #btn-cinema-tv-toggle,
 body.public-mode #btn-reanalyze-ai,

@@ -6552,27 +6552,27 @@ function handleRecommendationsUndismiss(req, res) {
 }
 
 // Registro de Rutas (todo el radar de emisoras/descubridor de éxitos: fuera del acceso público)
-app.get('/api/recommendations/dismissed', blockInPublicMode, handleRecommendationsGetDismissed);
-app.get('/api/recommendations/catalog', blockInPublicMode, handleRecommendationsCatalog);
-app.get('/api/recommendations/radio-radar', blockInPublicMode, handleRecommendationsRadioRadar);
-app.get('/api/recommendations/preview', blockInPublicMode, handleRecommendationsPreview);
-app.post('/api/recommendations/download', blockInPublicMode, handleRecommendationsDownload);
-app.post('/api/recommendations/dismiss', blockInPublicMode, handleRecommendationsDismiss);
-app.post('/api/recommendations/undismiss', blockInPublicMode, handleRecommendationsUndismiss);
+app.get('/api/recommendations/dismissed', handleRecommendationsGetDismissed);
+app.get('/api/recommendations/catalog', handleRecommendationsCatalog);
+app.get('/api/recommendations/radio-radar', handleRecommendationsRadioRadar);
+app.get('/api/recommendations/preview', handleRecommendationsPreview);
+app.post('/api/recommendations/download', handleRecommendationsDownload);
+app.post('/api/recommendations/dismiss', handleRecommendationsDismiss);
+app.post('/api/recommendations/undismiss', handleRecommendationsUndismiss);
 
 // Compatibilidad retro retro-hits
-app.get('/api/retro-hits/catalog', blockInPublicMode, (req, res) => {
+app.get('/api/retro-hits/catalog', (req, res) => {
     req.query.playlist = req.query.playlist || 'Música viejuna';
     return handleRecommendationsCatalog(req, res);
 });
-app.get('/api/retro-hits/radio-radar', blockInPublicMode, (req, res) => {
+app.get('/api/retro-hits/radio-radar', (req, res) => {
     req.query.playlist = req.query.playlist || 'Música viejuna';
     return handleRecommendationsRadioRadar(req, res);
 });
-app.get('/api/retro-hits/preview', blockInPublicMode, handleRecommendationsPreview);
-app.post('/api/retro-hits/dismiss', blockInPublicMode, handleRecommendationsDismiss);
-app.post('/api/retro-hits/undismiss', blockInPublicMode, handleRecommendationsUndismiss);
-app.post('/api/retro-hits/add-to-viejuna', blockInPublicMode, (req, res) => {
+app.get('/api/retro-hits/preview', handleRecommendationsPreview);
+app.post('/api/retro-hits/dismiss', handleRecommendationsDismiss);
+app.post('/api/retro-hits/undismiss', handleRecommendationsUndismiss);
+app.post('/api/retro-hits/add-to-viejuna', (req, res) => {
     req.body.playlist = 'Música viejuna';
     return handleRecommendationsDownload(req, res);
 });
