@@ -6725,13 +6725,30 @@ function formatTime(seconds) {
             .trim();
     }
 
-    const recommendationPlaylists = [
+    let recommendationPlaylists = [
         { id: 'Música viejuna', label: 'Música viejuna', icon: 'fa-radio', sub: 'Clásicos 1970-1999' },
         { id: 'Siglo XXI', label: 'Siglo XXI', icon: 'fa-rocket', sub: 'Hits 2000-2025' },
         { id: 'Dance', label: 'Dance', icon: 'fa-headphones', sub: 'Electrónica & EDM' },
         { id: 'Española', label: 'Española', icon: 'fa-guitar', sub: 'Pop & Rock Nacional' },
         { id: 'Música latina', label: 'Música latina', icon: 'fa-fire', sub: 'Salsa, Bachata & Latino' }
     ];
+
+    let radarConfigLoaded = false;
+    async function ensureRadarConfigLoaded() {
+        if (radarConfigLoaded) return;
+        try {
+            const res = await fetch('/api/recommendations/config');
+            if (res.ok) {
+                const cfg = await res.json();
+                if (Array.isArray(cfg.playlists) && cfg.playlists.length > 0) {
+                    recommendationPlaylists = cfg.playlists;
+                }
+                radarConfigLoaded = true;
+            }
+        } catch (e) {
+            console.warn('No se pudo cargar /api/recommendations/config, usando fallback local:', e.message);
+        }
+    }
 
     retroState.previewAudio.addEventListener('ended', () => {
         retroState.currentPreviewTrack = null;
@@ -6975,6 +6992,7 @@ function formatTime(seconds) {
     }
 
     async function renderRetroHitsView() {
+        await ensureRadarConfigLoaded();
         const curList = retroState.selectedList || 'Música viejuna';
         const curMode = retroState.mode || 'radar';
 

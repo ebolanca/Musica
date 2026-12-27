@@ -5629,14 +5629,38 @@ function isSongInCollection(artist, title) {
     return false;
 }
 
-// 📚 Catálogos de Éxitos por Lista
-const PLAYLIST_CATALOG_FILES = {
-    'Música viejuna': path.join(__dirname, 'data', 'spanish_retro_hits.json'),
-    'Siglo XXI': path.join(__dirname, 'data', 'siglo_xxi_hits.json'),
-    'Dance': path.join(__dirname, 'data', 'dance_hits.json'),
-    'Española': path.join(__dirname, 'data', 'espanola_hits.json'),
-    'Música latina': path.join(__dirname, 'data', 'musica_latina_hits.json')
-};
+// 📚 Catálogos de Éxitos y Configuración del Radar de Emisoras (config/radar_stations.json)
+const RADAR_CONFIG_PATH = path.join(__dirname, 'config', 'radar_stations.json');
+
+function loadRadarConfig() {
+    try {
+        const raw = fs.readFileSync(RADAR_CONFIG_PATH, 'utf8');
+        const parsed = JSON.parse(raw);
+        return {
+            playlists: Array.isArray(parsed.playlists) ? parsed.playlists : [],
+            stations: parsed.stations && typeof parsed.stations === 'object' ? parsed.stations : {}
+        };
+    } catch(e) {
+        console.error('Error cargando config/radar_stations.json:', e.message);
+        return { playlists: [], stations: {} };
+    }
+}
+
+const _radarConfig = loadRadarConfig();
+const RADAR_PLAYLISTS_META = _radarConfig.playlists;
+const PLAYLIST_CATALOG_FILES = {};
+const PLAYLIST_RADAR_MAP = {};
+for (const pl of RADAR_PLAYLISTS_META) {
+    if (pl && pl.id) {
+        if (pl.catalogFile) {
+            PLAYLIST_CATALOG_FILES[pl.id] = path.join(__dirname, 'data', pl.catalogFile);
+        }
+        if (Array.isArray(pl.stations)) {
+            PLAYLIST_RADAR_MAP[pl.id] = pl.stations;
+        }
+    }
+}
+const RADAR_STATIONS_CONFIG = _radarConfig.stations;
 
 const cachedPlaylistsCatalogs = {};
 
@@ -5645,7 +5669,7 @@ function loadPlaylistHits(playlistName) {
     if (cachedPlaylistsCatalogs[norm]) return cachedPlaylistsCatalogs[norm];
 
     const filePath = PLAYLIST_CATALOG_FILES[norm] || PLAYLIST_CATALOG_FILES['Música viejuna'];
-    if (fs.existsSync(filePath)) {
+    if (filePath && fs.existsSync(filePath)) {
         try {
             const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
             cachedPlaylistsCatalogs[norm] = data;
@@ -5656,41 +5680,6 @@ function loadPlaylistHits(playlistName) {
     }
     return [];
 }
-
-// 📻 Configuración del Radar de Emisoras
-const RADAR_STATIONS_CONFIG = {
-    // Música viejuna
-    'LOS40_CLASSIC': { id: 'LOS40_CLASSIC', name: 'LOS40 Classic', genre: 'Música viejuna', type: 'triton', mount: 'LOS40_CLASSIC' },
-    'ROCKFM': { id: 'ROCKFM', name: 'Rock FM', genre: 'Música viejuna', type: 'myradio', myRadioSlug: 'rock-fm' },
-    'KISSFM': { id: 'KISSFM', name: 'Kiss FM', genre: 'Música viejuna', type: 'myradio', myRadioSlug: 'kiss-fm' },
-    // Siglo XXI
-    'LOS40': { id: 'LOS40', name: 'LOS40', genre: 'Siglo XXI', type: 'triton', mount: 'LOS40' },
-    'HITFM': { id: 'HITFM', name: 'Hit FM', genre: 'Siglo XXI', type: 'myradio', myRadioSlug: 'hit-fm' },
-    'CADENA100': { id: 'CADENA100', name: 'Cadena 100', genre: 'Siglo XXI', type: 'myradio', myRadioSlug: 'cadena-100' },
-    // Dance (100% enfocado en Dance 90s, Eurodance, Remember y Trance 2000s)
-    'LOCA_REMEMBER': { id: 'LOCA_REMEMBER', name: 'Loca Remember', genre: 'Dance', type: 'icecast', icecastUrl: 'http://s02.fjperezdj.com:8035/status-json.xsl' },
-    'SUNSHINE_90S': { id: 'SUNSHINE_90S', name: 'Sunshine Live 90er', genre: 'Dance', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/de/sunshinelive90er/playlist/' },
-    'SUNSHINE_CLASSICS': { id: 'SUNSHINE_CLASSICS', name: 'Sunshine Live Classics 2000s', genre: 'Dance', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/de/sunshineliveclassics/playlist/' },
-    'NOSTALGIE_DANCE90': { id: 'NOSTALGIE_DANCE90', name: 'Nostalgie Dance 90', genre: 'Dance', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/be/nostalgiedance90/playlist/' },
-    'DANCE_UK': { id: 'DANCE_UK', name: 'Dance UK Classics', genre: 'Dance', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/uk/danceuk/playlist/' },
-    // Española
-    'CADENADIAL': { id: 'CADENADIAL', name: 'Cadena Dial', genre: 'Española', type: 'triton', mount: 'CADENADIAL' },
-    'RADIOLE': { id: 'RADIOLE', name: 'Radiolé', genre: 'Española', type: 'triton', mount: 'RADIOLE' },
-    'CADENA100_ESP': { id: 'CADENA100_ESP', name: 'Cadena 100', genre: 'Española', type: 'myradio', myRadioSlug: 'cadena-100' },
-    // Música latina (Bachata, Merengue, Salsa, Tropical)
-    'BACHATA_RADIO': { id: 'BACHATA_RADIO', name: 'Bachata Radio', genre: 'Música latina', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/us/bachata/playlist/' },
-    'SALSA_RADIO': { id: 'SALSA_RADIO', name: 'Tropical Salsa', genre: 'Música latina', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/us/tropical100salsa/playlist/' },
-    'MERENGUE_RADIO': { id: 'MERENGUE_RADIO', name: 'Tropical Merengue', genre: 'Música latina', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/us/tropical100merengue/playlist/' },
-    'LATINA_104': { id: 'LATINA_104', name: 'Latina 104', genre: 'Música latina', type: 'orb_url', orbUrl: 'https://onlineradiobox.com/do/latina104/playlist/' }
-};
-
-const PLAYLIST_RADAR_MAP = {
-    'Música viejuna': ['LOS40_CLASSIC', 'ROCKFM', 'KISSFM'],
-    'Siglo XXI': ['LOS40', 'HITFM', 'CADENA100'],
-    'Dance': ['LOCA_REMEMBER', 'SUNSHINE_90S', 'SUNSHINE_CLASSICS', 'NOSTALGIE_DANCE90', 'DANCE_UK'],
-    'Española': ['CADENADIAL', 'RADIOLE', 'CADENA100_ESP'],
-    'Música latina': ['BACHATA_RADIO', 'SALSA_RADIO', 'MERENGUE_RADIO', 'LATINA_104']
-};
 
 // Validador estricto de canciones reales de radio (filtra programas, IDs y cuñas)
 function isValidRadioSong(artist, title) {
@@ -6628,6 +6617,12 @@ function handleRecommendationsUndismiss(req, res) {
 }
 
 // Registro de Rutas (todo el radar de emisoras/descubridor de éxitos: fuera del acceso público)
+app.get('/api/recommendations/config', (req, res) => {
+    res.json({
+        playlists: RADAR_PLAYLISTS_META.map(({ id, label, icon, sub }) => ({ id, label, icon, sub })),
+        stations: RADAR_STATIONS_CONFIG
+    });
+});
 app.get('/api/recommendations/dismissed', handleRecommendationsGetDismissed);
 app.get('/api/recommendations/catalog', handleRecommendationsCatalog);
 app.get('/api/recommendations/radio-radar', handleRecommendationsRadioRadar);

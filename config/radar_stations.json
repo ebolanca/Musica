@@ -1,0 +1,64 @@
+{
+  "playlists": [
+    {
+      "id": "Música viejuna",
+      "label": "Música viejuna",
+      "icon": "fa-radio",
+      "sub": "Clásicos 1970-1999",
+      "catalogFile": "spanish_retro_hits.json",
+      "stations": ["LOS40_CLASSIC", "ROCKFM", "KISSFM"]
+    },
+    {
+      "id": "Siglo XXI",
+      "label": "Siglo XXI",
+      "icon": "fa-rocket",
+      "sub": "Hits 2000-2025",
+      "catalogFile": "siglo_xxi_hits.json",
+      "stations": ["LOS40", "HITFM", "CADENA100"]
+    },
+    {
+      "id": "Dance",
+      "label": "Dance",
+      "icon": "fa-headphones",
+      "sub": "Electrónica & EDM",
+      "catalogFile": "dance_hits.json",
+      "stations": ["LOCA_REMEMBER", "SUNSHINE_90S", "SUNSHINE_CLASSICS", "NOSTALGIE_DANCE90", "DANCE_UK"]
+    },
+    {
+      "id": "Española",
+      "label": "Española",
+      "icon": "fa-guitar",
+      "sub": "Pop & Rock Nacional",
+      "catalogFile": "espanola_hits.json",
+      "stations": ["CADENADIAL", "RADIOLE", "CADENA100_ESP"]
+    },
+    {
+      "id": "Música latina",
+      "label": "Música latina",
+      "icon": "fa-fire",
+      "sub": "Salsa, Bachata & Latino",
+      "catalogFile": "musica_latina_hits.json",
+      "stations": ["BACHATA_RADIO", "SALSA_RADIO", "MERENGUE_RADIO", "LATINA_104"]
+    }
+  ],
+  "stations": {
+    "LOS40_CLASSIC": { "id": "LOS40_CLASSIC", "name": "LOS40 Classic", "genre": "Música viejuna", "type": "triton", "mount": "LOS40_CLASSIC" },
+    "ROCKFM": { "id": "ROCKFM", "name": "Rock FM", "genre": "Música viejuna", "type": "myradio", "myRadioSlug": "rock-fm" },
+    "KISSFM": { "id": "KISSFM", "name": "Kiss FM", "genre": "Música viejuna", "type": "myradio", "myRadioSlug": "kiss-fm" },
+    "LOS40": { "id": "LOS40", "name": "LOS40", "genre": "Siglo XXI", "type": "triton", "mount": "LOS40" },
+    "HITFM": { "id": "HITFM", "name": "Hit FM", "genre": "Siglo XXI", "type": "myradio", "myRadioSlug": "hit-fm" },
+    "CADENA100": { "id": "CADENA100", "name": "Cadena 100", "genre": "Siglo XXI", "type": "myradio", "myRadioSlug": "cadena-100" },
+    "LOCA_REMEMBER": { "id": "LOCA_REMEMBER", "name": "Loca Remember", "genre": "Dance", "type": "icecast", "icecastUrl": "http://s02.fjperezdj.com:8035/status-json.xsl" },
+    "SUNSHINE_90S": { "id": "SUNSHINE_90S", "name": "Sunshine Live 90er", "genre": "Dance", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/de/sunshinelive90er/playlist/" },
+    "SUNSHINE_CLASSICS": { "id": "SUNSHINE_CLASSICS", "name": "Sunshine Live Classics 2000s", "genre": "Dance", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/de/sunshineliveclassics/playlist/" },
+    "NOSTALGIE_DANCE90": { "id": "NOSTALGIE_DANCE90", "name": "Nostalgie Dance 90", "genre": "Dance", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/be/nostalgiedance90/playlist/" },
+    "DANCE_UK": { "id": "DANCE_UK", "name": "Dance UK Classics", "genre": "Dance", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/uk/danceuk/playlist/" },
+    "CADENADIAL": { "id": "CADENADIAL", "name": "Cadena Dial", "genre": "Española", "type": "triton", "mount": "CADENADIAL" },
+    "RADIOLE": { "id": "RADIOLE", "name": "Radiolé", "genre": "Española", "type": "triton", "mount": "RADIOLE" },
+    "CADENA100_ESP": { "id": "CADENA100_ESP", "name": "Cadena 100", "genre": "Española", "type": "myradio", "myRadioSlug": "cadena-100" },
+    "BACHATA_RADIO": { "id": "BACHATA_RADIO", "name": "Bachata Radio", "genre": "Música latina", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/us/bachata/playlist/" },
+    "SALSA_RADIO": { "id": "SALSA_RADIO", "name": "Tropical Salsa", "genre": "Música latina", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/us/tropical100salsa/playlist/" },
+    "MERENGUE_RADIO": { "id": "MERENGUE_RADIO", "name": "Tropical Merengue", "genre": "Música latina", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/us/tropical100merengue/playlist/" },
+    "LATINA_104": { "id": "LATINA_104", "name": "Latina 104", "genre": "Música latina", "type": "orb_url", "orbUrl": "https://onlineradiobox.com/do/latina104/playlist/" }
+  }
+}
